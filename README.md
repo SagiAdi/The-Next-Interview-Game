@@ -76,6 +76,21 @@
 | 2 Medium | 19×11, עמודי בטון בעיר וגוש בחדר החידות | Senior (4 פרויקטים, ציון 80) | 4 | 3 |
 | 3 Hard | 21×11, פתח צר אחד, עמודים בעיר ובחדר | Lead (6 פרויקטים, ציון 90) | 5 | 5 |
 
+קצב ההופעה של האובייקטים בכל רמה (כל הערכים נמצאים בנכסי `Level_*.asset` ונשנים מה-Inspector):
+
+| רמה | חידה חדשה כל | אנשי קשר במקביל | איש קשר חדש כל | הסחה חדשה כל |
+|---|---|---|---|---|
+| 0 Tutorial | 5 שנ' | 2 | 6 שנ' | בלי הסחות |
+| 1 Easy | 5 שנ' | 3 | 8 שנ' | 14 שנ' |
+| 2 Medium | 5 שנ' | 3 | 8 שנ' | 12 שנ' |
+| 3 Hard | 4 שנ' | 3 | 10 שנ' | 9 שנ' |
+
+#### הקשר לסעיפי העיצוב הקודמים
+- **חוויית השחקן והזרימה:** מדריך הפתיחה מממש את [סעיף 2.2, תחושת שליטה והשפעה](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L111) ואת [סעיף 2.3, משוב על הצלחה או כישלון](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L118): החץ והטקסט נותנים משוב מיידי על כל שלב.
+- **גבולות העולם:** כל מפה סגורה בקירות, ו-`LevelLayout.Validate` דורש גבולות סגורים והכול נגיש מנקודת ההתחלה ([ראו למעלה](#ארבע-רמות-ותפריט)). השחקן לא יכול לצאת מהמפה ולא להיתקע.
+- **בניית העולם והקושי:** שלוש הרמות הנוספות מבוססות על [סעיף 1.2, רמות הקושי](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L27) ועל [סעיף 1.3, קושי דינמי](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L67): הקושי עולה בגודל המפה, בכמות ההסחות ובמשרה שצריך להשיג.
+- **סיפור הרקע:** שלושת עמודי הפתיחה הם [סעיף 5.2, איך מעבירים את הסיפור](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L208), ומבוססים על [סעיף 5.1, סיפור הרקע](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L202) ועל [הסיפור האינטראקטיבי](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/story/the-next-interview.twee).
+
 המפה נכתבת כשורות טקסט (`#` קיר, `.` עיר, `,` חדר חידות, `P` התחלה, `J` לוח משרות, `c` אזור אנשים, `d` אזור הסחות). [LevelLayout](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelLayout.cs#L38-L243) קורא אותה, [LevelLayout.Validate](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelLayout.cs#L195-L242) בודק שאפשר לשחק בה (נקודת התחלה אחת, לוח משרות, חדר חידות, הכול נגיש מההתחלה בחיפוש BFS, וגבולות סגורים), ו-[LevelBuilder](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L6-L135) בונה ממנה ב-Tilemap שני שכבות: רצפה וקירות עם `TilemapCollider2D` אחד ממוזג ([LevelBuilder.BuildTiles](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L56-L87)). אזורי ההופעה מחושבים מהמפה ונשלחים למפיצים ([LevelBuilder.PlaceObjects](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L98-L112), [Spawner.Configure](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/World/Spawner.cs#L26-L33)), והמצלמה מתאימה את עצמה לגודל המפה ([FitCamera](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L128-L134)).
 
 ### בדיקות יחידה

@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a1eef2ced20c3c4bb9169dcd6217937, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Placeholder
+  m_EditorClassIdentifier: NextInterview.Runtime::Placeholder
   round: 1
 --- !u!58 &796382343516916135
 CircleCollider2D:
@@ -183,4 +183,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed4dc0abd7063de49bfc0f4655e42496, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Distraction
+  m_EditorClassIdentifier: NextInterview.Runtime::Distraction

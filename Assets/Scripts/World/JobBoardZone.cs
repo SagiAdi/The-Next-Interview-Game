@@ -10,6 +10,12 @@ public class JobBoardZone : Interactable
 
     public override string Prompt => "Job board";
 
+    // The level decides which jobs are on the board.
+    public void SetJobs(JobOffer[] levelJobs)
+    {
+        jobs = levelJobs;
+    }
+
     public override void Interact()
     {
         jobBoardOpened.Raise(jobs);

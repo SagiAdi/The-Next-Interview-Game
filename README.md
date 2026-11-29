@@ -10,6 +10,8 @@
 - סרטון משחק במובייל: https://youtu.be/IqiK_WastL4
 - תכנון המשחק (רכיבים רשמיים, מחקר שוק ותכנון שלבים): https://github.com/SagiAdi/The-Next-Interview
 - רכיבים דרמטיים (מטלה 5): [dramatic-elements.md](dramatic-elements.md)
+- תהליך פתיחה, ארבע רמות ובדיקות יחידה (מטלה 6): [המדריך בהמשך](#תהליך-פתיחה-רמות-ובדיקות-מטלה-6-חלק-א)
+- משחק ה-3D הנפרד (מטלה 6, חלק ב): https://github.com/sagigile/Career-Fair-3D
 - סיפור ה-Twine, לשחק בדפדפן: https://sagiadi.github.io/The-Next-Interview-Game/story/the-next-interview.html (קובץ ה-HTML: [story/the-next-interview.html](story/the-next-interview.html))
 
 **צוות:** שגיא רהט, עדי פלצקי.
@@ -48,6 +50,52 @@
 הסצנות, הפריפאבים וקובצי הנתונים נוצרים על ידי הכלי **Tools ← Next Interview ← Create Everything**. הם כבר נמצאים בריפו, ואפשר להריץ את הכלי שוב כדי לבנות אותם מחדש.
 
 לבניית גרסת הדפדפן: **Tools ← Next Interview ← Build WebGL**. התוצאה נשמרת בתיקייה `Builds/WebGL`.
+
+---
+
+## תהליך פתיחה, רמות ובדיקות (מטלה 6, חלק א)
+
+### תהליך הפתיחה (30 השניות הראשונות)
+
+השחקן רואה תפריט ובו ארבעה כפתורים: **0 Tutorial, 1 Easy, 2 Medium, 3 Hard** ([MenuScreen.BuildLevelButtons](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/UI/MenuScreen.cs#L57-L68)). מי שמתחיל במדריך עובר בשלושה שלבים:
+
+1. **סיפור הרקע** – שלושה עמודים קצרים על מסך כהה (חצי דקה בערך, אפשר לדלג): "שישה חודשים אחרי הלימודים, 143 בקשות, 3 תשובות, כולן לא". המשחק מושהה בזמן הקריאה ([StoryPanel](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Tutorial/StoryPanel.cs#L7-L76)). הטקסט עצמו נמצא ב-[SetupWizard.StoryPages](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Editor/SetupWizard.cs#L273-L278) ונשמר בקובץ הרמה.
+2. **מדריך עם חץ מקפץ** – מעל החידה, אחר כך מעל איש הקשר ובסוף מעל לוח המשרות מקפץ חץ צהוב, ובראש המסך כתוב מה לעשות עכשיו ([TutorialGuide](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Tutorial/TutorialGuide.cs#L6-L131)). שלושת השלבים: לפתור חידה (פרויקט ראשון), לדבר עם אדם (קשר ראשון), לפתוח את לוח המשרות.
+3. **הראיון** – אותה לולאה כמו בשאר המשחק, כך שהחוויה העיקרית (פרויקטים ← קשרים ← ראיון) מופיעה כבר בדקה הראשונה.
+
+הלוגיקה של שלבי המדריך היא מכונת מצבים טהורה, [TutorialFlow](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Tutorial/TutorialFlow.cs#L14-L61), בלי אובייקטים של Unity, ולכן מכוסה בבדיקות. אם השחקן מדבר עם אדם לפני שפתר חידה, המדריך לא נתקע: הוא ממשיך כל עוד השלב הנוכחי הושלם ([TutorialFlow.Refresh](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Tutorial/TutorialFlow.cs#L23-L30)).
+
+### ארבע רמות ותפריט
+
+כל רמה היא נכס `LevelData` ([LevelData.cs](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelData.cs#L6-L53)) שמכיל מפה כטקסט, את המשרות שעל הלוח ואת מידת העומס (כמה חידות, אנשים והסחות). ארבעת הנכסים נוצרים ב-[SetupWizard.CreateLevels](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Editor/SetupWizard.cs#L280-L291) ונמצאים ב-`Assets/Resources/Levels`. התפריט טוען אותם אוטומטית, ולכן רמה חדשה היא רק נכס חדש.
+
+| רמה | מפה | משרה | חידות במקביל | הסחות במקביל |
+|---|---|---|---|---|
+| 0 Tutorial | 15×9, חדר חידות אחד, בלי הסחות | Junior (1 פרויקט, ציון 60) | 2 | 0 |
+| 1 Easy | 17×9, העיר המקורית | Junior (1 פרויקט, ציון 60) | 3 | 2 |
+| 2 Medium | 19×11, עמודי בטון בעיר וגוש בחדר החידות | Senior (4 פרויקטים, ציון 80) | 4 | 3 |
+| 3 Hard | 21×11, פתח צר אחד, עמודים בעיר ובחדר | Lead (6 פרויקטים, ציון 90) | 5 | 5 |
+
+המפה נכתבת כשורות טקסט (`#` קיר, `.` עיר, `,` חדר חידות, `P` התחלה, `J` לוח משרות, `c` אזור אנשים, `d` אזור הסחות). [LevelLayout](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelLayout.cs#L38-L243) קורא אותה, [LevelLayout.Validate](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelLayout.cs#L195-L242) בודק שאפשר לשחק בה (נקודת התחלה אחת, לוח משרות, חדר חידות, הכול נגיש מההתחלה בחיפוש BFS, וגבולות סגורים), ו-[LevelBuilder](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L6-L135) בונה ממנה ב-Tilemap שני שכבות: רצפה וקירות עם `TilemapCollider2D` אחד ממוזג ([LevelBuilder.BuildTiles](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L56-L87)). אזורי ההופעה מחושבים מהמפה ונשלחים למפיצים ([LevelBuilder.PlaceObjects](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L98-L112), [Spawner.Configure](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/World/Spawner.cs#L26-L33)), והמצלמה מתאימה את עצמה לגודל המפה ([FitCamera](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L128-L134)).
+
+### בדיקות יחידה
+
+בתיקייה `Assets/Tests/EditMode` יש 45 בדיקות (Window ← General ← Test Runner ← EditMode ← Run All):
+
+| קובץ | מה נבדק |
+|---|---|
+| `LevelLayoutTests.cs` | קריאת מפה, שגיאות על שורות לא שוות ועל תו לא מוכר, מרכזי משבצות, גבולות, חיפוש BFS, מפה חתוכה בקיר, שתי נקודות התחלה, קצה פתוח |
+| `LevelAssetsTests.cs` | ארבעת הנכסים האמיתיים: כולם ניתנים למשחק, לכל אחד משרה, הרמות מתקשות, רק במדריך יש סיפור |
+| `TutorialFlowTests.cs` | סדר השלבים, דילוג על שלב שכבר הושלם, אירוע על כל שינוי |
+| `PuzzleGeneratorTests.cs` | ארבע תשובות שונות, והתשובה המסומנת נכונה (הבדיקה פותרת את השאלה מחדש בעצמה) |
+| `MockEvaluatorTests.cs` | ציון הראיון הלא-מקוון: מילות מפתח, אורך תשובה, גבולות 0 עד 100 |
+| `LiveEventTests.cs` | חלון הזמן של אירוע Live Ops וקריאת JSON תקין ושגוי |
+
+כדי שהבדיקות יוכלו להשתמש בקוד המשחק הוספנו הגדרות הרכבה: `Assets/Scripts/NextInterview.Runtime.asmdef`, `Assets/Editor/NextInterview.Editor.asmdef` ו-`Assets/Tests/EditMode/NextInterview.Tests.asmdef`.
+
+### עיצוב הקוד
+
+כל רכיב אחראי להתנהגות אחת: `LevelLayout` (מפה), `LevelBuilder` (בנייה), `TutorialFlow` (מצבי המדריך), `TutorialGuide` (חץ וטקסט), `StoryPanel` (סיפור), `MenuScreen` (בחירת רמה). כל המספרים של הרמות (גודל, עומס, משרות) יושבים בנכסי `LevelData` ובעורך של יוניטי, ולא בקוד. קבועי התצוגה של המדריך (גובה וקפיצת החץ) הם קבועים עם שם בראש [TutorialGuide](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Tutorial/TutorialGuide.cs#L9-L13).
 
 ---
 

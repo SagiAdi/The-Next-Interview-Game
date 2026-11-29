@@ -1,0 +1,135 @@
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+// Builds the city from the map of the chosen level: floor and wall tiles, the job board,
+// the player start, the spawn areas and the camera size. It runs once when the City scene opens.
+public class LevelBuilder : MonoBehaviour
+{
+    private static readonly Color CityColor = new Color(0.16f, 0.19f, 0.25f);
+    private static readonly Color RoomColor = new Color(0.22f, 0.28f, 0.4f);
+    private static readonly Color WallColor = new Color(0.35f, 0.35f, 0.42f);
+
+    [SerializeField, Tooltip("Used when the City scene is played directly, without the menu.")]
+    private LevelData defaultLevel;
+
+    [SerializeField] private Transform player;
+    [SerializeField] private JobBoardZone board;
+    [SerializeField] private Spawner puzzleSpawner;
+    [SerializeField] private Spawner contactSpawner;
+    [SerializeField] private Spawner distractionSpawner;
+
+    private Tile cityTile;
+    private Tile roomTile;
+    private Tile wallTile;
+
+    public LevelData Level { get; private set; }
+
+    private void Awake()
+    {
+        Level = GameSession.Instance.SelectedLevel != null ? GameSession.Instance.SelectedLevel : defaultLevel;
+        GameSession.Instance.SelectedLevel = Level;
+
+        string error = Level.Layout.Validate();
+        if (error != null)
+        {
+            Debug.LogError("Level '" + Level.displayName + "' is not valid: " + error);
+        }
+
+        cityTile = MakeTile(CityColor);
+        roomTile = MakeTile(RoomColor);
+        wallTile = MakeTile(WallColor);
+
+        BuildTiles(Level.Layout);
+        PlaceObjects(Level.Layout);
+        FitCamera(Level.Layout);
+    }
+
+    private static Tile MakeTile(Color color)
+    {
+        var tile = ScriptableObject.CreateInstance<Tile>();
+        tile.sprite = PlaceholderArt.Square;
+        tile.color = color;
+        tile.colliderType = Tile.ColliderType.Grid;
+        return tile;
+    }
+
+    private void BuildTiles(LevelLayout layout)
+    {
+        var grid = new GameObject("Level Grid").AddComponent<Grid>();
+        grid.transform.position = new Vector3(-layout.Width / 2f, -layout.Height / 2f, 0f);
+
+        Tilemap floor = CreateTilemap(grid.transform, "Floor", -2);
+        Tilemap walls = CreateTilemap(grid.transform, "Walls", 0);
+
+        // The wall tiles are merged into one collider, so the player slides along them without catching on a joint.
+        walls.gameObject.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+        var tileCollider = walls.gameObject.AddComponent<TilemapCollider2D>();
+        tileCollider.compositeOperation = Collider2D.CompositeOperation.Merge;
+        walls.gameObject.AddComponent<CompositeCollider2D>();
+
+        for (int y = 0; y < layout.Height; y++)
+        {
+            for (int x = 0; x < layout.Width; x++)
+            {
+                // Row 0 is the top of the map, but the tilemap counts upwards from the bottom.
+                var position = new Vector3Int(x, layout.Height - 1 - y, 0);
+                char symbol = layout.At(new Cell(x, y));
+                if (symbol == LevelLayout.Wall)
+                {
+                    walls.SetTile(position, wallTile);
+                }
+                else
+                {
+                    floor.SetTile(position, symbol == LevelLayout.Room ? roomTile : cityTile);
+                }
+            }
+        }
+    }
+
+    private static Tilemap CreateTilemap(Transform parent, string name, int sortingOrder)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        var tilemap = go.AddComponent<Tilemap>();
+        go.AddComponent<TilemapRenderer>().sortingOrder = sortingOrder;
+        return tilemap;
+    }
+
+    private void PlaceObjects(LevelLayout layout)
+    {
+        player.position = layout.CellCenter(layout.CellsOf(LevelLayout.Start)[0]);
+
+        if (layout.TryGetBounds(LevelLayout.Board, out Vector2 boardMin, out Vector2 boardMax))
+        {
+            board.transform.position = (boardMin + boardMax) / 2f;
+            board.transform.localScale = new Vector3(boardMax.x - boardMin.x, boardMax.y - boardMin.y, 1f);
+            board.SetJobs(Level.jobs);
+        }
+
+        Configure(puzzleSpawner, layout, LevelLayout.Room, Level.puzzleInterval, Level.puzzleMax);
+        Configure(contactSpawner, layout, LevelLayout.ContactZone, Level.contactInterval, Level.contactMax);
+        Configure(distractionSpawner, layout, LevelLayout.DistractionZone, Level.distractionInterval, Level.distractionMax);
+    }
+
+    // A map without a zone for this kind of object simply has none of them (for example no distractions in the tutorial).
+    private static void Configure(Spawner spawner, LevelLayout layout, char zone, float interval, int maxAlive)
+    {
+        if (layout.TryGetSpawnArea(zone, out Vector2 min, out Vector2 max))
+        {
+            spawner.Configure(min, max, interval, maxAlive);
+        }
+        else
+        {
+            spawner.Configure(Vector2.zero, Vector2.zero, interval, 0);
+        }
+    }
+
+    // The whole map is always on the screen, whatever its size and the shape of the window.
+    private static void FitCamera(LevelLayout layout)
+    {
+        Camera camera = Camera.main;
+        float forHeight = layout.Height / 2f + 0.5f;
+        float forWidth = layout.Width / 2f / camera.aspect + 0.5f;
+        camera.orthographicSize = Mathf.Max(forHeight, forWidth);
+    }
+}

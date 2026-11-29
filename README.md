@@ -14,7 +14,7 @@
 - משחק ה-3D הנפרד (מטלה 6, חלק ב): https://github.com/sagigile/Career-Fair-3D
 - סיפור ה-Twine, לשחק בדפדפן: https://sagiadi.github.io/The-Next-Interview-Game/story/the-next-interview.html (קובץ ה-HTML: [story/the-next-interview.html](story/the-next-interview.html))
 
-**צוות:** שגיא רהט, עדי פלצקי.
+**צוות:** שגיא רהט.
 
 ---
 

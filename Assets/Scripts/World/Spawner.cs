@@ -22,6 +22,16 @@ public class Spawner : MonoBehaviour
     // Raised for every object right after it is created.
     public event System.Action<GameObject> Spawned;
 
+    // Sets the area and the pace from the level map. maxAlive = 0 turns the spawner off.
+    public void Configure(Vector2 min, Vector2 max, float spawnInterval, int maxObjects)
+    {
+        areaMin = min;
+        areaMax = max;
+        interval = spawnInterval;
+        maxAlive = maxObjects;
+        timer = Mathf.Min(timer, interval);
+    }
+
     private void Awake()
     {
         solidOnly = new ContactFilter2D();

@@ -107,7 +107,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a1eef2ced20c3c4bb9169dcd6217937, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Placeholder
+  m_EditorClassIdentifier: NextInterview.Runtime::Placeholder
   round: 0
 --- !u!61 &1030505570275746344
 BoxCollider2D:
@@ -166,7 +166,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96b3dffdf093c2344a06310d1463d35f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ContactNPC
+  m_EditorClassIdentifier: NextInterview.Runtime::ContactNPC
   messages: {fileID: 11400000, guid: 5366348c0ec5a53499b271b31e092d82, type: 2}
   tips:
   - Send me your best project. I can introduce you to a hiring manager.
@@ -183,7 +183,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13a38eb8ca6ae5d48a79c1bd8f3d22aa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpriteAnimator
+  m_EditorClassIdentifier: NextInterview.Runtime::SpriteAnimator
   frames:
   - {fileID: -7746785757080998133, guid: ba7281ad216eafa48ae09521250c944e, type: 3}
   - {fileID: 3135545025466877713, guid: ba7281ad216eafa48ae09521250c944e, type: 3}

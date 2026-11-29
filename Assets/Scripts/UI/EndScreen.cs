@@ -20,6 +20,7 @@ public class EndScreen : MonoBehaviour
         UIBuilder.CreateText(t, title, 90, new Vector2(0, 250), new Vector2(1600, 140));
         UIBuilder.CreateText(t, body, 40, new Vector2(0, 0), new Vector2(1500, 300));
         UIBuilder.CreateButton(t, "Play again", new Vector2(0, -330), new Vector2(360, 110), PlayAgain);
+        UIBuilder.CreateButton(t, "Level menu", new Vector2(0, -460), new Vector2(360, 90), () => Scenes.Load(Scenes.Menu));
     }
 
     private void PlayAgain()

@@ -13,6 +13,7 @@ public static class SetupWizard
     private const string PrefabsFolder = "Assets/Prefabs";
     private const string ScenesFolder = "Assets/Scenes";
     private const string CharactersFolder = "Assets/Art/Characters";
+    private const string LevelsFolder = "Assets/Resources/Levels";
 
     private const string MessagesPath = DataFolder + "/Events/Messages.asset";
     private const string PuzzleRequestsPath = DataFolder + "/Events/PuzzleRequests.asset";
@@ -20,7 +21,6 @@ public static class SetupWizard
     private const string StationPrefabPath = PrefabsFolder + "/PuzzleStation.prefab";
     private const string DistractionPrefabPath = PrefabsFolder + "/Distraction.prefab";
 
-    private static readonly Color WallColor = new Color(0.35f, 0.35f, 0.42f);
     private static readonly Color ScreenColor = new Color(0.08f, 0.1f, 0.16f);
 
     [MenuItem("Tools/Next Interview/Create Everything")]
@@ -53,6 +53,8 @@ public static class SetupWizard
             CreateJob("Senior Game Developer", 16000, 4, 80),
             CreateJob("Lead Designer", 25000, 6, 90),
         };
+
+        CreateLevels(jobPaths);
 
         string[] distractionTypePaths =
         {
@@ -145,31 +147,17 @@ public static class SetupWizard
         DistractionType[] distractionTypes = LoadAll<DistractionType>(distractionTypePaths);
         JobOffer[] jobs = LoadAll<JobOffer>(jobPaths);
 
-        // Outer walls (solid: the player and the distractions collide with them).
-        Transform walls = new GameObject("Walls").transform;
-        BuildVisual("Wall Top", new Vector2(0f, 4.5f), new Vector2(15.5f, 0.5f), WallColor, true, 0).transform.SetParent(walls);
-        BuildVisual("Wall Bottom", new Vector2(0f, -4.5f), new Vector2(15.5f, 0.5f), WallColor, true, 0).transform.SetParent(walls);
-        BuildVisual("Wall Left", new Vector2(-7.5f, 0f), new Vector2(0.5f, 9.5f), WallColor, true, 0).transform.SetParent(walls);
-        BuildVisual("Wall Right", new Vector2(7.5f, 0f), new Vector2(0.5f, 9.5f), WallColor, true, 0).transform.SetParent(walls);
-
-        // Divider between the city and the puzzle room, with a door gap between y = -1 and y = 1.
-        BuildVisual("Divider Top", new Vector2(2f, 2.75f), new Vector2(0.5f, 3.5f), WallColor, true, 0).transform.SetParent(walls);
-        BuildVisual("Divider Bottom", new Vector2(2f, -2.75f), new Vector2(0.5f, 3.5f), WallColor, true, 0).transform.SetParent(walls);
-
-        // Puzzle room floor (visual only, so its collider is removed).
-        GameObject floor = BuildVisual("Puzzle Room Floor", new Vector2(4.5f, 0f), new Vector2(4.9f, 7f), new Color(0.2f, 0.25f, 0.35f, 0.35f), false, -1);
-        Object.DestroyImmediate(floor.GetComponent<BoxCollider2D>());
-
-        // Job board (a trigger zone: face it and interact to open the job list).
+        // The map (floor and wall tiles) is built from the chosen level when the scene starts, by the LevelBuilder.
+        // Job board (a trigger zone: face it and interact to open the job list). The builder moves it onto the map.
         GameObject boardObject = BuildVisual("Job Board", new Vector2(-5.5f, -3f), new Vector2(2.5f, 1.6f), new Color(0.2f, 0.5f, 1f, 0.6f), false, -1);
         var board = boardObject.AddComponent<JobBoardZone>();
         Wire(board, "jobBoardOpened", jobBoardOpened);
-        WireArray(board, "jobs", jobs);
 
-        // Spawners: puzzles inside the puzzle room, people and distractions in the city.
-        CreateSpawner("Puzzle Spawner", new[] { stationPrefab }, new Vector2(2.9f, -3.3f), new Vector2(6.6f, 3.3f), 5f, 4);
-        CreateSpawner("Contact Spawner", contactPrefabs, new Vector2(-6.5f, -1.5f), new Vector2(1.2f, 3.3f), 8f, 3);
-        Spawner distractionSpawner = CreateSpawner("Distraction Spawner", new[] { distractionPrefab }, new Vector2(-6.5f, -3.3f), new Vector2(1.2f, 3.3f), 12f, 3);
+        // Spawners: the builder gives each one its area from the map. Puzzles appear in the puzzle room,
+        // people and distractions in the city.
+        Spawner puzzleSpawner = CreateSpawner("Puzzle Spawner", new[] { stationPrefab }, Vector2.zero, Vector2.zero, 5f, 4);
+        Spawner contactSpawner = CreateSpawner("Contact Spawner", contactPrefabs, Vector2.zero, Vector2.zero, 8f, 3);
+        Spawner distractionSpawner = CreateSpawner("Distraction Spawner", new[] { distractionPrefab }, Vector2.zero, Vector2.zero, 12f, 3);
         WireArray(distractionSpawner.gameObject.AddComponent<DistractionLauncher>(), "types", distractionTypes);
 
         // Player: animated sprite, a physics body, and a small solid collider at the feet.
@@ -192,6 +180,19 @@ public static class SetupWizard
         Wire(player.AddComponent<PlayerFocus>(), "messages", messages);
         player.AddComponent<VelocityAnimationDriver>();
 
+        // The level: map, start position and spawn areas.
+        var builder = new GameObject("Level Builder").AddComponent<LevelBuilder>();
+        Wire(builder, "defaultLevel", Load<LevelData>(LevelsFolder + "/Level_1_Easy.asset"));
+        Wire(builder, "player", player.transform);
+        Wire(builder, "board", board);
+        Wire(builder, "puzzleSpawner", puzzleSpawner);
+        Wire(builder, "contactSpawner", contactSpawner);
+        Wire(builder, "distractionSpawner", distractionSpawner);
+
+        // Back story and guide arrows (only the tutorial level shows them).
+        new GameObject("Story").AddComponent<StoryPanel>();
+        Wire(new GameObject("Tutorial Guide").AddComponent<TutorialGuide>(), "jobBoardOpened", jobBoardOpened);
+
         // Round rules.
         var round = new GameObject("Round");
         round.AddComponent<RoundTimer>();
@@ -207,6 +208,106 @@ public static class SetupWizard
         Wire(AddUi<JobBoardPanel>(ui, "Job Board Panel"), "jobBoardOpened", jobBoardOpened);
 
         EditorSceneManager.SaveScene(scene, ScenePath("City"));
+    }
+
+    // ---------- levels ----------
+
+    // The maps. One character per square: # wall, . city, comma puzzle room, P start, J job board,
+    // c contacts appear here, d distractions appear here. LevelLayout checks every map.
+    private static readonly string[] TutorialRows =
+    {
+        "###############",
+        "#cc...#,,,,,,,#",
+        "#cc...#,,,,,,,#",
+        "#.....,,,,,,,,#",
+        "#..P..,,,,,,,,#",
+        "#.....,,,,,,,,#",
+        "#.....#,,,,,,,#",
+        "#JJJ..#,,,,,,,#",
+        "###############",
+    };
+
+    private static readonly string[] EasyRows =
+    {
+        "#################",
+        "#cc..d..#,,,,,,,#",
+        "#cc.....#,,,,,,,#",
+        "#.......,,,,,,,,#",
+        "#...P...,,,,,,,,#",
+        "#.......,,,,,,,,#",
+        "#....dd.#,,,,,,,#",
+        "#JJJJ...#,,,,,,,#",
+        "#################",
+    };
+
+    private static readonly string[] MediumRows =
+    {
+        "###################",
+        "#cc....#,,,,,,,,,,#",
+        "#cc.##.#,,,,,,,,,,#",
+        "#...##.#,,,##,,,,,#",
+        "#......,,,,##,,,,,#",
+        "#..P...,,,,,,,,,,,#",
+        "#......#,,,##,,,,,#",
+        "#.##...#,,,##,,,,,#",
+        "#.##dd.#,,,,,,,,,,#",
+        "#JJJJ..#,,,,,,,,,,#",
+        "###################",
+    };
+
+    private static readonly string[] HardRows =
+    {
+        "#####################",
+        "#cc.dd...#,,,,,,,,,,#",
+        "#cc......#,,,,,,,,,,#",
+        "#..##.##.#,,,,##,,,,#",
+        "#..#...#.#,,,,##,,,,#",
+        "#....P...,,,,,,,,,,,#",
+        "#..#...#.#,,,,##,,,,#",
+        "#..##.##.#,,,,##,,,,#",
+        "#....dd..#,,,,,,,,,,#",
+        "#JJJJJ...#,,,,,,,,,,#",
+        "#####################",
+    };
+
+    private static readonly string[] StoryPages =
+    {
+        "Six months after graduation. 143 applications. 3 replies. All of them said no.",
+        "Tonight there is one interview, and it is yours. But nobody hires someone with an empty portfolio, and nobody vouches for a stranger.",
+        "So build projects by solving puzzles. Meet people who will recommend you. Dodge the distractions. Then walk up to the job board and prove it.",
+    };
+
+    private static void CreateLevels(string[] jobPaths)
+    {
+        EnsureFolder("Assets/Resources", "Levels");
+        var junior = Load<JobOffer>(jobPaths[0]);
+        var senior = Load<JobOffer>(jobPaths[1]);
+        var lead = Load<JobOffer>(jobPaths[2]);
+
+        CreateLevel("Level_0_Tutorial", 0, "0  Tutorial", true, TutorialRows, new[] { junior }, 2, 5f, 2, 6f, 0, 12f);
+        CreateLevel("Level_1_Easy", 1, "1  Easy", false, EasyRows, new[] { junior }, 3, 5f, 3, 8f, 2, 14f);
+        CreateLevel("Level_2_Medium", 2, "2  Medium", false, MediumRows, new[] { senior }, 4, 5f, 3, 8f, 3, 12f);
+        CreateLevel("Level_3_Hard", 3, "3  Hard", false, HardRows, new[] { lead }, 5, 4f, 3, 10f, 5, 9f);
+    }
+
+    private static void CreateLevel(string fileName, int order, string displayName, bool tutorial, string[] rows, JobOffer[] jobs,
+                                    int puzzleMax, float puzzleInterval, int contactMax, float contactInterval,
+                                    int distractionMax, float distractionInterval)
+    {
+        var level = LoadOrCreate<LevelData>(LevelsFolder + "/" + fileName + ".asset");
+        level.order = order;
+        level.displayName = displayName;
+        level.tutorial = tutorial;
+        level.rows = rows;
+        level.jobs = jobs;
+        level.storyPages = tutorial ? StoryPages : new string[0];
+        level.puzzleMax = puzzleMax;
+        level.puzzleInterval = puzzleInterval;
+        level.contactMax = contactMax;
+        level.contactInterval = contactInterval;
+        level.distractionMax = distractionMax;
+        level.distractionInterval = distractionInterval;
+        EditorUtility.SetDirty(level);
     }
 
     // ---------- building blocks ----------

@@ -54,6 +54,12 @@ public class GameSession : MonoBehaviour
 
     public JobOffer SelectedJob { get; set; }
 
+    // The level that was chosen in the menu. The City scene builds its map from it.
+    public LevelData SelectedLevel { get; set; }
+
+    // True after the story was shown once, so "Play again" does not repeat it.
+    public bool StorySeen { get; set; }
+
     public string ResultText { get; set; }
 
     public string PendingMessage { get; set; }

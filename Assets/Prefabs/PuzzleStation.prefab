@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a1eef2ced20c3c4bb9169dcd6217937, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Placeholder
+  m_EditorClassIdentifier: NextInterview.Runtime::Placeholder
   round: 0
 --- !u!61 &7617487869673325282
 BoxCollider2D:
@@ -165,7 +165,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ae55b2f3b2e7d646a236305c5f16777, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleStation
+  m_EditorClassIdentifier: NextInterview.Runtime::PuzzleStation
   puzzleRequests: {fileID: 11400000, guid: 4c781c60fa361e449bf4cf92ecd96a09, type: 2}
   messages: {fileID: 11400000, guid: 5366348c0ec5a53499b271b31e092d82, type: 2}
   minDifficulty: 1

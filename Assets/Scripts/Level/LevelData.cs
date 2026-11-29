@@ -1,0 +1,53 @@
+using UnityEngine;
+
+// One level: its map, the jobs on its board and how crowded it is.
+// Create more with: Right click > Create > Next Interview > Level. The assets live in Assets/Resources/Levels.
+[CreateAssetMenu(menuName = "Next Interview/Level")]
+public class LevelData : ScriptableObject
+{
+    [Tooltip("The order in the level menu (0 = the tutorial).")]
+    public int order;
+
+    public string displayName = "Level";
+
+    [Tooltip("The first level shows the story and the guide arrows.")]
+    public bool tutorial;
+
+    [Tooltip("One text line per row. Symbols: # wall, . city, comma puzzle room, P start, J job board, c contacts, d distractions.")]
+    public string[] rows;
+
+    [Tooltip("The jobs on the job board of this level.")]
+    public JobOffer[] jobs;
+
+    [TextArea, Tooltip("The back story. One page per item. Leave empty for no story.")]
+    public string[] storyPages;
+
+    [Header("How crowded")]
+    public int puzzleMax = 4;
+    public float puzzleInterval = 5f;
+    public int contactMax = 3;
+    public float contactInterval = 8f;
+    public int distractionMax = 3;
+    public float distractionInterval = 12f;
+
+    private LevelLayout layout;
+
+    // Built once from the rows. Throws a clear error when the rows are not a valid map.
+    public LevelLayout Layout
+    {
+        get
+        {
+            if (layout == null)
+            {
+                layout = new LevelLayout(rows);
+            }
+
+            return layout;
+        }
+    }
+
+    private void OnValidate()
+    {
+        layout = null; // the rows may have been edited in the Inspector
+    }
+}

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69083d431ac5f7b4782f8ec100a0c249, type: 3}
+  m_Name: Level_1_Easy
+  m_EditorClassIdentifier: NextInterview.Runtime::LevelData
+  order: 1
+  displayName: 1  Easy
+  tutorial: 0
+  rows:
+  - '#################'
+  - '#cc..d..#,,,,,,,#'
+  - '#cc.....#,,,,,,,#'
+  - '#.......,,,,,,,,#'
+  - '#...P...,,,,,,,,#'
+  - '#.......,,,,,,,,#'
+  - '#....dd.#,,,,,,,#'
+  - '#JJJJ...#,,,,,,,#'
+  - '#################'
+  jobs:
+  - {fileID: 11400000, guid: 9f3aa79a0a7c0f0409dd7a17cc693e72, type: 2}
+  storyPages: []
+  puzzleMax: 3
+  puzzleInterval: 5
+  contactMax: 3
+  contactInterval: 8
+  distractionMax: 2
+  distractionInterval: 14

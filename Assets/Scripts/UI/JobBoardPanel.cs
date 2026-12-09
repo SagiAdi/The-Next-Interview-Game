@@ -11,6 +11,9 @@ public class JobBoardPanel : MonoBehaviour
     private RectTransform list;
     private Text feedbackText;
 
+    // True while the job board is on the screen.
+    public bool IsOpen => root != null && root.activeSelf;
+
     private void Awake()
     {
         Canvas canvas = UIBuilder.CreateCanvas("Job Board Panel", 10);
@@ -63,7 +66,8 @@ public class JobBoardPanel : MonoBehaviour
         root.SetActive(true);
     }
 
-    private void Apply(JobOffer job)
+    // The click handler of a job button.
+    public void Apply(JobOffer job)
     {
         GameSession session = GameSession.Instance;
         int required = session.RequiredProjects(job);
@@ -78,7 +82,8 @@ public class JobBoardPanel : MonoBehaviour
         Scenes.Load(Scenes.Interview);
     }
 
-    private void Close()
+    // The click handler of the Leave button.
+    public void Close()
     {
         GameSession.Instance.SetPaused(false);
         root.SetActive(false);

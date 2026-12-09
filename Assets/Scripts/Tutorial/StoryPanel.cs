@@ -12,6 +12,9 @@ public class StoryPanel : MonoBehaviour
     private string[] pages;
     private int index;
 
+    // True while the story is on the screen.
+    public bool IsOpen => root != null;
+
     private void Start()
     {
         GameSession session = GameSession.Instance;
@@ -67,7 +70,8 @@ public class StoryPanel : MonoBehaviour
         Show();
     }
 
-    private void Close()
+    // The click handler of the Skip button.
+    public void Close()
     {
         GameSession.Instance.SetPaused(false);
         Destroy(root);

@@ -32,6 +32,8 @@ MonoBehaviour:
   storyPages: []
   puzzleMax: 5
   puzzleInterval: 4
+  puzzleMinDifficulty: 2
+  puzzleMaxDifficulty: 3
   contactMax: 3
   contactInterval: 10
   distractionMax: 5

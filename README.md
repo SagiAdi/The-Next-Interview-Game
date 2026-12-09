@@ -11,16 +11,17 @@
 - תכנון המשחק (רכיבים רשמיים, מחקר שוק ותכנון שלבים): https://github.com/SagiAdi/The-Next-Interview
 - רכיבים דרמטיים (מטלה 5): [dramatic-elements.md](dramatic-elements.md)
 - תהליך פתיחה, ארבע רמות ובדיקות יחידה (מטלה 6): [המדריך בהמשך](#תהליך-פתיחה-רמות-ובדיקות-מטלה-6-חלק-א)
+- בדיקות משחק ובוטים (מטלה 7): [המדריך בהמשך](#בדיקות-משחק-ובוטים-מטלה-7)
 - משחק ה-3D הנפרד (מטלה 6, חלק ב): https://github.com/sagigile/Career-Fair-3D
 - סיפור ה-Twine, לשחק בדפדפן: https://sagiadi.github.io/The-Next-Interview-Game/story/the-next-interview.html (קובץ ה-HTML: [story/the-next-interview.html](story/the-next-interview.html))
 
-**צוות:** שגיא רהט, עדי פלצקי.
+**צוות:** שגיא רהט.
 
 ---
 
 ## איך משחקים
 
-1. **פרויקטים:** בחדר החידות (מימין) עומדים מול חידה ולוחצים E. תשובה נכונה מוסיפה נקודות פרויקט (חידה קשה נותנת יותר).
+1. **פרויקטים:** בחדר החידות (מימין) עומדים מול חידה ולוחצים E. החידות הן שאלות תכנות בפייתון ובג'אווה (מה הקוד מדפיס, איזה באג יש בו). **יש ניסיון אחד בלבד:** תשובה נכונה מוסיפה נקודות פרויקט (חידה קשה נותנת יותר), ותשובה שגויה מעלימה את החידה.
 2. **קשרים:** עומדים מול אדם בעיר ולוחצים E. כל קשר פעיל 90 שניות ונותן בונוס של 5 נקודות בראיון (עד 15).
 3. **הסחות דעת:** הכדורים האדומים והסגולים קופצים בעיר. כל פגיעה מורידה זמן מהשעון, ופגיעה חזקה מורידה יותר.
 4. **לוח המשרות:** כשיש מספיק פרויקטים, עומדים מול הלוח הכחול, לוחצים E ובוחרים משרה.
@@ -95,14 +96,14 @@
 
 ### בדיקות יחידה
 
-בתיקייה `Assets/Tests/EditMode` יש 45 בדיקות (Window ← General ← Test Runner ← EditMode ← Run All):
+בתיקייה `Assets/Tests/EditMode` יש 47 בדיקות (Window ← General ← Test Runner ← EditMode ← Run All):
 
 | קובץ | מה נבדק |
 |---|---|
 | `LevelLayoutTests.cs` | קריאת מפה, שגיאות על שורות לא שוות ועל תו לא מוכר, מרכזי משבצות, גבולות, חיפוש BFS, מפה חתוכה בקיר, שתי נקודות התחלה, קצה פתוח |
 | `LevelAssetsTests.cs` | ארבעת הנכסים האמיתיים: כולם ניתנים למשחק, לכל אחד משרה, הרמות מתקשות, רק במדריך יש סיפור |
 | `TutorialFlowTests.cs` | סדר השלבים, דילוג על שלב שכבר הושלם, אירוע על כל שינוי |
-| `PuzzleGeneratorTests.cs` | ארבע תשובות שונות, והתשובה המסומנת נכונה (הבדיקה פותרת את השאלה מחדש בעצמה) |
+| `PuzzleBankTests.cs` | בנק 36 שאלות התכנות תקין (ארבע תשובות שונות, אינדקס נכון, שלוש רמות קושי), והחפיסה מערבבת בלי חזרות עד שהשאלות נגמרות |
 | `MockEvaluatorTests.cs` | ציון הראיון הלא-מקוון: מילות מפתח, אורך תשובה, גבולות 0 עד 100 |
 | `LiveEventTests.cs` | חלון הזמן של אירוע Live Ops וקריאת JSON תקין ושגוי |
 
@@ -111,6 +112,27 @@
 ### עיצוב הקוד
 
 כל רכיב אחראי להתנהגות אחת: `LevelLayout` (מפה), `LevelBuilder` (בנייה), `TutorialFlow` (מצבי המדריך), `TutorialGuide` (חץ וטקסט), `StoryPanel` (סיפור), `MenuScreen` (בחירת רמה). כל המספרים של הרמות (גודל, עומס, משרות) יושבים בנכסי `LevelData` ובעורך של יוניטי, ולא בקוד. קבועי התצוגה של המדריך (גובה וקפיצת החץ) הם קבועים עם שם בראש [TutorialGuide](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Tutorial/TutorialGuide.cs#L9-L13).
+
+
+## בדיקות משחק ובוטים (מטלה 7)
+
+**חלק א, תיקון באגים.** הבדיקות חשפו ותוקנו: חידה שנוצרה בפתח צר וחסמה את הדרך ([Spawner.FreeRadius](Assets/Scripts/World/Spawner.cs)), שחקן שנדחה בראיון היחיד ונתקע בלי משרה ([GameSession.HasJobLeft](Assets/Scripts/Game/GameSession.cs)). בנוסף החידות הוחלפו בשאלות תכנות, ולכל חידה יש ניסיון אחד. הטבלה המלאה ב-[balance-results.md](docs/balance-results.md).
+
+**חלק ב, שאלות לבדיקות משחק.** שבע שאלות (המינימום ליחיד הוא ארבע) עם הסבר איך מודדים ואיך שואלים שחקן אמיתי: [docs/playtest-questions.md](docs/playtest-questions.md).
+
+**חלק ג, בוטים ובדיקות PlayMode.** התשובות הראשוניות עם מספרים: [docs/balance-results.md](docs/balance-results.md). הנתונים הגולמיים (שורה לכל סיבוב) בתיקייה [BalanceReports](BalanceReports).
+
+| רכיב | תפקיד (אחד לכל קובץ) |
+|---|---|
+| [Bot.cs](Assets/Tests/PlayMode/Bot.cs) | בסיס משותף: הליכה בעזרת BFS, שימוש באותו קלט כמו אדם, חלונות החידה, לוח המשרות והראיון, זיהוי תקיעה |
+| [NaiveBot.cs](Assets/Tests/PlayMode/NaiveBot.cs) | הבוט הפשוט: מנחש, לא פוגש אנשים, לא מתחמק, תשובת ראיון קצרה |
+| [CarefulBot.cs](Assets/Tests/PlayMode/CarefulBot.cs) | הבוט המתוחכם: יודע 80%, מתחמק מהסחות, פוגש שלושה אנשים, תשובה מלאה |
+| [GridPathfinder.cs](Assets/Tests/PlayMode/GridPathfinder.cs) | חיפוש BFS על מפת הרמה |
+| [RunRecorder.cs](Assets/Tests/PlayMode/RunRecorder.cs) | מאזין לאירועי המשחק בלבד ומחשב מדדים. המשחק לא יודע שהוא קיים |
+| [PlayTestBase.cs](Assets/Tests/PlayMode/PlayTestBase.cs) | `captureDeltaTime = 1/20`, זרעי אקראיות, שחזור פרמטרים שנשתנו |
+| [BalanceReport.cs](Assets/Tests/PlayMode/BalanceReport.cs) | כתיבת קבצי CSV |
+
+הבדיקות: `SolvabilityTests` (בוט מושלם מנצח בכל רמה), `BalanceTests` (בוט מתוחכם מול פשוט, קשרים, זמן והסחות), `RulesTests` (כללי המשחק), `SmokeTests` (כל הסצנות), `ParameterSearchTests` (חיפוש בינארי, מסומנות `Explicit`). מריצים ב-Window > General > Test Runner > PlayMode. כל 25 בדיקות ה-PlayMode ו-47 בדיקות ה-EditMode עוברות.
 
 ---
 
@@ -140,7 +162,7 @@ Assets/
 │   ├── Obstacles/   Distraction, DistractionLauncher, IDistractable
 │   ├── Game/        GameSession, RoundTimer, RoundRules, Scenes
 │   ├── Interview/   InterviewSession, InterviewResult, IInterviewEvaluator, MockEvaluator, AiEvaluator
-│   ├── Puzzle/      PuzzleGenerator
+│   ├── Puzzle/      PuzzleBank, PuzzleDeck, PuzzleDealer, PuzzleQuestion
 │   ├── UI/          RoundHud, MessageLabel, InteractPrompt, TouchControls, VirtualJoystick,
 │   │                PuzzlePanel, JobBoardPanel, InterviewScreen, MenuScreen, EndScreen, UIBuilder
 │   ├── Events/      EventChannel, MessageChannel, PuzzleRequestChannel, JobBoardChannel

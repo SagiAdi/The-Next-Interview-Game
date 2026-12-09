@@ -1,18 +1,21 @@
 using System;
 using UnityEngine;
 
-// A request to show a puzzle. "Solved" is called once, when the player answers correctly.
+// A request to show a puzzle. "Answered" is called once, when the player picks an answer:
+// true for the right answer, false for a wrong one. There is no second try.
 public class PuzzleRequest
 {
-    public PuzzleRequest(int difficulty, Action solved)
+    public PuzzleRequest(PuzzleQuestion question, Action<bool> answered)
     {
-        Difficulty = difficulty;
-        Solved = solved;
+        Question = question;
+        Answered = answered;
     }
 
-    public int Difficulty { get; }
+    public PuzzleQuestion Question { get; }
 
-    public Action Solved { get; }
+    public int Difficulty => Question.difficulty;
+
+    public Action<bool> Answered { get; }
 }
 
 // Raised by a PuzzleStation in the world. The puzzle panel (UI) listens.

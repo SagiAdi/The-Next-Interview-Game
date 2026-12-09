@@ -132,9 +132,18 @@ public class InterviewSession : MonoBehaviour
         else
         {
             session.SelectedJob = null;
-            session.PendingMessage = "Rejected by " + job.title + ". Score " + result.Final + ", needed "
-                                     + result.Required + ". Keep building!";
-            Scenes.Load(Scenes.City);
+            string rejection = "Rejected by " + job.title + ". Score " + result.Final + ", needed " + result.Required + ".";
+            if (session.HasJobLeft())
+            {
+                session.PendingMessage = rejection + " Keep building!";
+                Scenes.Load(Scenes.City);
+            }
+            else
+            {
+                // Nothing is left to apply for, so waiting for the clock would be pointless.
+                session.ResultText = rejection + " There are no more jobs on the board.";
+                Scenes.Load(Scenes.GameOver);
+            }
         }
     }
 }

@@ -34,7 +34,7 @@ public class TutorialFlow
         switch (step)
         {
             case TutorialStep.SolvePuzzle:
-                return "Step 1 of 3: walk through the door and press E at a yellow puzzle. Solving it gives you a project.";
+                return "Step 1 of 3: walk through the door and press E at a yellow puzzle. Solving it gives you a project. You get one try per puzzle, so read carefully.";
             case TutorialStep.MeetContact:
                 return "Step 2 of 3: find a person and press E. A connection gives you bonus points in the interview.";
             case TutorialStep.UseJobBoard:

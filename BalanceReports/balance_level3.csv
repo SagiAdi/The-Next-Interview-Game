@@ -1,0 +1,9 @@
+level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,projectPoints,contacts,distractionHits,secondsLostToDistractions,interviews,finalScore,requiredScore
+3  Hard,careful,101,Won,25.7,3,1,7,2,0,0.0,1,100,90
+3  Hard,careful,202,Won,25.3,3,1,8,2,0,0.0,1,100,90
+3  Hard,careful,303,Won,41.7,2,0,6,2,5,15.0,1,100,90
+3  Hard,careful,404,Won,90.9,3,0,7,3,3,18.4,1,100,90
+3  Hard,naive,101,TimeUp,300.0,1,1,2,0,6,29.7,0,0,0
+3  Hard,naive,202,TimeUp,15.6,2,1,6,0,0,0.0,1,41,90
+3  Hard,naive,303,TimeUp,49.1,3,8,8,0,0,0.0,1,41,90
+3  Hard,naive,404,TimeUp,63.8,3,9,7,0,1,4.8,1,41,90

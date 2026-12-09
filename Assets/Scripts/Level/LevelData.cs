@@ -25,6 +25,13 @@ public class LevelData : ScriptableObject
     [Header("How crowded")]
     public int puzzleMax = 4;
     public float puzzleInterval = 5f;
+
+    [Range(1, 3), Tooltip("The easiest puzzle of this level (1 = easy, 3 = hard).")]
+    public int puzzleMinDifficulty = 1;
+
+    [Range(1, 3), Tooltip("The hardest puzzle of this level. Harder puzzles give more project points.")]
+    public int puzzleMaxDifficulty = 3;
+
     public int contactMax = 3;
     public float contactInterval = 8f;
     public int distractionMax = 3;

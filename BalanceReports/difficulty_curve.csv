@@ -1,0 +1,17 @@
+level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,projectPoints,contacts,distractionHits,secondsLostToDistractions,interviews,finalScore,requiredScore
+0  Tutorial,careful,101,Won,9.3,1,0,1,1,0,0.0,1,100,60
+0  Tutorial,careful,202,Won,9.4,1,0,1,1,0,0.0,1,100,60
+0  Tutorial,careful,303,Won,9.6,1,0,1,1,0,0.0,1,100,60
+0  Tutorial,careful,404,Won,10.1,1,0,1,1,0,0.0,1,100,60
+1  Easy,careful,101,Won,10.1,1,0,2,1,0,0.0,1,100,60
+1  Easy,careful,202,Won,10.1,1,0,2,1,0,0.0,1,100,60
+1  Easy,careful,303,Won,10.2,1,0,1,1,0,0.0,1,100,60
+1  Easy,careful,404,Won,11.1,1,0,1,1,0,0.0,1,100,60
+2  Medium,careful,101,Won,29.1,2,0,4,3,0,0.0,1,100,80
+2  Medium,careful,202,Won,18.2,2,0,4,2,0,0.0,1,100,80
+2  Medium,careful,303,Won,36.1,3,0,6,3,1,10.0,1,100,80
+2  Medium,careful,404,Won,15.6,2,0,4,1,0,0.0,1,100,80
+3  Hard,careful,101,Won,37.5,3,1,7,3,0,0.0,1,100,90
+3  Hard,careful,202,Won,25.3,3,1,8,2,0,0.0,1,100,90
+3  Hard,careful,303,Won,205.4,2,0,6,4,19,103.3,1,100,90
+3  Hard,careful,404,Won,54.8,3,0,7,3,2,12.2,1,100,90

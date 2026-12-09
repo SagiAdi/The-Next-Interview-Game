@@ -29,6 +29,20 @@
 
 הבוט הפשוט מנחש את החידות וכותב תשובה קצרה. ברמה הקלה הוא עונה נכון בממוצע על 0.5 חידות מתוך 4 ומגיע ל"No puzzles left" אחרי כ-20 שניות, לפני שהוא בכלל מגיע לראיון.
 
+## הבדיקות שמייצרות את המספרים
+
+| שאלה | בדיקה | קובץ |
+|---|---|---|
+| 1. פתירות | `SolvabilityTests` | [SolvabilityTests.cs](../Assets/Tests/PlayMode/SolvabilityTests.cs) |
+| 2. ידע נדרש | `How_much_must_a_player_know_to_win_half_of_the_rounds` | [ParameterSearchTests.cs](../Assets/Tests/PlayMode/ParameterSearchTests.cs) |
+| 3. אורך הסיבוב | `How_long_must_the_round_be_on_the_hard_level` | [ParameterSearchTests.cs](../Assets/Tests/PlayMode/ParameterSearchTests.cs) |
+| 4. הסחות דעת | `Harder_levels_take_longer_and_cost_more_time_to_distractions` | [BalanceTests.cs](../Assets/Tests/PlayMode/BalanceTests.cs) |
+| 5. קשרים | `Contacts_decide_the_medium_level_for_a_player_with_a_so_so_interview` | [BalanceTests.cs](../Assets/Tests/PlayMode/BalanceTests.cs) |
+| 6. איכות הראיון | `How_good_must_the_interview_answer_be_to_win_half_of_the_rounds` | [ParameterSearchTests.cs](../Assets/Tests/PlayMode/ParameterSearchTests.cs) |
+| 6. הערכת הראיון | `MockEvaluatorTests` (בדיקות יחידה) | [MockEvaluatorTests.cs](../Assets/Tests/EditMode/MockEvaluatorTests.cs) |
+| 7. שחקן פשוט מול מיומן | `Tutorial_balance`, `Easy_balance`, `Medium_balance`, `Hard_balance` | [BalanceTests.cs](../Assets/Tests/PlayMode/BalanceTests.cs) |
+| חידות סופיות וסיום מוקדם | `A_level_never_creates_more_puzzles_than_its_supply`, `The_round_ends_at_once_when_no_puzzle_is_left_and_the_projects_are_not_enough` | [RulesTests.cs](../Assets/Tests/PlayMode/RulesTests.cs) |
+
 ## תשובות לשאלות
 
 ### 1. האם אפשר לנצח בכל רמה? כן.

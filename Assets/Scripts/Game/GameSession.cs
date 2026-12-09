@@ -27,6 +27,9 @@ public class GameSession : MonoBehaviour
     public event Action<float> TimeChanged;
     public event Action TimeUp;
 
+    // Raised when the number of puzzles that are left in the round changes (-1 = the level has no limit).
+    public event Action<int> PuzzlesLeftChanged;
+
     // Raised when a new live config arrives. It is used by the menu to announce the event.
     public event Action<LiveEvent> LiveEventAvailable;
 
@@ -62,6 +65,15 @@ public class GameSession : MonoBehaviour
 
     public string ResultText { get; set; }
 
+    // The title of the Game Over screen when the round ended before the time was up. Empty = "Time is up".
+    public string ResultTitle { get; set; }
+
+    // Puzzles that are in the puzzle room or still to come. -1 when the level has no limit.
+    public int PuzzlesLeft { get; private set; } = -1;
+
+    // How many puzzles were created in this round. It survives scene changes (City -> Interview -> City).
+    public int PuzzlesSpawned { get; set; }
+
     public string PendingMessage { get; set; }
 
     public int Connections => connectionEndTimes.Count;
@@ -73,7 +85,15 @@ public class GameSession : MonoBehaviour
     public LiveEvent ActiveEvent => roundEvent == neutralEvent ? null : roundEvent;
 
     // The numbers of the round: GameSettings first, then the live event on top.
-    public float RoundSeconds => Settings.roundSeconds * RoundEvent.roundSecondsMultiplier;
+    // A level can have its own length. Without one, GameSettings decides.
+    public float RoundSeconds
+    {
+        get
+        {
+            bool levelDecides = SelectedLevel != null && SelectedLevel.roundSeconds > 0f;
+            return (levelDecides ? SelectedLevel.roundSeconds : Settings.roundSeconds) * RoundEvent.roundSecondsMultiplier;
+        }
+    }
 
     public float ConnectionSeconds => Settings.connectionSeconds * RoundEvent.connectionSecondsMultiplier;
 
@@ -153,7 +173,10 @@ public class GameSession : MonoBehaviour
         IsPaused = false;
         SelectedJob = null;
         ResultText = "";
+        ResultTitle = "";
         PendingMessage = "";
+        PuzzlesSpawned = 0;
+        SetPuzzlesLeft(-1);
         timeUpRaised = false;
         interviewedJobs.Clear();
         connectionEndTimes.Clear();
@@ -192,6 +215,17 @@ public class GameSession : MonoBehaviour
         }
     }
 
+    public void SetPuzzlesLeft(int left)
+    {
+        if (left == PuzzlesLeft)
+        {
+            return;
+        }
+
+        PuzzlesLeft = left;
+        PuzzlesLeftChanged?.Invoke(left);
+    }
+
     public void AddProject(int points)
     {
         Projects += points;
@@ -220,6 +254,25 @@ public class GameSession : MonoBehaviour
         foreach (JobOffer job in SelectedLevel.jobs)
         {
             if (job != null && !interviewedJobs.Contains(job))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // True when the projects that the player has already are enough for a job that he did not interview for yet.
+    public bool HasEnoughProjectsForAJob()
+    {
+        if (SelectedLevel == null)
+        {
+            return true;
+        }
+
+        foreach (JobOffer job in SelectedLevel.jobs)
+        {
+            if (job != null && !interviewedJobs.Contains(job) && Projects >= RequiredProjects(job))
             {
                 return true;
             }

@@ -141,6 +141,7 @@ public class InterviewSession : MonoBehaviour
             else
             {
                 // Nothing is left to apply for, so waiting for the clock would be pointless.
+                session.ResultTitle = "No more jobs";
                 session.ResultText = rejection + " There are no more jobs on the board.";
                 Scenes.Load(Scenes.GameOver);
             }

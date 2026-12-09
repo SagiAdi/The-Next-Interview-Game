@@ -31,6 +31,8 @@ MonoBehaviour:
   - Six months after graduation. 143 applications. 3 replies. All of them said no.
   - Tonight there is one interview, and it is yours. But nobody hires someone with an empty portfolio, and nobody vouches for a stranger.
   - So build projects by solving puzzles. Meet people who will recommend you. Dodge the distractions. Then walk up to the job board and prove it.
+  roundSeconds: 180
+  puzzleSupply: 3
   puzzleMax: 2
   puzzleInterval: 5
   puzzleMinDifficulty: 1

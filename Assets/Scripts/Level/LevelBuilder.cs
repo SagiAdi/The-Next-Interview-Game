@@ -129,6 +129,7 @@ public class LevelBuilder : MonoBehaviour
         }
 
         puzzleSpawner.FreeRadius = puzzleClearance;
+        gameObject.AddComponent<PuzzleSupply>().Watch(puzzleSpawner, Level.puzzleSupply);
         Configure(puzzleSpawner, layout, LevelLayout.Room, Level.puzzleInterval, Level.puzzleMax);
         Configure(contactSpawner, layout, LevelLayout.ContactZone, Level.contactInterval, Level.contactMax);
         Configure(distractionSpawner, layout, LevelLayout.DistractionZone, Level.distractionInterval, Level.distractionMax);

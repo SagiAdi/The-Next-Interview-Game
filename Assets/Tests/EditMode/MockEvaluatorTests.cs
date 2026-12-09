@@ -50,6 +50,41 @@ public class MockEvaluatorTests
     }
 
     [Test]
+    public void Repeating_the_key_words_of_the_question_does_not_help()
+    {
+        string stuffed = string.Join(" ", System.Linq.Enumerable.Repeat("tell about project proud", 40));
+
+        Assert.LessOrEqual(Score(stuffed), 10);
+        Assert.Less(Score(stuffed), Score(FullAnswer));
+    }
+
+    [Test]
+    public void An_answer_with_only_the_key_words_of_the_question_gets_at_most_half()
+    {
+        Assert.LessOrEqual(Score("tell about project proud"), 50);
+    }
+
+    [Test]
+    public void Own_words_are_needed_for_a_top_score()
+    {
+        // Same key words, and more and more different words of its own.
+        int few = Score("tell about project proud games");
+        int many = Score(FullAnswer);
+
+        Assert.Less(few, many);
+        Assert.GreaterOrEqual(many, 80);
+    }
+
+    [Test]
+    public void The_same_extra_word_again_and_again_adds_nothing()
+    {
+        int once = Score("tell about project proud games");
+        int repeated = Score("tell about project proud games games games games games games");
+
+        Assert.LessOrEqual(repeated, once);
+    }
+
+    [Test]
     public void Upper_case_does_not_matter()
     {
         Assert.AreEqual(Score("tell about project proud"), Score("TELL ABOUT PROJECT PROUD"));

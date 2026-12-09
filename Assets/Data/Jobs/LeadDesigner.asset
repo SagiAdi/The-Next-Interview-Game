@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JobOffer
   title: Lead Designer
   salary: 25000
-  requiredProjects: 6
+  requiredProjects: 10
   requiredScore: 90

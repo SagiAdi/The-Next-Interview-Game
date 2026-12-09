@@ -1,9 +1,9 @@
 level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,projectPoints,contacts,distractionHits,secondsLostToDistractions,interviews,finalScore,requiredScore
-2  Medium,careful,101,TimeUp,26.9,2,0,4,0,0,0.0,1,74,80
-2  Medium,careful,202,TimeUp,14.6,2,0,4,0,0,0.0,1,74,80
-2  Medium,careful,303,TimeUp,30.0,3,0,6,0,1,5.9,1,74,80
-2  Medium,careful,404,TimeUp,13.4,2,0,4,0,0,0.0,1,74,80
-2  Medium,careful,101,Won,29.3,2,0,4,3,0,0.0,1,89,80
-2  Medium,careful,202,Won,21.4,2,0,6,2,0,0.0,1,84,80
-2  Medium,careful,303,Won,34.9,3,0,6,3,1,8.8,1,89,80
-2  Medium,careful,404,TimeUp,15.6,2,0,4,1,0,0.0,1,79,80
+2  Medium,careful,101,TimeUp,18.8,3,0,6,0,0,0.0,1,79,80
+2  Medium,careful,202,TimeUp,23.7,3,1,6,0,0,0.0,1,79,80
+2  Medium,careful,303,TimeUp,31.3,4,0,7,0,1,6.8,1,79,80
+2  Medium,careful,404,TimeUp,32.0,4,0,6,0,1,7.3,1,79,80
+2  Medium,careful,101,Won,20.9,3,0,6,2,0,0.0,1,89,80
+2  Medium,careful,202,Won,25.3,3,1,6,3,0,0.0,1,94,80
+2  Medium,careful,303,Won,26.8,4,0,7,3,0,0.0,1,94,80
+2  Medium,careful,404,Won,26.9,4,0,6,3,0,0.0,1,94,80

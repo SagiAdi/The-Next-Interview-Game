@@ -27,6 +27,22 @@ public class Spawner : MonoBehaviour
         set => freeRadius = value;
     }
 
+    // The most objects this spawner creates in total (0 = no limit). The count of what was already created can be set,
+    // so a spawner that is rebuilt in a new scene does not start from zero.
+    public int MaxTotal { get; set; }
+
+    public int TotalSpawned { get; set; }
+
+    // Objects that were created and are still in the scene.
+    public int Alive
+    {
+        get
+        {
+            alive.RemoveAll(item => item == null);
+            return alive.Count;
+        }
+    }
+
     // Raised for every object right after it is created.
     public event System.Action<GameObject> Spawned;
 
@@ -52,7 +68,8 @@ public class Spawner : MonoBehaviour
         alive.RemoveAll(item => item == null);
 
         timer -= Time.deltaTime;
-        if (timer > 0f || prefabs == null || prefabs.Length == 0 || alive.Count >= maxAlive)
+        bool noneLeft = MaxTotal > 0 && TotalSpawned >= MaxTotal;
+        if (timer > 0f || noneLeft || prefabs == null || prefabs.Length == 0 || alive.Count >= maxAlive)
         {
             return;
         }
@@ -74,6 +91,7 @@ public class Spawner : MonoBehaviour
             GameObject prefab = prefabs[Random.Range(0, prefabs.Length)];
             GameObject spawned = Instantiate(prefab, point, Quaternion.identity, transform);
             alive.Add(spawned);
+            TotalSpawned++;
             Spawned?.Invoke(spawned);
             return;
         }

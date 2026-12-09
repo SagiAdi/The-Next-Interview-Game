@@ -103,6 +103,7 @@ public abstract class PlayTestBase
 
         GameSession session = GameSession.Instance;
         session.SelectedLevel = level;
+        session.StartRound(); // the level decides how long the round is, so the clock starts after it is chosen
 
         Result = new GameResult { Level = level.displayName, BotName = bot.Name, Seed = seed };
         using (new RunRecorder(Result))

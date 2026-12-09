@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::JobOffer
   title: Senior Game Developer
   salary: 16000
-  requiredProjects: 4
+  requiredProjects: 6
   requiredScore: 80

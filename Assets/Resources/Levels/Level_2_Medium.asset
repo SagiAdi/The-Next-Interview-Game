@@ -30,6 +30,8 @@ MonoBehaviour:
   jobs:
   - {fileID: 11400000, guid: ed6ca762da162c140bc2f57402d822bb, type: 2}
   storyPages: []
+  roundSeconds: 120
+  puzzleSupply: 5
   puzzleMax: 4
   puzzleInterval: 5
   puzzleMinDifficulty: 1

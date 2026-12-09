@@ -56,6 +56,13 @@ public abstract class Bot
 
     protected Vector2 PlayerPosition => player.position;
 
+    // The player's solid collider is at his feet, 0.3 below the transform (see SetupWizard). Walls are met by the feet,
+    // so the map square the player stands in is the one under his feet. Close to a wall above him, the transform
+    // already is in the wall square although he is still in the corridor.
+    protected static readonly Vector2 FeetOffset = new Vector2(0f, -0.3f);
+
+    protected Vector2 PlayerFeet => PlayerPosition + FeetOffset;
+
     // Called once per frame by the test.
     public void Tick()
     {
@@ -358,7 +365,8 @@ public abstract class Bot
             return false;
         }
 
-        Cell start = ToCell(position);
+        Vector2 feet = position + FeetOffset;
+        Cell start = ToCell(feet);
         List<Cell> path = GridPathfinder.FindPath(
             layout, start,
             cell => layout.At(cell) == LevelLayout.Board,
@@ -373,7 +381,7 @@ public abstract class Bot
         {
             Vector2 here = layout.CellCenter(start);
             Vector2 step = layout.CellCenter(path[0]) - here;
-            Vector2 sideways = position - here;
+            Vector2 sideways = feet - here;
             sideways -= Vector2.Dot(sideways, step) * step;
             wanted = sideways.magnitude > 0.2f ? step * 0.3f - sideways.normalized : step;
         }

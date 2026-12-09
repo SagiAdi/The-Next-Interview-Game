@@ -26,8 +26,10 @@ MonoBehaviour:
   - '#JJJJ...#,,,,,,,#'
   - '#################'
   jobs:
-  - {fileID: 11400000, guid: 9f3aa79a0a7c0f0409dd7a17cc693e72, type: 2}
+  - {fileID: 11400000, guid: 05a8b45a794143bca2add12755ebf6cf, type: 2}
   storyPages: []
+  roundSeconds: 90
+  puzzleSupply: 4
   puzzleMax: 3
   puzzleInterval: 5
   puzzleMinDifficulty: 1

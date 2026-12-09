@@ -22,7 +22,15 @@ public class LevelData : ScriptableObject
     [TextArea, Tooltip("The back story. One page per item. Leave empty for no story.")]
     public string[] storyPages;
 
+    [Header("Round")]
+    [Tooltip("Length of the round in seconds. 0 = use the number from GameSettings.")]
+    public float roundSeconds = 0f;
+
+    [Tooltip("How many puzzles appear in the whole round (each one can be answered once). 0 = no limit.")]
+    public int puzzleSupply = 0;
+
     [Header("How crowded")]
+    [Tooltip("How many puzzles stand in the puzzle room at the same time.")]
     public int puzzleMax = 4;
     public float puzzleInterval = 5f;
 

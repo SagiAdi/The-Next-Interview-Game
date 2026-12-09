@@ -23,6 +23,7 @@ public class RoundHud : MonoBehaviour
         session.TimeChanged += ShowTime;
         session.ProjectsChanged += OnStatsChanged;
         session.ConnectionsChanged += OnStatsChanged;
+        session.PuzzlesLeftChanged += OnStatsChanged;
 
         ShowTime(session.TimeLeft);
         ShowStats();
@@ -38,6 +39,7 @@ public class RoundHud : MonoBehaviour
         session.TimeChanged -= ShowTime;
         session.ProjectsChanged -= OnStatsChanged;
         session.ConnectionsChanged -= OnStatsChanged;
+        session.PuzzlesLeftChanged -= OnStatsChanged;
     }
 
     private void ShowTime(float timeLeft)
@@ -60,6 +62,12 @@ public class RoundHud : MonoBehaviour
 
     private void ShowStats()
     {
-        statsText.text = "Projects " + session.Projects + "      Connections " + session.Connections;
+        string text = "Projects " + session.Projects + "      Connections " + session.Connections;
+        if (session.PuzzlesLeft >= 0)
+        {
+            text += "      Puzzles left " + session.PuzzlesLeft;
+        }
+
+        statsText.text = text;
     }
 }

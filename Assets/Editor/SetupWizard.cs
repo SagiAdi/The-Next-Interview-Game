@@ -50,8 +50,9 @@ public static class SetupWizard
         string[] jobPaths =
         {
             CreateJob("Junior Developer", 8000, 1, 60),
-            CreateJob("Senior Game Developer", 16000, 4, 80),
-            CreateJob("Lead Designer", 25000, 6, 90),
+            CreateJob("Senior Game Developer", 16000, 6, 80),
+            CreateJob("Lead Designer", 25000, 10, 90),
+            CreateJob("Junior Game Developer", 10000, 3, 60),
         };
 
         CreateLevels(jobPaths);
@@ -283,15 +284,16 @@ public static class SetupWizard
         var junior = Load<JobOffer>(jobPaths[0]);
         var senior = Load<JobOffer>(jobPaths[1]);
         var lead = Load<JobOffer>(jobPaths[2]);
+        var juniorGame = Load<JobOffer>(jobPaths[3]);
 
-        CreateLevel("Level_0_Tutorial", 0, "0  Tutorial", true, TutorialRows, new[] { junior }, 2, 5f, 2, 6f, 0, 12f, 1, 1);
-        CreateLevel("Level_1_Easy", 1, "1  Easy", false, EasyRows, new[] { junior }, 3, 5f, 3, 8f, 2, 14f, 1, 2);
-        CreateLevel("Level_2_Medium", 2, "2  Medium", false, MediumRows, new[] { senior }, 4, 5f, 3, 8f, 3, 12f, 1, 3);
-        CreateLevel("Level_3_Hard", 3, "3  Hard", false, HardRows, new[] { lead }, 5, 4f, 3, 10f, 5, 9f, 2, 3);
+        CreateLevel("Level_0_Tutorial", 0, "0  Tutorial", true, TutorialRows, new[] { junior }, 180f, 3, 2, 5f, 2, 6f, 0, 12f, 1, 1);
+        CreateLevel("Level_1_Easy", 1, "1  Easy", false, EasyRows, new[] { juniorGame }, 90f, 4, 3, 5f, 3, 8f, 2, 14f, 1, 2);
+        CreateLevel("Level_2_Medium", 2, "2  Medium", false, MediumRows, new[] { senior }, 120f, 5, 4, 5f, 3, 8f, 3, 12f, 1, 3);
+        CreateLevel("Level_3_Hard", 3, "3  Hard", false, HardRows, new[] { lead }, 120f, 6, 5, 4f, 3, 10f, 5, 9f, 2, 3);
     }
 
     private static void CreateLevel(string fileName, int order, string displayName, bool tutorial, string[] rows, JobOffer[] jobs,
-                                    int puzzleMax, float puzzleInterval, int contactMax, float contactInterval,
+                                    float roundSeconds, int puzzleSupply, int puzzleMax, float puzzleInterval, int contactMax, float contactInterval,
                                     int distractionMax, float distractionInterval, int puzzleMinDifficulty, int puzzleMaxDifficulty)
     {
         var level = LoadOrCreate<LevelData>(LevelsFolder + "/" + fileName + ".asset");
@@ -301,6 +303,8 @@ public static class SetupWizard
         level.rows = rows;
         level.jobs = jobs;
         level.storyPages = tutorial ? StoryPages : new string[0];
+        level.roundSeconds = roundSeconds;
+        level.puzzleSupply = puzzleSupply;
         level.puzzleMax = puzzleMax;
         level.puzzleInterval = puzzleInterval;
         level.puzzleMinDifficulty = puzzleMinDifficulty;

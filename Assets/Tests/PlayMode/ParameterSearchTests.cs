@@ -74,16 +74,15 @@ public class ParameterSearchTests : PlayTestBase
     public IEnumerator How_long_must_the_round_be_on_the_hard_level()
     {
         LevelData level = LoadLevel(3);
-        GameSettings settings = LoadSettings();
 
-        float low = 30f;
-        float high = settings.roundSeconds;
+        float low = 20f;
+        float high = level.roundSeconds;
         for (int step = 0; step < Steps; step++)
         {
             float seconds = (low + high) / 2f;
             var results = new List<GameResult>();
             yield return PlayManyAsync(level, seed => new CarefulBot(seed), Seeds, results,
-                adjust: () => Override(() => settings.roundSeconds, v => settings.roundSeconds = v, seconds));
+                adjust: () => Override(() => level.roundSeconds, v => level.roundSeconds = v, seconds));
             if (WinRate(results) >= 0.5f) high = seconds;
             else low = seconds;
         }

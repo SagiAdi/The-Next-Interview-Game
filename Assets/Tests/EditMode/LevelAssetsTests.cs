@@ -68,4 +68,38 @@ public class LevelAssetsTests
             Assert.GreaterOrEqual(level.Layout.CellsOf(LevelLayout.Room).Count, level.puzzleMax * 4, level.displayName);
         }
     }
+
+    [Test]
+    public void Every_level_has_a_limited_supply_of_puzzles_that_can_pay_for_its_job()
+    {
+        foreach (LevelData level in levels)
+        {
+            Assert.Greater(level.puzzleSupply, 0, level.displayName + ": the supply must be limited.");
+            Assert.GreaterOrEqual(level.puzzleSupply * level.puzzleMaxDifficulty, level.jobs[0].requiredProjects,
+                level.displayName + ": even a perfect player could not earn enough projects.");
+        }
+    }
+
+    [Test]
+    public void The_puzzles_decide_the_round_a_player_who_guesses_cannot_win_by_luck()
+    {
+        // The job needs at least about half of all the project points that the puzzles of the level can give.
+        // The tutorial is the only exception, it is there to teach.
+        foreach (LevelData level in levels.Where(level => !level.tutorial))
+        {
+            float averagePoints = level.puzzleSupply * (level.puzzleMinDifficulty + level.puzzleMaxDifficulty) / 2f;
+            Assert.GreaterOrEqual(level.jobs[0].requiredProjects * 2f, averagePoints, level.displayName);
+        }
+    }
+
+    [Test]
+    public void Every_level_has_its_own_round_length_and_the_tutorial_has_the_most_time()
+    {
+        foreach (LevelData level in levels)
+        {
+            Assert.Greater(level.roundSeconds, 0f, level.displayName);
+        }
+
+        Assert.AreEqual(levels.Max(level => level.roundSeconds), levels[0].roundSeconds, "The tutorial has the most time.");
+    }
 }

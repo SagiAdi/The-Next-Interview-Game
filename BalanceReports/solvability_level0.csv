@@ -1,0 +1,3 @@
+level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,projectPoints,contacts,distractionHits,secondsLostToDistractions,interviews,finalScore,requiredScore
+0  Tutorial,careful,1,Won,8.4,1,0,1,1,0,0.0,1,100,60
+0  Tutorial,careful,2,Won,9.8,1,0,1,1,0,0.0,1,100,60

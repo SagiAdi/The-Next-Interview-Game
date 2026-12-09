@@ -33,6 +33,8 @@ MonoBehaviour:
   - So build projects by solving puzzles. Meet people who will recommend you. Dodge the distractions. Then walk up to the job board and prove it.
   puzzleMax: 2
   puzzleInterval: 5
+  puzzleMinDifficulty: 1
+  puzzleMaxDifficulty: 1
   contactMax: 2
   contactInterval: 6
   distractionMax: 0

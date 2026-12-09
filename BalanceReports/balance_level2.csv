@@ -1,0 +1,9 @@
+level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,projectPoints,contacts,distractionHits,secondsLostToDistractions,interviews,finalScore,requiredScore
+2  Medium,careful,101,Won,29.1,2,0,4,3,0,0.0,1,100,80
+2  Medium,careful,202,Won,18.2,2,0,4,2,0,0.0,1,100,80
+2  Medium,careful,303,Won,36.1,3,0,6,3,1,10.0,1,100,80
+2  Medium,careful,404,Won,15.6,2,0,4,1,0,0.0,1,100,80
+2  Medium,naive,101,TimeUp,23.5,2,2,4,0,0,0.0,1,41,80
+2  Medium,naive,202,TimeUp,90.7,2,15,4,0,0,0.0,1,41,80
+2  Medium,naive,303,TimeUp,39.3,2,5,5,0,0,0.0,1,41,80
+2  Medium,naive,404,TimeUp,47.2,2,5,5,0,1,7.6,1,41,80

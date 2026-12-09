@@ -40,7 +40,8 @@ public class MenuScreen : MonoBehaviour
             t,
             "Move: arrow keys / WASD, or the on-screen stick.\n" +
             "Face a puzzle or a person and press E (or the Interact button).\n" +
-            "Puzzles give projects. People give connections, a bonus in the interview.\n" +
+            "Puzzles are Python and Java questions. You get ONE try: a wrong answer and the puzzle is gone.\n" +
+            "A right answer gives projects (harder = more). People give connections, a bonus in the interview.\n" +
             "Dodge the red distractions: every hit costs you time.\n" +
             "Use the Job Board when you have enough projects. You have 5 minutes to get hired.",
             32, new Vector2(0, 40), new Vector2(1500, 300));

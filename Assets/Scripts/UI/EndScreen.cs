@@ -12,8 +12,10 @@ public class EndScreen : MonoBehaviour
         Transform t = canvas.transform;
         UIBuilder.CreatePanel(t, new Color(0.08f, 0.1f, 0.16f), new Vector2(4000, 4000), Vector2.zero, "Background");
 
-        string title = won ? "You got the job!" : "Time is up";
-        string body = won
+        // A lost round has a result text only when the player ran out of jobs (see InterviewSession).
+        bool outOfJobs = !won && !string.IsNullOrEmpty(GameSession.Instance.ResultText);
+        string title = won ? "You got the job!" : outOfJobs ? "No more jobs" : "Time is up";
+        string body = won || outOfJobs
             ? GameSession.Instance.ResultText
             : "No offer this round. Build more projects and connections, then try again.";
 

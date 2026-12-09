@@ -19,6 +19,14 @@ public class Spawner : MonoBehaviour
     private ContactFilter2D solidOnly;
     private float timer;
 
+    // How much free space a new object needs around it. A level can ask for more (for example so that nothing
+    // appears in a narrow doorway).
+    public float FreeRadius
+    {
+        get => freeRadius;
+        set => freeRadius = value;
+    }
+
     // Raised for every object right after it is created.
     public event System.Action<GameObject> Spawned;
 

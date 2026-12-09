@@ -209,6 +209,25 @@ public class GameSession : MonoBehaviour
         return interviewedJobs.Contains(job);
     }
 
+    // True when the job board of the chosen level still has a job that the player did not interview for.
+    public bool HasJobLeft()
+    {
+        if (SelectedLevel == null)
+        {
+            return false;
+        }
+
+        foreach (JobOffer job in SelectedLevel.jobs)
+        {
+            if (job != null && !interviewedJobs.Contains(job))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public void MarkInterviewed(JobOffer job)
     {
         interviewedJobs.Add(job);

@@ -18,6 +18,9 @@ public class LevelBuilder : MonoBehaviour
     [SerializeField] private Spawner contactSpawner;
     [SerializeField] private Spawner distractionSpawner;
 
+    [SerializeField, Tooltip("A puzzle needs this much free space around it. More than half of a one-square doorway, so a puzzle never blocks a doorway.")]
+    private float puzzleClearance = 0.9f;
+
     private Tile cityTile;
     private Tile roomTile;
     private Tile wallTile;
@@ -39,9 +42,28 @@ public class LevelBuilder : MonoBehaviour
         roomTile = MakeTile(RoomColor);
         wallTile = MakeTile(WallColor);
 
+        puzzleSpawner.Spawned += OnPuzzleSpawned;
+
         BuildTiles(Level.Layout);
         PlaceObjects(Level.Layout);
         FitCamera(Level.Layout);
+    }
+
+    private void OnDestroy()
+    {
+        if (puzzleSpawner != null)
+        {
+            puzzleSpawner.Spawned -= OnPuzzleSpawned;
+        }
+    }
+
+    // The level decides how hard its puzzles are.
+    private void OnPuzzleSpawned(GameObject spawned)
+    {
+        if (spawned.TryGetComponent(out PuzzleStation station))
+        {
+            station.SetDifficultyRange(Level.puzzleMinDifficulty, Level.puzzleMaxDifficulty);
+        }
     }
 
     private static Tile MakeTile(Color color)
@@ -106,6 +128,7 @@ public class LevelBuilder : MonoBehaviour
             board.SetJobs(Level.jobs);
         }
 
+        puzzleSpawner.FreeRadius = puzzleClearance;
         Configure(puzzleSpawner, layout, LevelLayout.Room, Level.puzzleInterval, Level.puzzleMax);
         Configure(contactSpawner, layout, LevelLayout.ContactZone, Level.contactInterval, Level.contactMax);
         Configure(distractionSpawner, layout, LevelLayout.DistractionZone, Level.distractionInterval, Level.distractionMax);

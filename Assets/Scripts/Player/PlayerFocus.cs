@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // The player's focus. A distraction that hits the player costs round time.
@@ -10,6 +11,9 @@ public class PlayerFocus : MonoBehaviour, IDistractable
 
     private float readyTime;
 
+    // Raised after every hit that cost time. The number is the seconds that were lost.
+    public event Action<float> Distracted;
+
     public void LoseFocus(float seconds)
     {
         GameSession session = GameSession.Instance;
@@ -20,6 +24,7 @@ public class PlayerFocus : MonoBehaviour, IDistractable
 
         readyTime = Time.time + recoverSeconds;
         session.SpendTime(seconds);
+        Distracted?.Invoke(seconds);
 
         if (messages != null)
         {

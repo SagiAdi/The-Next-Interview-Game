@@ -1,0 +1,3 @@
+level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,projectPoints,contacts,distractionHits,secondsLostToDistractions,interviews,finalScore,requiredScore
+1  Easy,careful,1,Won,10.2,1,0,1,1,0,0.0,1,100,60
+1  Easy,careful,2,Won,10.4,1,0,1,1,0,0.0,1,100,60

@@ -1,6 +1,6 @@
 public enum Outcome
 {
-    // The bot got the job (the Win scene was loaded).
+    // The bot reached the salary goal (the Win scene was loaded).
     Won,
 
     // The round clock ran out (the Game Over scene was loaded).
@@ -23,10 +23,18 @@ public class GameResult
 
     public int PuzzlesRight;
     public int PuzzlesWrong;
+    // The project points the bot had at the end (the points of interviews were used up).
     public int ProjectPoints;
 
-    // How many contacts the player met.
+    // All the points the bot earned with puzzles, also those that interviews used up.
+    public int PointsEarned;
+
+    // How many contacts the player talked to (and said yes to).
     public int Contacts;
+
+    // The total salary of the jobs the player got, and how many jobs that were.
+    public int SalaryTotal;
+    public int JobsGot;
 
     public int DistractionHits;
     public float SecondsLostToDistractions;
@@ -46,12 +54,12 @@ public class GameResult
     public int PuzzlesTried => PuzzlesRight + PuzzlesWrong;
 
     public static string CsvHeader =>
-        "level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,projectPoints,contacts,distractionHits," +
-        "secondsLostToDistractions,interviews,finalScore,requiredScore";
+        "level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,pointsEarned,contacts,distractionHits," +
+        "secondsLostToDistractions,interviews,jobsGot,salaryTotal,finalScore,requiredScore";
 
     public string CsvRow =>
         string.Join(",", Level, BotName, Seed, Outcome, RoundSecondsUsed.ToString("F1", System.Globalization.CultureInfo.InvariantCulture),
-                    PuzzlesRight, PuzzlesWrong, ProjectPoints, Contacts, DistractionHits,
+                    PuzzlesRight, PuzzlesWrong, PointsEarned, Contacts, DistractionHits,
                     SecondsLostToDistractions.ToString("F1", System.Globalization.CultureInfo.InvariantCulture),
-                    Interviews, FinalScore, RequiredScore);
+                    Interviews, JobsGot, SalaryTotal, FinalScore, RequiredScore);
 }

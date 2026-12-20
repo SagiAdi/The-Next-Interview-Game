@@ -54,13 +54,14 @@ public class InterviewScreen : MonoBehaviour
     private void Submit()
     {
         submitButton.interactable = false;
-        feedbackText.text = "Evaluating...";
+        feedbackText.color = Color.white;
+        TextReveal.Of(feedbackText).Type("Evaluating...", 20f);
         interview.SubmitAnswer(answerField.text);
     }
 
     private void ShowQuestion(int number, int total, string question)
     {
-        questionText.text = "Question " + number + " of " + total + "\n\n" + question;
+        TextReveal.Of(questionText).Type("Question " + number + " of " + total + "\n\n" + question, 140f);
         answerField.text = "";
         submitButton.interactable = true;
     }
@@ -73,7 +74,8 @@ public class InterviewScreen : MonoBehaviour
 
     private void ShowScore(int score)
     {
-        feedbackText.text = "Answer score: " + score + " / 100";
+        feedbackText.color = score >= 70 ? new Color(0.55f, 1f, 0.6f) : score >= 50 ? new Color(1f, 0.85f, 0.35f) : new Color(1f, 0.5f, 0.5f);
+        TextReveal.Of(feedbackText).Count(0, score, 0.7f, value => "Answer score: " + value + " / 100");
     }
 
     private void ShowResult(InterviewResult result)
@@ -81,7 +83,8 @@ public class InterviewScreen : MonoBehaviour
         questionText.text = "Interview complete. Making the decision...";
         answerField.text = "";
         submitButton.interactable = false;
-        feedbackText.text = "Average " + result.Average + " + connections bonus " + result.Bonus
-                            + " = final score " + result.Final + " (needed " + result.Required + ")";
+        feedbackText.color = result.Final >= result.Required ? new Color(0.55f, 1f, 0.6f) : new Color(1f, 0.55f, 0.5f);
+        TextReveal.Of(feedbackText).Count(result.Average, result.Final, 0.9f, value =>
+            "Average " + result.Average + " + connections bonus " + result.Bonus + " = final score " + value + " (needed " + result.Required + ")");
     }
 }

@@ -16,10 +16,10 @@ public class EndScreen : MonoBehaviour
         // (no jobs left, or no puzzles left). See InterviewSession and PuzzleSupply.
         GameSession session = GameSession.Instance;
         bool endedEarly = !won && !string.IsNullOrEmpty(session.ResultTitle);
-        string title = won ? "You got the job!" : endedEarly ? session.ResultTitle : "Time is up";
+        string title = won ? "Goal reached!" : endedEarly ? session.ResultTitle : "Time is up";
         string body = won || endedEarly
             ? session.ResultText
-            : "No offer this round. Build more projects and connections, then try again.";
+            : "Salary " + session.TotalSalary + " of the " + session.SalaryGoal + " you needed. Solve more puzzles, meet the right people, then try again.";
 
         UIBuilder.CreateText(t, title, 90, new Vector2(0, 250), new Vector2(1600, 140));
         UIBuilder.CreateText(t, body, 40, new Vector2(0, 0), new Vector2(1500, 300));

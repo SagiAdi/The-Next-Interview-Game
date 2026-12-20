@@ -13,6 +13,3 @@ MonoBehaviour:
   m_Name: GameSettings
   m_EditorClassIdentifier: Assembly-CSharp::GameSettings
   roundSeconds: 300
-  connectionSeconds: 90
-  bonusPerConnection: 5
-  maxConnectionBonus: 15

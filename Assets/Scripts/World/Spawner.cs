@@ -15,6 +15,7 @@ public class Spawner : MonoBehaviour
     private float freeRadius = 0.5f;
 
     private readonly List<GameObject> alive = new List<GameObject>();
+    private Vector2[] spawnPoints;
     private readonly List<Collider2D> overlaps = new List<Collider2D>();
     private ContactFilter2D solidOnly;
     private float timer;
@@ -32,6 +33,9 @@ public class Spawner : MonoBehaviour
     public int MaxTotal { get; set; }
 
     public int TotalSpawned { get; set; }
+
+    // The prefabs this spawner creates. A level can use them without the spawner, for example for the contacts.
+    public GameObject[] Prefabs => prefabs;
 
     // Objects that were created and are still in the scene.
     public int Alive
@@ -56,6 +60,13 @@ public class Spawner : MonoBehaviour
         timer = Mathf.Min(timer, interval);
     }
 
+    // Instead of one big rectangle, the objects appear around these points (a little to the side of each one).
+    // Null = use the rectangle of Configure.
+    public void SetSpawnPoints(Vector2[] centers)
+    {
+        spawnPoints = centers != null && centers.Length > 0 ? centers : null;
+    }
+
     private void Awake()
     {
         solidOnly = new ContactFilter2D();
@@ -78,11 +89,21 @@ public class Spawner : MonoBehaviour
         SpawnAtFreePoint();
     }
 
+    private Vector2 RandomPoint()
+    {
+        if (spawnPoints != null)
+        {
+            return spawnPoints[Random.Range(0, spawnPoints.Length)] + Random.insideUnitCircle * 0.35f;
+        }
+
+        return new Vector2(Random.Range(areaMin.x, areaMax.x), Random.Range(areaMin.y, areaMax.y));
+    }
+
     private void SpawnAtFreePoint()
     {
         for (int attempt = 0; attempt < 20; attempt++)
         {
-            Vector2 point = new Vector2(Random.Range(areaMin.x, areaMax.x), Random.Range(areaMin.y, areaMax.y));
+            Vector2 point = RandomPoint();
             if (Physics2D.OverlapCircle(point, freeRadius, solidOnly, overlaps) > 0)
             {
                 continue;

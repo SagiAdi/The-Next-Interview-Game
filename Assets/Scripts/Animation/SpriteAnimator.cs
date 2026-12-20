@@ -38,13 +38,24 @@ public class SpriteAnimator : MonoBehaviour
             return;
         }
 
-        if (Mathf.Abs(velocity.x) > Mathf.Abs(velocity.y))
+        Face(velocity);
+    }
+
+    // Turns the character towards a direction, without walking (for a person who looks at the player).
+    public void Face(Vector2 towards)
+    {
+        if (towards.sqrMagnitude < 0.0001f)
         {
-            direction = velocity.x < 0f ? 1 : 2;
+            return;
+        }
+
+        if (Mathf.Abs(towards.x) > Mathf.Abs(towards.y))
+        {
+            direction = towards.x < 0f ? 1 : 2;
         }
         else
         {
-            direction = velocity.y < 0f ? 0 : 3;
+            direction = towards.y < 0f ? 0 : 3;
         }
     }
 

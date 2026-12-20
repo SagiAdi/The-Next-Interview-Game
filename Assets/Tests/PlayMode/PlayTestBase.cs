@@ -16,7 +16,7 @@ using Object = UnityEngine.Object;
 public abstract class PlayTestBase
 {
     protected const float FrameSeconds = 1f / 20f;
-    protected const float MaxGameSeconds = 420f;
+    protected const float MaxGameSeconds = 900f;
 
     private readonly List<Action> restoreActions = new List<Action>();
     private readonly List<string> errors = new List<string>();

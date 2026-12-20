@@ -61,6 +61,7 @@ public static class UIBuilder
         var button = go.AddComponent<Button>();
         button.targetGraphic = image;
         button.onClick.AddListener(onClick);
+        go.AddComponent<ButtonFx>();
         Place(go, parent, pos, size);
         CreateText(go.transform, label, 36, Vector2.zero, size);
         return button;

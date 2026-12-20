@@ -36,7 +36,7 @@ public static class SetupWizard
         EnsureFolder("Assets", "Resources");
 
         // Character sheets: 128x128 PNG = 4 directions x 4 frames, each 32x32.
-        foreach (string sheet in new[] { "player", "npc_a", "npc_b", "npc_c" })
+        foreach (string sheet in new[] { "player", "npc_a", "npc_b", "npc_c", "npc_d", "npc_e" })
         {
             ImportSheet(CharactersFolder + "/" + sheet + ".png");
         }
@@ -47,12 +47,18 @@ public static class SetupWizard
         LoadOrCreate<JobBoardChannel>(JobBoardOpenedPath);
         LoadOrCreate<GameSettings>("Assets/Resources/GameSettings.asset");
 
+        // The pay grows faster than the projects the job uses up, so a big job is worth more than two small ones,
+        // but it asks for a better interview score and a failed interview still costs the projects.
         string[] jobPaths =
         {
             CreateJob("Junior Developer", 8000, 1, 60),
-            CreateJob("Senior Game Developer", 16000, 6, 80),
-            CreateJob("Lead Designer", 25000, 10, 90),
+            CreateJob("QA Tester", 4000, 1, 50),
             CreateJob("Junior Game Developer", 10000, 3, 60),
+            CreateJob("Gameplay Programmer", 17000, 5, 70),
+            CreateJob("Senior Game Developer", 28000, 7, 80),
+            CreateJob("Technical Lead", 40000, 9, 86),
+            CreateJob("Lead Designer", 55000, 11, 90),
+            CreateJob("Studio Director", 80000, 14, 95),
         };
 
         CreateLevels(jobPaths);
@@ -70,14 +76,14 @@ public static class SetupWizard
         Wire(station, "messages", messages);
         SavePrefab(stationObject, StationPrefabPath);
 
-        // Three contact prefabs with different looks. The spawner picks one at random.
-        string[] npcSheets = { "npc_a", "npc_b", "npc_c" };
+        // Five contact prefabs with different looks. The placer picks one for every person.
+        string[] npcSheets = { "npc_a", "npc_b", "npc_c", "npc_d", "npc_e" };
         var contactPrefabPaths = new string[npcSheets.Length];
         for (int i = 0; i < npcSheets.Length; i++)
         {
             GameObject npc = BuildVisual("ContactNPC_" + npcSheets[i], Vector2.zero, Vector2.one, Color.white, false, 1);
             Wire(npc.AddComponent<ContactNPC>(), "messages", messages);
-            AddAnimator(npc, CharactersFolder + "/" + npcSheets[i] + ".png", true);
+            AddAnimator(npc, CharactersFolder + "/" + npcSheets[i] + ".png", false);
             contactPrefabPaths[i] = PrefabsFolder + "/ContactNPC_" + npcSheets[i] + ".prefab";
             SavePrefab(npc, contactPrefabPaths[i]);
         }
@@ -213,8 +219,10 @@ public static class SetupWizard
 
     // ---------- levels ----------
 
-    // The maps. One character per square: # wall, . city, comma puzzle room, P start, J job board,
-    // c contacts appear here, d distractions appear here. LevelLayout checks every map.
+    // The maps. One character per square: # wall, . city, comma puzzle room, i interview room, P start, J job board,
+    // c a place where a contact can stand, d distractions appear here. LevelLayout checks every map.
+    // The tutorial map is small and fits on the screen. The other maps are big: the camera follows the player,
+    // and the people hide in the offices and the streets.
     private static readonly string[] TutorialRows =
     {
         "###############",
@@ -230,45 +238,104 @@ public static class SetupWizard
 
     private static readonly string[] EasyRows =
     {
-        "#################",
-        "#cc..d..#,,,,,,,#",
-        "#cc.....#,,,,,,,#",
-        "#.......,,,,,,,,#",
-        "#...P...,,,,,,,,#",
-        "#.......,,,,,,,,#",
-        "#....dd.#,,,,,,,#",
-        "#JJJJ...#,,,,,,,#",
-        "#################",
+        "########################################",
+        "#..............#########....#,,,,,,,,,,#",
+        "#..#######.....#.......#....#,,,,,,,,,,#",
+        "#..#.....#.....#.c.....#....#,,,,,,,,,,#",
+        "#..#.....#.....#.......#....#,,,,,,,,,,#",
+        "#..#..c..#.....#.....c.#....#,,,,,,,,,,#",
+        "#..#.....#.....#.......#....#,,,,,,,,,,#",
+        "#..#.....#.....####.####..c.#,,,,,,,,,,#",
+        "#..###.###..................#,,,,,,,,,,#",
+        "#...........................#,,,,,,,,,,#",
+        "#............c......##......,,,,,,,,,,,#",
+        "#....c..........P...##..dd..,,,,,,,,,,,#",
+        "#..........dd.......##..dd..,,,,,,,,,,,#",
+        "#..........dd...............#,,,,,,,,,,#",
+        "######ii#####...............#,,,,,,,,,,#",
+        "#iiiiiiiiiii#...####.#####..#,,,,,,,,,,#",
+        "#iiiiiiiiiii#...#........#..#,,,,,,,,,,#",
+        "#iiiiiiiiiii#...#........#..#,,,,,,,,,,#",
+        "#iiiiiiiiiii#...#.....c..#..#,,,,,,,,,,#",
+        "#iiiiiiiiiii#...#........#..#,,,,,,,,,,#",
+        "#iiiiiiiiiii#...#........#..#,,,,,,,,,,#",
+        "#iiiiiiiiiii#...##########..#,,,,,,,,,,#",
+        "#iiJJJJJiiii#...............#,,,,,,,,,,#",
+        "########################################",
     };
 
     private static readonly string[] MediumRows =
     {
-        "###################",
-        "#cc....#,,,,,,,,,,#",
-        "#cc.##.#,,,,,,,,,,#",
-        "#...##.#,,,##,,,,,#",
-        "#......,,,,##,,,,,#",
-        "#..P...,,,,,,,,,,,#",
-        "#......#,,,##,,,,,#",
-        "#.##...#,,,##,,,,,#",
-        "#.##dd.#,,,,,,,,,,#",
-        "#JJJJ..#,,,,,,,,,,#",
-        "###################",
+        "####################################################",
+        "#....................................#,,,,,,,,,,,,,#",
+        "#.########....##########.............#,,,,,,,,,,,,,#",
+        "#.#......#....#........#....########.#,,,,,,,,,,,,,#",
+        "#.#..c...#....#.c......#....#......#.#,,,,,,,,,,,,,#",
+        "#.#......#....#........#....#......#.#,,,,,,,,,,,,,#",
+        "#.#......#....#......c.#....#...c..#.#,,,,,,,,,,,,,#",
+        "#.#......#....#........#....#......#.#,,,,,,,,,,,,,#",
+        "#.###.####....#........#....#......#.#,,,,,,,,,,,,,#",
+        "#.............####.#####....#......#.#,,,,,,,,,,,,,#",
+        "#...........................###.####.#,,,,,,,,,,,,,#",
+        "#.#######............................#,,,,,,,,,,,,,#",
+        "#.#.....#..#............##...........#,,,,,,,,,,,,,#",
+        "#.#.c...#..#.......dd...##...........#,,,,,,,,,,,,,#",
+        "#.#.............P..dd...##....dd.....,,,,,,,,,,,,,,#",
+        "#.#.....#...c...............c.dd.....,,,,,,,,,,,,,,#",
+        "#.#######............................#,,,,,,,,,,,,,#",
+        "#.........dd.........................#,,,,,,,,,,,,,#",
+        "#.........dd.....####.#####..........#,,,,,,,,,,,,,#",
+        "#######ii######..#........#.########.#,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiii#..#........#.#......#.#,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiii#..#........#.#......#.#,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiii#..#.....c..#.....c..#.#,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiii#c.#........#.#......#.#,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiii#..#........#.#......#.#,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiii#..#........#.#......#.#,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiii#..##########.########.#,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiii#......................#,,,,,,,,,,,,,#",
+        "#iiJJJJJJiiiii#......................#,,,,,,,,,,,,,#",
+        "####################################################",
     };
 
     private static readonly string[] HardRows =
     {
-        "#####################",
-        "#cc.dd...#,,,,,,,,,,#",
-        "#cc......#,,,,,,,,,,#",
-        "#..##.##.#,,,,##,,,,#",
-        "#..#...#.#,,,,##,,,,#",
-        "#....P...,,,,,,,,,,,#",
-        "#..#...#.#,,,,##,,,,#",
-        "#..##.##.#,,,,##,,,,#",
-        "#....dd..#,,,,,,,,,,#",
-        "#JJJJJ...#,,,,,,,,,,#",
-        "#####################",
+        "################################################################",
+        "#.............................................#,,,,,,,,,,,,,,,,#",
+        "#.########...#########...#########...########.#,,,,,,,,,,,,,,,,#",
+        "#.#......#...#.......#...#.......#...#......#.#,,,,,,,,,,,,,,,,#",
+        "#.#......#...#.c.....#...#.......#...#......#.#,,,,,,,,,,,,,,,,#",
+        "#.#..c...#...#.......#...#.c...c.#...#..c...#.#,,,,,,,,,,,,,,,,#",
+        "#.#......#...#.......#...#.......#...#......#.#,,,,,,,,,,,,,,,,#",
+        "#.#......#...#.......#...#.......#...#......#.#,,,,,,,,,,,,,,,,#",
+        "#.#......#...####.####...#.......#...#......#.#,,,,,,,,,,,,,,,,#",
+        "#.###.####...............####.####...#......#.#,,,,,,,,,,,,,,,,#",
+        "#...........c........................###.####.#,,,,,,,,,,,,,,,,#",
+        "#..........##.......c.P.......................#,,,,,,,,,,,,,,,,#",
+        "#..........##..........c...........##.........#,,,,,,,,,,,,,,,,#",
+        "#.########.........................##.........#,,,,,,,,,,,,,,,,#",
+        "#.#......#....####.####...########............#,,,,,,,,,,,,,,,,#",
+        "#.#......#....#.......#...#......#.c..........#,,,,,,,,,,,,,,,,#",
+        "#.#...........#.......#dd.#......#............#,,,,,,,,,,,,,,,,#",
+        "#.#..c...#....#.......#dd.#......#............,,,,,,,,,,,,,,,,,#",
+        "#.#......#....#...c...#.......c..#............#,,,,,,,,,,,,,,,,#",
+        "#.#......#....#.......#...#......#............#,,,,,,,,,,,,,,,,#",
+        "#.########....#.......#...#......#....dd......#,,,,,,,,,,,,,,,,#",
+        "#.............#########...#......#....dd......#,,,,,,,,,,,,,,,,#",
+        "#.........................########............#,,,,,,,,,,,,,,,,#",
+        "#.............................................#,,,,,,,,,,,,,,,,#",
+        "########i########..##c........................#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiiiii#..##...............#########.#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiiiii#.dd....#####.#####.#.......#c#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiiiii#.dd....#.........#.#.......#.#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiii##ii#....dd.#.........#.#.......#.#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiii##ii#....dd.#.........#.....c...#.#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiiiii#.......#....c....#.#.......#.#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiiiii#.......#.........#.#.......#.#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiiiii#.......#.........#.#.......#.#,,,,,,,,,,,,,,,,#",
+        "#iiiiiiiiiiiiiii#.......#.........#.#########.#,,,,,,,,,,,,,,,,#",
+        "#iiiJJJJJJiiiiii#.......###########...........#,,,,,,,,,,,,,,,,#",
+        "################################################################",
     };
 
     private static readonly string[] StoryPages =
@@ -278,23 +345,76 @@ public static class SetupWizard
         "So build projects by solving puzzles. Meet people who will recommend you. Dodge the distractions. Then walk up to the job board and prove it.",
     };
 
+    // The people of the game. Every conversation costs seconds and gives interview points; the ratio is different
+    // for everybody, so the player has to choose who is worth the time.
+    private static ContactProfile Person(string name, string role, string company, float seconds, int bonus, string line)
+    {
+        return new ContactProfile { personName = name, role = role, company = company, timeCostSeconds = seconds, interviewBonus = bonus, line = line };
+    }
+
+    private static readonly ContactProfile Maya = Person("Maya Cohen", "Junior Artist", "Pixel Forge", 4f, 2,
+        "Show me your portfolio one day. A finished project says more than a CV.");
+    private static readonly ContactProfile Dan = Person("Dan Peretz", "Junior Gameplay Programmer", "Tiny Orbit", 5f, 3,
+        "I got my first job because a friend put in a word. I will do the same for you.");
+    private static readonly ContactProfile Noa = Person("Noa Katz", "QA Lead", "Bluebyte Games", 6f, 3,
+        "Test your own games before anyone else does. Interviewers can tell.");
+    private static readonly ContactProfile Omer = Person("Omer Barak", "Producer", "Lumen Games", 8f, 4,
+        "Tell them what you shipped, not what you planned.");
+    private static readonly ContactProfile Gil = Person("Gil Amit", "Intern", "Cloudy Studio", 8f, 1,
+        "I do not really know anyone yet. But the coffee here is good!");
+    private static readonly ContactProfile Yael = Person("Yael Mizrahi", "Art Director", "Lumen Games", 9f, 5,
+        "Know the company before you walk in. Play their last game.");
+    private static readonly ContactProfile Avi = Person("Avi Dahan", "Senior Engine Programmer", "Skyline Studios", 10f, 6,
+        "I will tell my team about you. Do not make me regret it.");
+    private static readonly ContactProfile Lior = Person("Lior Avraham", "Freelance Consultant", "Self-employed", 6f, 2,
+        "I know a bit of everybody, and not much about anybody.");
+    private static readonly ContactProfile Shir = Person("Shir Ben-David", "Tech Lead", "Skyline Studios", 12f, 7,
+        "Be honest about what you do not know. A lead hires people who learn.");
+    private static readonly ContactProfile Tal = Person("Tal Shapira", "Creative Director", "Orbital Games", 14f, 9,
+        "A good idea with a bad pitch loses. Practice saying yours out loud.");
+    private static readonly ContactProfile Ron = Person("Ron Levi", "Head of Hiring", "Big Games Inc.", 18f, 12,
+        "Most people talk about themselves. Ask me what the team needs, and you will stand out.");
+
+    private static readonly ContactProfile[] TutorialContacts = { Maya, Dan };
+    private static readonly ContactProfile[] EasyContacts = { Maya, Dan, Noa, Omer, Gil };
+    private static readonly ContactProfile[] MediumContacts = { Dan, Noa, Yael, Avi, Omer, Gil };
+    private static readonly ContactProfile[] HardContacts = { Dan, Avi, Yael, Tal, Ron, Shir, Lior, Gil };
+
     private static void CreateLevels(string[] jobPaths)
     {
         EnsureFolder("Assets/Resources", "Levels");
-        var junior = Load<JobOffer>(jobPaths[0]);
-        var senior = Load<JobOffer>(jobPaths[1]);
-        var lead = Load<JobOffer>(jobPaths[2]);
-        var juniorGame = Load<JobOffer>(jobPaths[3]);
+        var juniorDeveloper = Load<JobOffer>(jobPaths[0]);
+        var qaTester = Load<JobOffer>(jobPaths[1]);
+        var juniorGameDeveloper = Load<JobOffer>(jobPaths[2]);
+        var gameplayProgrammer = Load<JobOffer>(jobPaths[3]);
+        var seniorGameDeveloper = Load<JobOffer>(jobPaths[4]);
+        var technicalLead = Load<JobOffer>(jobPaths[5]);
+        var leadDesigner = Load<JobOffer>(jobPaths[6]);
+        var studioDirector = Load<JobOffer>(jobPaths[7]);
 
-        CreateLevel("Level_0_Tutorial", 0, "0  Tutorial", true, TutorialRows, new[] { junior }, 180f, 3, 2, 5f, 2, 6f, 0, 12f, 1, 1);
-        CreateLevel("Level_1_Easy", 1, "1  Easy", false, EasyRows, new[] { juniorGame }, 90f, 4, 3, 5f, 3, 8f, 2, 14f, 1, 2);
-        CreateLevel("Level_2_Medium", 2, "2  Medium", false, MediumRows, new[] { senior }, 120f, 5, 4, 5f, 3, 8f, 3, 12f, 1, 3);
-        CreateLevel("Level_3_Hard", 3, "3  Hard", false, HardRows, new[] { lead }, 120f, 6, 5, 4f, 3, 10f, 5, 9f, 2, 3);
+        // The goal is a total salary. On Easy: Gameplay Programmer alone (5 projects), or QA Tester and Junior Game Developer (4).
+        // On Medium: Technical Lead alone (9), or Senior and Junior Game Developer (10).
+        // On Hard: Studio Director alone (14), or Lead Designer and Senior (18).
+        CreateLevel("Level_0_Tutorial", 0, "0  Tutorial", true, TutorialRows, new[] { juniorDeveloper }, TutorialContacts,
+                    salaryGoal: 8000, roundSeconds: 180f, puzzleSupply: 3, puzzleMax: 2, puzzleInterval: 5f,
+                    distractionMax: 0, distractionInterval: 12f, puzzleMinDifficulty: 1, puzzleMaxDifficulty: 1);
+        CreateLevel("Level_1_Easy", 1, "1  Easy", false, EasyRows, new[] { qaTester, juniorGameDeveloper, gameplayProgrammer }, EasyContacts,
+                    salaryGoal: 14000, roundSeconds: 210f, puzzleSupply: 7, puzzleMax: 4, puzzleInterval: 5f,
+                    distractionMax: 3, distractionInterval: 16f, puzzleMinDifficulty: 1, puzzleMaxDifficulty: 2);
+        CreateLevel("Level_2_Medium", 2, "2  Medium", false, MediumRows,
+                    new[] { juniorGameDeveloper, gameplayProgrammer, seniorGameDeveloper, technicalLead }, MediumContacts,
+                    salaryGoal: 38000, roundSeconds: 300f, puzzleSupply: 9, puzzleMax: 5, puzzleInterval: 5f,
+                    distractionMax: 5, distractionInterval: 12f, puzzleMinDifficulty: 1, puzzleMaxDifficulty: 3);
+        CreateLevel("Level_3_Hard", 3, "3  Hard", false, HardRows,
+                    new[] { gameplayProgrammer, seniorGameDeveloper, technicalLead, leadDesigner, studioDirector }, HardContacts,
+                    salaryGoal: 80000, roundSeconds: 420f, puzzleSupply: 10, puzzleMax: 6, puzzleInterval: 4f,
+                    distractionMax: 10, distractionInterval: 8f, puzzleMinDifficulty: 2, puzzleMaxDifficulty: 3);
     }
 
     private static void CreateLevel(string fileName, int order, string displayName, bool tutorial, string[] rows, JobOffer[] jobs,
-                                    float roundSeconds, int puzzleSupply, int puzzleMax, float puzzleInterval, int contactMax, float contactInterval,
-                                    int distractionMax, float distractionInterval, int puzzleMinDifficulty, int puzzleMaxDifficulty)
+                                    ContactProfile[] contacts, int salaryGoal, float roundSeconds, int puzzleSupply, int puzzleMax,
+                                    float puzzleInterval, int distractionMax, float distractionInterval,
+                                    int puzzleMinDifficulty, int puzzleMaxDifficulty)
     {
         var level = LoadOrCreate<LevelData>(LevelsFolder + "/" + fileName + ".asset");
         level.order = order;
@@ -302,6 +422,8 @@ public static class SetupWizard
         level.tutorial = tutorial;
         level.rows = rows;
         level.jobs = jobs;
+        level.contacts = contacts;
+        level.salaryGoal = salaryGoal;
         level.storyPages = tutorial ? StoryPages : new string[0];
         level.roundSeconds = roundSeconds;
         level.puzzleSupply = puzzleSupply;
@@ -309,8 +431,6 @@ public static class SetupWizard
         level.puzzleInterval = puzzleInterval;
         level.puzzleMinDifficulty = puzzleMinDifficulty;
         level.puzzleMaxDifficulty = puzzleMaxDifficulty;
-        level.contactMax = contactMax;
-        level.contactInterval = contactInterval;
         level.distractionMax = distractionMax;
         level.distractionInterval = distractionInterval;
         EditorUtility.SetDirty(level);

@@ -2,7 +2,7 @@
 
 > *כל משרה מתחילה בפרויקט אחד. הראיון הוא המקום שבו מוכיחים אותו.*
 
-משחק דו-ממדי ב-Unity על חיפוש עבודה. השחקן מסתובב בעיר, פותר חידות כדי לצבור פרויקטים, יוצר קשרים עם אנשים, מתחמק מהסחות דעת, ואז מתראיין למשרה.
+משחק דו-ממדי ב-Unity על חיפוש עבודה. השחקן מסתובב בעיר גדולה, פותר חידות כדי לצבור פרויקטים, מחפש אנשים שיכולים לתת לו קשרים (ובוחר אם זה שווה לו את הזמן), מתחמק מהסחות דעת, ומתראיין למשרות. המטרה בכל רמה: להגיע לסכום משכורת כולל, בעבודה אחת קשה או בכמה עבודות קטנות.
 
 **קישורים**
 
@@ -21,22 +21,28 @@
 
 ## איך משחקים
 
-1. **פרויקטים:** בחדר החידות (מימין) עומדים מול חידה ולוחצים E. החידות הן שאלות תכנות בפייתון ובג'אווה (מה הקוד מדפיס, איזה באג יש בו). **יש ניסיון אחד בלבד:** תשובה נכונה מוסיפה נקודות פרויקט (חידה קשה נותנת יותר), ותשובה שגויה מעלימה את החידה. **מספר החידות בכל רמה מוגבל** (בראש המסך כתוב "Puzzles left"), ולכן אי אפשר לנסות שוב ושוב. כשנגמרו החידות ואין מספיק פרויקטים לאף משרה, הסיבוב נגמר מיד.
-2. **קשרים:** עומדים מול אדם בעיר ולוחצים E. כל קשר פעיל 90 שניות ונותן בונוס של 5 נקודות בראיון (עד 15).
-3. **הסחות דעת:** הכדורים האדומים והסגולים קופצים בעיר. כל פגיעה מורידה זמן מהשעון, ופגיעה חזקה מורידה יותר.
-4. **לוח המשרות:** כשיש מספיק פרויקטים, עומדים מול הלוח הכחול, לוחצים E ובוחרים משרה.
-5. **הראיון:** עונים על שלוש שאלות. הציון הסופי הוא ממוצע התשובות ועוד בונוס הקשרים. הציון של כל תשובה: מילות המפתח השונות של השאלה שהופיעו בתשובה (חצי מהציון) ומילים שונות משלך שאינן בשאלה (החצי השני). חזרה על אותן מילים לא משפרת את הציון.
+העיר גדולה מהמסך, והמצלמה עוקבת אחרי השחקן. **במיני-מפה בפינה הימנית העליונה** רואים איפה **חדר החידות** (כחול, מימין) ואיפה **מרכז הראיונות** (ירוק), ואת מיקום השחקן (נקודה צהובה). **אנשי הקשר לא מופיעים במיני-מפה**: צריך למצוא אותם בעיר, וחיפוש עולה זמן.
 
-| משרה | פרויקטים נדרשים | ציון נדרש |
-|---|---|---|
-| Junior Developer | 1 | 60 |
-| Junior Game Developer | 3 | 60 |
-| Senior Game Developer | 6 | 80 |
-| Lead Designer | 10 | 90 |
-| Senior Game Developer | 4 | 80 |
-| Lead Designer | 6 | 90 |
+1. **פרויקטים:** בחדר החידות עומדים מול חידה ולוחצים E. החידות הן שאלות תכנות בפייתון ובג'אווה (מה הקוד מדפיס, איזה באג יש בו). **יש ניסיון אחד בלבד:** תשובה נכונה מוסיפה נקודות פרויקט (חידה קשה נותנת יותר), ותשובה שגויה מעלימה את החידה. **מספר החידות בכל רמה מוגבל** (בראש המסך כתוב "Puzzles left"). כשהחידות נגמרו והפרויקטים שנשארו לא מספיקים כדי להגיע ליעד המשכורת, הסיבוב נגמר מיד.
+2. **קשרים, עם בחירה:** עומדים מול אדם ולוחצים E. נפתח חלון שמראה מי האדם, **כמה שניות מהסיבוב השיחה תעלה** וכמה **נקודות בונוס בכל ראיון** היא תיתן. השחקן בוחר **Accept** או **Not now**. אנשים שונים נותנים דברים שונים: ג'וניור זול וחלש (Maya Cohen: 4 שניות, 2 נקודות), בכיר יקר וחזק (Avi Dahan: 10 שניות, 6 נקודות, Ron Levi: 18 שניות, 12 נקודות), ויש גם עסקה גרועה (Gil Amit, מתמחה: 8 שניות בשביל נקודה אחת). הבונוס נשאר עד סוף הסיבוב.
+3. **הסחות דעת:** הכדורים האדומים והסגולים קופצים ברחובות. כל פגיעה מורידה זמן מהשעון (והמסך רועד), ופגיעה חזקה מורידה יותר.
+4. **לוח המשרות:** במרכז הראיונות עומדים מול הלוח, לוחצים E ובוחרים משרה. כל משרה דורשת **מספר פרויקטים שונה**, **ציון ראיון שונה** ומשלמת **משכורת לפי הקושי**. **הפרויקטים נצרכים בכל ראיון**, גם אם נדחו.
+5. **הראיון:** עונים על שלוש שאלות. הציון הסופי הוא ממוצע התשובות ועוד בונוס הקשרים. הציון של כל תשובה: מילות המפתח השונות של השאלה שהופיעו בתשובה (חצי מהציון) ומילים שונות משלך שאינן בשאלה (החצי השני). חזרה על אותן מילים לא משפרת את הציון. אחרי הראיון חוזרים לעיר עם המשכורת שנוספה.
 
-**ניצחון:** התקבלתם למשרה. **הפסד:** חמש הדקות נגמרו לפני שהתקבלתם.
+**ניצחון:** סכום המשכורות מכל העבודות שהתקבלתם אליהן הגיע ליעד הרמה. אפשר להגיע אליו בעבודה אחת קשה או בכמה קטנות, ולכל דרך יש מחיר: עבודה קשה צריכה הרבה פרויקטים וציון גבוה, וכמה קטנות צריכות כמה ראיונות. **הפסד:** הזמן נגמר, או שאין יותר חידות ומשרות שמגיעים בהן ליעד.
+
+| משרה | משכורת | פרויקטים | ציון נדרש |
+|---|---|---|---|
+| QA Tester | 4,000 | 1 | 50 |
+| Junior Developer (מדריך בלבד) | 8,000 | 1 | 60 |
+| Junior Game Developer | 10,000 | 3 | 60 |
+| Gameplay Programmer | 17,000 | 5 | 70 |
+| Senior Game Developer | 28,000 | 7 | 80 |
+| Technical Lead | 40,000 | 9 | 86 |
+| Lead Designer | 55,000 | 11 | 90 |
+| Studio Director | 80,000 | 14 | 95 |
+
+המשכורת עולה מהר יותר מהפרויקטים, ולכן משרה גדולה שווה יותר משתי קטנות, אבל היא דורשת ציון גבוה יותר.
 
 | פעולה | מחשב | טלפון |
 |---|---|---|
@@ -71,25 +77,31 @@
 
 ### ארבע רמות ותפריט
 
-כל רמה היא נכס `LevelData` ([LevelData.cs](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelData.cs#L6-L53)) שמכיל מפה כטקסט, את המשרות שעל הלוח ואת מידת העומס (כמה חידות, אנשים והסחות). ארבעת הנכסים נוצרים ב-[SetupWizard.CreateLevels](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Editor/SetupWizard.cs#L280-L291) ונמצאים ב-`Assets/Resources/Levels`. התפריט טוען אותם אוטומטית, ולכן רמה חדשה היא רק נכס חדש.
+כל רמה היא נכס `LevelData` ([LevelData.cs](Assets/Scripts/Level/LevelData.cs)) שמכיל מפה כטקסט, את המשרות שעל הלוח, את אנשי הקשר של הרמה, את יעד המשכורת ואת מידת העומס (כמה חידות והסחות). ארבעת הנכסים נוצרים ב-[SetupWizard.CreateLevels](Assets/Editor/SetupWizard.cs) ונמצאים ב-`Assets/Resources/Levels`. התפריט טוען אותם אוטומטית, ולכן רמה חדשה היא רק נכס חדש.
 
-| רמה | מפה | משרה | חידות בסיבוב (במקביל) | הסחות במקביל | אורך הסיבוב |
-|---|---|---|---|---|---|
-| 0 Tutorial | 15×9, חדר חידות אחד, בלי הסחות | Junior (1 פרויקט, ציון 60) | 3 (2) | 0 | 180 שנ' |
-| 1 Easy | 17×9, העיר המקורית | Junior Game Developer (3 פרויקטים, ציון 60) | 4 (3) | 2 | 90 שנ' |
-| 2 Medium | 19×11, עמודי בטון בעיר וגוש בחדר החידות | Senior (6 פרויקטים, ציון 80) | 5 (4) | 3 | 120 שנ' |
-| 3 Hard | 21×11, פתח צר אחד, עמודים בעיר ובחדר | Lead (10 פרויקטים, ציון 90) | 6 (5) | 5 | 120 שנ' |
+| רמה | מפה | יעד משכורת | משרות על הלוח | אנשי קשר | חידות בסיבוב (במקביל) | הסחות במקביל | אורך הסיבוב |
+|---|---|---|---|---|---|---|---|
+| 0 Tutorial | 15×9, על המסך, חדר חידות אחד | 8,000 | Junior Developer | 2 | 3 (2) | 0 | 180 שנ' |
+| 1 Easy | 40×24, מרכז ראיונות, 5 משרדים | 14,000 | QA Tester, Junior Game Developer, Gameplay Programmer | 5 | 7 (4) | 3 | 210 שנ' |
+| 2 Medium | 52×30, 10 מקומות לאנשים | 38,000 | Junior Game Developer, Gameplay, Senior, Technical Lead | 6 | 9 (5) | 5 | 300 שנ' |
+| 3 Hard | 64×36, 16 מקומות לאנשים, פתח צר בחדר החידות | 80,000 | Gameplay, Senior, Technical Lead, Lead Designer, Studio Director | 8 | 10 (6) | 10 | 420 שנ' |
 
-כל חידה נותנת 1 עד 3 נקודות פרויקט לפי הקושי, והמשרה דורשת בערך חצי מכל הנקודות האפשריות או יותר, כך שהידע בתכנות מכריע ולא ניחוש מזל ([LevelAssetsTests](Assets/Tests/EditMode/LevelAssetsTests.cs) בודק את היחס הזה). אורך הסיבוב נקבע בכל רמה בנכס `LevelData`, וה-`GameSettings` הוא ברירת המחדל.
+דרכים להגיע ליעד: בקלה Gameplay Programmer אחד (5 פרויקטים), או QA Tester ו-Junior Game Developer (4 פרויקטים, שני ראיונות). בבינונית Technical Lead אחד (9), או Senior ו-Junior Game Developer (10). בקשה Studio Director אחד (14), או Lead Designer ו-Senior (18).
+
+**אורך הסיבוב:** השעון רץ רק בזמן שהשחקן הולך בעיר. הוא עוצר בחלון חידה, בלוח המשרות, בחלון איש קשר ובראיון, ולכן הזמן הוא זמן הליכה, חיפוש והתחמקות, ולא זמן קריאה. הבוט המתוחכם מסיים את הרמות ב-40 עד 85 שניות הליכה (ראו [balance-results.md](docs/balance-results.md)), ואורכי הסיבוב הם בערך פי 4 עד 5 מזה, כדי שאדם שמסתובב, מחפש אנשים ונפגע מהסחות לא ירגיש לחוץ.
+
+כל חידה נותנת 1 עד 3 נקודות פרויקט לפי הקושי, ויעד המשכורת דורש בערך חצי מכל הנקודות האפשריות או יותר, כך שברמות הבינונית והקשה הידע בתכנות מכריע ולא ניחוש מזל (ברמה הקלה מזל יכול לעזור, ראו [balance-results.md](docs/balance-results.md)) ([LevelAssetsTests](Assets/Tests/EditMode/LevelAssetsTests.cs) בודק את היחס הזה). אורך הסיבוב נקבע בכל רמה בנכס `LevelData`, וה-`GameSettings` הוא ברירת המחדל.
+
+אנשי הקשר (`ContactProfile`: שם, תפקיד, חברה, שניות, בונוס, משפט) מוגדרים לכל רמה בנפרד. **מקומם אקראי בכל סיבוב** (כל אחד על אחד ממשבצות ה-`c` במפה), ואחרי ראיון הם נשארים באותם מקומות (`GameSession` זוכר אותם), ומי ששחקן כבר דיבר איתו נעלם. בכל רמה יש מספר מקומות גדול ממספר האנשים, ובדיקה (`LevelAssetsTests`) דורשת שיהיו בה עסקאות טובות וגם גרועות, כדי שהבחירה תהיה אמיתית.
 
 קצב ההופעה של האובייקטים בכל רמה (כל הערכים נמצאים בנכסי `Level_*.asset` ונשנים מה-Inspector):
 
-| רמה | חידה חדשה כל | אנשי קשר במקביל | איש קשר חדש כל | הסחה חדשה כל |
-|---|---|---|---|---|
-| 0 Tutorial | 5 שנ' | 2 | 6 שנ' | בלי הסחות |
-| 1 Easy | 5 שנ' | 3 | 8 שנ' | 14 שנ' |
-| 2 Medium | 5 שנ' | 3 | 8 שנ' | 12 שנ' |
-| 3 Hard | 4 שנ' | 3 | 10 שנ' | 9 שנ' |
+| רמה | חידה חדשה כל | הסחה חדשה כל |
+|---|---|---|
+| 0 Tutorial | 5 שנ' | בלי הסחות |
+| 1 Easy | 5 שנ' | 16 שנ' |
+| 2 Medium | 5 שנ' | 12 שנ' |
+| 3 Hard | 4 שנ' | 8 שנ' |
 
 #### הקשר לסעיפי העיצוב הקודמים
 - **חוויית השחקן והזרימה:** מדריך הפתיחה מממש את [סעיף 2.2, תחושת שליטה והשפעה](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L111) ואת [סעיף 2.3, משוב על הצלחה או כישלון](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L118): החץ והטקסט נותנים משוב מיידי על כל שלב.
@@ -97,16 +109,18 @@
 - **בניית העולם והקושי:** שלוש הרמות הנוספות מבוססות על [סעיף 1.2, רמות הקושי](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L27) ועל [סעיף 1.3, קושי דינמי](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L67): הקושי עולה בגודל המפה, בכמות ההסחות ובמשרה שצריך להשיג.
 - **סיפור הרקע:** שלושת עמודי הפתיחה הם [סעיף 5.2, איך מעבירים את הסיפור](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L208), ומבוססים על [סעיף 5.1, סיפור הרקע](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/dramatic-elements.md#L202) ועל [הסיפור האינטראקטיבי](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/story/the-next-interview.twee).
 
-המפה נכתבת כשורות טקסט (`#` קיר, `.` עיר, `,` חדר חידות, `P` התחלה, `J` לוח משרות, `c` אזור אנשים, `d` אזור הסחות). [LevelLayout](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelLayout.cs#L38-L243) קורא אותה, [LevelLayout.Validate](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelLayout.cs#L195-L242) בודק שאפשר לשחק בה (נקודת התחלה אחת, לוח משרות, חדר חידות, הכול נגיש מההתחלה בחיפוש BFS, וגבולות סגורים), ו-[LevelBuilder](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L6-L135) בונה ממנה ב-Tilemap שני שכבות: רצפה וקירות עם `TilemapCollider2D` אחד ממוזג ([LevelBuilder.BuildTiles](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L56-L87)). אזורי ההופעה מחושבים מהמפה ונשלחים למפיצים ([LevelBuilder.PlaceObjects](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L98-L112), [Spawner.Configure](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/World/Spawner.cs#L26-L33)), והמצלמה מתאימה את עצמה לגודל המפה ([FitCamera](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Level/LevelBuilder.cs#L128-L134)).
+המפה נכתבת כשורות טקסט (`#` קיר, `.` עיר, `,` חדר חידות, `i` רצפת מרכז הראיונות, `J` לוח משרות בתוך המרכז, `P` התחלה, `c` מקום אפשרי לאיש קשר, `d` מקום להסחות). [LevelLayout](Assets/Scripts/Level/LevelLayout.cs) קורא אותה, ו-`LevelLayout.Validate` בודק שאפשר לשחק בה: נקודת התחלה אחת, לוח משרות, חדר חידות ומרכז ראיונות, הכול נגיש מההתחלה בחיפוש BFS, וגבולות סגורים. [LevelBuilder](Assets/Scripts/Level/LevelBuilder.cs) בונה ממנה Tilemap בשתי שכבות (רצפה וקירות עם `TilemapCollider2D` אחד ממוזג), מציב את הלוח, את האנשים ואת אזורי ההופעה, ומגדיר את המצלמה והמיני-מפה. מפה קטנה (המדריך) נכנסת כולה במסך. מפה גדולה מוצגת מקרוב, ו-[CameraFollow](Assets/Scripts/Level/CameraFollow.cs) עוקבת אחרי השחקן, לא יוצאת מגבולות המפה וגם מרעידה את המסך בפגיעת הסחה. [MiniMap](Assets/Scripts/UI/MiniMap.cs) מצייר טקסטורה של משבצת לפיקסל מאותה מפה, ובכוונה צובע את מקומות האנשים וההסחות כמו העיר, כך שהם לא מסגירים את מקומם.
 
 ### בדיקות יחידה
 
-בתיקייה `Assets/Tests/EditMode` יש 54 בדיקות (Window ← General ← Test Runner ← EditMode ← Run All):
+בתיקייה `Assets/Tests/EditMode` יש 75 בדיקות (Window ← General ← Test Runner ← EditMode ← Run All):
 
 | קובץ | מה נבדק |
 |---|---|
-| `LevelLayoutTests.cs` | קריאת מפה, שגיאות על שורות לא שוות ועל תו לא מוכר, מרכזי משבצות, גבולות, חיפוש BFS, מפה חתוכה בקיר, שתי נקודות התחלה, קצה פתוח |
-| `LevelAssetsTests.cs` | ארבעת הנכסים האמיתיים: כולם ניתנים למשחק, לכל אחד משרה, הרמות מתקשות, רק במדריך יש סיפור |
+| `LevelLayoutTests.cs` | קריאת מפה, שגיאות על שורות לא שוות ועל תו לא מוכר, מרכזי משבצות, גבולות, חיפוש BFS, מפה חתוכה בקיר, שתי נקודות התחלה, קצה פתוח, מרכז ראיונות שחייב להיות נגיש |
+| `LevelAssetsTests.cs` | ארבעת הנכסים האמיתיים: כולם ניתנים למשחק, מפות גדלות, יש מקום לכל איש קשר ועוד, אנשים שלמים ושונים, יש עסקאות טובות וגרועות, יעד משכורת שאפשר להגיע אליו בעבודה אחת גדולה או בכמה קטנות, משכורת ופרויקטים וציון עולים יחד, הרמות מתקשות וזמן הסיבוב גדל |
+| `SalaryPlanTests.cs` | חישוב הלוגיקה של המשכורת: הקבוצה הזולה ביותר של משרות שמגיעה ליעד, ואם אפשר להגיע ליעד בכלל |
+| `MiniMapTests.cs` | הטקסטורה של המיני-מפה: פיקסל למשבצת, הכיוון נכון, ומקומות האנשים וההסחות לא נראים |
 | `TutorialFlowTests.cs` | סדר השלבים, דילוג על שלב שכבר הושלם, אירוע על כל שינוי |
 | `PuzzleBankTests.cs` | בנק 36 שאלות התכנות תקין (ארבע תשובות שונות, אינדקס נכון, שלוש רמות קושי), והחפיסה מערבבת בלי חזרות עד שהשאלות נגמרות |
 | `MockEvaluatorTests.cs` | ציון הראיון הלא-מקוון: מילות מפתח, מילים משלך, חזרה על מילים לא עוזרת, גבולות 0 עד 100 |
@@ -116,7 +130,7 @@
 
 ### עיצוב הקוד
 
-כל רכיב אחראי להתנהגות אחת: `LevelLayout` (מפה), `LevelBuilder` (בנייה), `TutorialFlow` (מצבי המדריך), `TutorialGuide` (חץ וטקסט), `StoryPanel` (סיפור), `MenuScreen` (בחירת רמה). כל המספרים של הרמות (גודל, עומס, משרות) יושבים בנכסי `LevelData` ובעורך של יוניטי, ולא בקוד. קבועי התצוגה של המדריך (גובה וקפיצת החץ) הם קבועים עם שם בראש [TutorialGuide](https://github.com/SagiAdi/The-Next-Interview-Game/blob/main/Assets/Scripts/Tutorial/TutorialGuide.cs#L9-L13).
+כל רכיב אחראי להתנהגות אחת: `LevelLayout` (מפה), `LevelBuilder` (בנייה), `CameraFollow` (מצלמה), `MiniMap` (מיני-מפה), `ContactPlacer` (מיקום האנשים), `ContactPanel` (החלון של איש הקשר), `SalaryPlan` (חישובי משכורת, בלי Unity), `TutorialFlow` (מצבי המדריך), `TutorialGuide` (חץ וטקסט), `StoryPanel` (סיפור), `MenuScreen` (בחירת רמה). כל המספרים של הרמות (גודל, עומס, משרות) יושבים בנכסי `LevelData` ובעורך של יוניטי, ולא בקוד. קבועי התצוגה של המדריך (גובה וקפיצת החץ) הם קבועים עם שם בראש [TutorialGuide](Assets/Scripts/Tutorial/TutorialGuide.cs).
 
 
 ## בדיקות משחק ובוטים (מטלה 7)
@@ -129,15 +143,29 @@
 
 | רכיב | תפקיד (אחד לכל קובץ) |
 |---|---|
-| [Bot.cs](Assets/Tests/PlayMode/Bot.cs) | בסיס משותף: הליכה בעזרת BFS, שימוש באותו קלט כמו אדם, חלונות החידה, לוח המשרות והראיון, זיהוי תקיעה |
-| [NaiveBot.cs](Assets/Tests/PlayMode/NaiveBot.cs) | הבוט הפשוט: מנחש, לא פוגש אנשים, לא מתחמק, תשובת ראיון קצרה |
-| [CarefulBot.cs](Assets/Tests/PlayMode/CarefulBot.cs) | הבוט המתוחכם: יודע 80%, מתחמק מהסחות, פוגש שלושה אנשים, תשובה מלאה |
+| [Bot.cs](Assets/Tests/PlayMode/Bot.cs) | בסיס משותף: הליכה בעזרת BFS, שימוש באותו קלט כמו אדם, חלונות החידה, איש הקשר, לוח המשרות והראיון, זיהוי תקיעה. הבוט רואה רק את מה שעל המסך ומחפש אנשים בעיר לפי המיני-מפה |
+| [NaiveBot.cs](Assets/Tests/PlayMode/NaiveBot.cs) | הבוט הפשוט: מנחש, שואף למשרה הזולה ביותר בפרויקטים, לא מחפש ולא פוגש אנשים, לא מתחמק, תשובת ראיון קצרה |
+| [CarefulBot.cs](Assets/Tests/PlayMode/CarefulBot.cs) | הבוט המתוחכם: יודע 80%, מתכנן בעזרת `SalaryPlan` את קבוצת המשרות הזולה ביותר שמגיעה ליעד, מתחמק מהסחות, מחפש אנשים בעיר רק כשהציון שלו לא מספיק לאף משרה, ומקבל רק עסקאות משתלמות, תשובה מלאה |
 | [GridPathfinder.cs](Assets/Tests/PlayMode/GridPathfinder.cs) | חיפוש BFS על מפת הרמה |
 | [RunRecorder.cs](Assets/Tests/PlayMode/RunRecorder.cs) | מאזין לאירועי המשחק בלבד ומחשב מדדים. המשחק לא יודע שהוא קיים |
 | [PlayTestBase.cs](Assets/Tests/PlayMode/PlayTestBase.cs) | `captureDeltaTime = 1/20`, זרעי אקראיות, שחזור פרמטרים שנשתנו |
 | [BalanceReport.cs](Assets/Tests/PlayMode/BalanceReport.cs) | כתיבת קבצי CSV |
 
-הבדיקות: `SolvabilityTests` (בוט מושלם מנצח בכל רמה), `BalanceTests` (בוט מתוחכם מול פשוט, קשרים, זמן והסחות), `RulesTests` (כללי המשחק), `SmokeTests` (כל הסצנות), `ParameterSearchTests` (חיפוש בינארי, מסומנות `Explicit`). מריצים ב-Window > General > Test Runner > PlayMode. כל 25 בדיקות ה-PlayMode הרגילות (ועוד 3 בדיקות חיפוש שרצות ביד) ו-54 בדיקות ה-EditMode עוברות.
+הבדיקות: `SolvabilityTests` (בוט מושלם מנצח בכל רמה), `BalanceTests` (בוט מתוחכם מול פשוט, קשרים, זמן והסחות), `RulesTests` (כללי המשחק), `SmokeTests` (כל הסצנות), `ParameterSearchTests` (חיפוש בינארי, מסומנות `Explicit`). מריצים ב-Window > General > Test Runner > PlayMode. כל 31 בדיקות ה-PlayMode הרגילות (ועוד 3 בדיקות חיפוש שרצות ביד) ו-75 בדיקות ה-EditMode עוברות.
+
+---
+
+## אנימציות ואפקטים
+
+האנימציות נוספו כדי שהמשחק ירגיש רציני ומלוטש. כולן **לא חוסמות**: הן רק מציגות, והלוגיקה של המשחק לא תלויה בהן ולא מחכה להן (הבוטים והבדיקות רצים עם ובלעדיהן). האפקטים החלונות והטקסטים רצים בזמן אמיתי (`unscaledDeltaTime`), ולכן עובדים גם כשהמשחק מושהה בחלון חידה.
+
+| קבוצה | מה רואים | קובץ |
+|---|---|---|
+| **דמויות** | דמויות חדשות בפיקסל ארט (32×32, 4 כיוונים ו-4 פריימים): חליפה, עניבה ותיק לשחקן, שלושה סוגי תלבושות ושיער לאנשי הקשר (חמש דמויות שונות). רגליים וידיים מתנדנדות בהליכה, קפיצה קלה בכל צעד, צל מתחת לרגליים וקו מתאר כהה. איש קשר מסתובב לעבר השחקן כשהוא מתקרב | [Art/Characters](Assets/Art/Characters), [SpriteAnimator.Face](Assets/Scripts/Animation/SpriteAnimator.cs), [ContactNPC](Assets/Scripts/World/ContactNPC.cs) |
+| **מסכים וחלונות** | חלונות החידה, איש הקשר ולוח המשרות קופצים פנימה ומתבהרים. כפתורים גדלים מעט מתחת לעכבר ושוקעים בלחיצה. מסך שחור שנעלם בכל כניסה לסצנה. שאלת הראיון מתגלה אות אחרי אות, וציון התשובה והציון הסופי "סופרים" למעלה וצבועים לפי ההצלחה. השעון הופך כתום ב-30 השניות האחרונות ואדום ופועם ב-10 האחרונות. המשכורת רצה למספר החדש ומספרי ה-HUD "קופצים" כשהם משתנים. הודעות נעלמות בהדרגה | [PanelPop](Assets/Scripts/Effects/PanelPop.cs), [ButtonFx](Assets/Scripts/Effects/ButtonFx.cs), [ScreenFade](Assets/Scripts/Effects/ScreenFade.cs), [TextReveal](Assets/Scripts/Effects/TextReveal.cs), [RoundHud](Assets/Scripts/UI/RoundHud.cs), [MessageLabel](Assets/Scripts/UI/MessageLabel.cs) |
+| **העולם והאפקטים** | רצפה עם גוון משתנה ורבועי אבן, קירות מלבנים עם קצה בהיר, זוהר פועם מתחת לחידות, לאנשים וללוח המשרות כדי שיראו מרחוק. אבק מאחורי השחקן בהליכה. בפגיעת הסחה: הבהוב אדום, רעידת מצלמה, ניצוצות וטקסט "-5 s". בתשובה נכונה ניצוצות ירוקים וטקסט "+2 projects", ובשיחה עם איש קשר ניצוצות וטקסט "+3 pts" ו-"-8 s" | [PlaceholderArt](Assets/Scripts/Utils/PlaceholderArt.cs), [LevelBuilder](Assets/Scripts/Level/LevelBuilder.cs), [Glow](Assets/Scripts/Effects/Glow.cs), [PlayerEffects](Assets/Scripts/Effects/PlayerEffects.cs), [Puff](Assets/Scripts/Effects/Puff.cs), [FloatingText](Assets/Scripts/Effects/FloatingText.cs), [CameraFollow.Shake](Assets/Scripts/Level/CameraFollow.cs) |
+
+הדמויות נוצרות בסקריפט [tools/make_characters.py](tools/make_characters.py) שמצייר אותן פיקסל אחרי פיקסל (פייתון ו-Pillow, בלי תמונות מוכנות), ו-`SetupWizard` מייבא את הקבצים כגיליון ספרייטים.
 
 ---
 
@@ -163,20 +191,22 @@
 Assets/
 ├── Scripts/
 │   ├── Player/      PlayerInputReader, PlayerMover, InteractionSensor, PlayerInteractor, PlayerFocus
-│   ├── World/       Interactable, PuzzleStation, ContactNPC, JobBoardZone, Spawner
+│   ├── World/       Interactable, PuzzleStation, ContactNPC, ContactPlacer, JobBoardZone, Spawner, PuzzleSupply
+│   ├── Level/       LevelData, LevelLayout, LevelBuilder, CameraFollow
 │   ├── Obstacles/   Distraction, DistractionLauncher, IDistractable
-│   ├── Game/        GameSession, RoundTimer, RoundRules, Scenes
+│   ├── Game/        GameSession, SalaryPlan, RoundTimer, RoundRules, Scenes
 │   ├── Interview/   InterviewSession, InterviewResult, IInterviewEvaluator, MockEvaluator, AiEvaluator
 │   ├── Puzzle/      PuzzleBank, PuzzleDeck, PuzzleDealer, PuzzleQuestion
 │   ├── UI/          RoundHud, MessageLabel, InteractPrompt, TouchControls, VirtualJoystick,
-│   │                PuzzlePanel, JobBoardPanel, InterviewScreen, MenuScreen, EndScreen, UIBuilder
-│   ├── Events/      EventChannel, MessageChannel, PuzzleRequestChannel, JobBoardChannel
-│   ├── Data/        GameSettings, JobOffer, DistractionType  (מחלקות ScriptableObject)
+│   │                PuzzlePanel, ContactPanel, JobBoardPanel, MiniMap, InterviewScreen, MenuScreen, EndScreen, UIBuilder
+│   ├── Events/      EventChannel, MessageChannel, PuzzleRequestChannel, JobBoardChannel, ContactChannel
+│   ├── Data/        GameSettings, JobOffer, DistractionType  (מחלקות ScriptableObject), ContactProfile
 │   ├── Animation/   SpriteAnimator, VelocityAnimationDriver
+│   ├── Effects/     FloatingText, Puff, Glow, PlayerEffects, PanelPop, ButtonFx, TextReveal, ScreenFade
 │   └── Utils/       Placeholder, PlaceholderArt
 ├── Data/            קובצי הנתונים: Jobs, Distractions, Events, Physics
 ├── Resources/       GameSettings.asset
-├── Prefabs/         PuzzleStation, ContactNPC (x3), Distraction
+├── Prefabs/         PuzzleStation, ContactNPC (x5), Distraction
 ├── Scenes/          Menu, City, Interview, Win, GameOver
 ├── Art/             דמויות
 └── Editor/          SetupWizard, WebBuild
@@ -376,7 +406,7 @@ classDiagram
 
 ## ניהול חי (מטלה 5, Live Ops)
 
-המשחק טוען בהתחלה קובץ קונפיגורציה מהריפו ([liveops/config.json](liveops/config.json)) ומפעיל לפיו אירוע חי, בלי לפרסם גרסה חדשה. כרגע מוגדר האירוע "Hiring Fair": קשרים שווים כפול, ההסחות איטיות יותר, וכל משרה דורשת 10 נקודות פחות.
+המשחק טוען בהתחלה קובץ קונפיגורציה מהריפו ([liveops/config.json](liveops/config.json)) ומפעיל לפיו אירוע חי, בלי לפרסם גרסה חדשה. כרגע מוגדר האירוע "Hiring Fair": הבונוס של אנשי הקשר כפול, ההסחות איטיות יותר, וכל משרה דורשת 10 נקודות פחות.
 
 | קובץ | תפקיד |
 |---|---|
@@ -396,15 +426,15 @@ classDiagram
 | `enabled` | `true` | `true` מפעיל את האירוע, `false` מכבה |
 | `startUtc`, `endUtc` | 20.11.2026 עד 31.12.2026 | האירוע פעיל רק בחלון הזמן הזה (שעון UTC). מחוץ לו המשחק רגיל גם כש-`enabled` הוא `true` |
 | `requiredScoreDelta` | `-10` | משנה את הציון הנדרש בכל משרה |
-| `bonusPerConnection` | `10` (במקום 5) | בונוס לציון הראיון על כל קשר |
+| `contactBonusMultiplier` | `2` | הבונוס של כל איש קשר כפול (למשל 6 נקודות במקום 3) |
+| `contactTimeMultiplier` | לא מוגדר (1) | מכפיל את מחיר הזמן של שיחה עם איש קשר (אפשר להוסיף, למשל `0.5` לשיחות זולות בחצי) |
 | `distractionSpeedMultiplier` | `0.6` | ההסחות איטיות ב-40% |
-| `connectionSecondsMultiplier` | `1.5` | קשר נשאר פעיל 135 שניות במקום 90 |
 
 **צעדים:**
 1. פותחים את המשחק בדפדפן (בחלון גלישה בסתר): https://adisagi.itch.io/thenextinterview
-2. **מה רואים כשהאירוע פעיל:** בתפריט, מעל הכפתור Start, שורה צהובה: `LIVE EVENT: Hiring Fair!` עם הסבר. אחרי Start, בלוח המשרות הכחול הציונים הנדרשים הם **50, 70 ו-80** (ולא 60, 80, 90).
+2. **מה רואים כשהאירוע פעיל:** בתפריט, מעל כפתורי הרמות, שורה צהובה: `LIVE EVENT: Hiring Fair!` עם הסבר. בלוח המשרות הציונים הנדרשים נמוכים ב-10 (למשל ל-Junior Game Developer 50 במקום 60, ול-Technical Lead 76 במקום 86), וחלון איש הקשר מציג בונוס כפול.
 3. **כדי לכבות:** ב-GitHub פותחים את `liveops/config.json`, משנים `"enabled": true` ל-`false` ועושים Commit ל-`main`.
-4. **מה רואים אחרי הכיבוי:** אחרי כ-5 דקות (GitHub שומר את הקובץ במטמון) ורענון המשחק, השורה הצהובה נעלמת, והציונים חוזרים ל-60, 80, 90.
+4. **מה רואים אחרי הכיבוי:** אחרי כ-5 דקות (GitHub שומר את הקובץ במטמון) ורענון המשחק, השורה הצהובה נעלמת, והציונים והבונוסים חוזרים לרגילים.
 5. **כדי להפעיל שוב:** `"enabled": true`, וחלון זמן שמכיל את התאריך של היום.
 
 אם אין רשת או שהקובץ לא נטען, המשחק משתמש בגיבוי שמגיע איתו (`Assets/Resources/LiveConfig.json`), בלי אירוע, ומציג אזהרה ב-Console.

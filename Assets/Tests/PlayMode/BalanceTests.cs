@@ -6,10 +6,13 @@ using UnityEngine.TestTools;
 
 // Automatic balance tests. Two bots play every level on the same seeds. The numbers go to BalanceReports/*.csv
 // and to the Console, and every test can fail: it checks that the level is not too easy and not too hard
-// for the kind of player the bot stands for.
+// for the kind of player the bot stands for. A round is won when the salaries of the jobs that the bot gets reach the goal.
 public class BalanceTests : PlayTestBase
 {
     private static readonly int[] Seeds = { 101, 202, 303, 404 };
+
+    // Distractions hit rarely, so comparing two levels needs more rounds than the other tests to be steady.
+    private static readonly int[] ManySeeds = { 101, 202, 303, 404, 505, 606, 707, 808 };
 
     // What we expect from the design (see docs/playtest-questions.md): a careful player usually wins,
     // and a player who only guesses and ignores the interview rarely does.
@@ -31,8 +34,10 @@ public class BalanceTests : PlayTestBase
     [UnityTest, Timeout(7200000)]
     public IEnumerator Harder_levels_take_longer_and_cost_more_time_to_distractions()
     {
-        // The careful bot dodges the distractions, so it may lose no time at all. The naive bot does not dodge:
-        // it shows what the distractions of a level cost a player who walks straight through them.
+        // The careful bot dodges the distractions, so it may lose no time at all. The roaming bot does not dodge and walks
+        // through the streets looking for people, like a player who searches: it shows what the distractions of a level cost.
+        // The round clock only runs in the city (puzzles, the job board and interviews pause it), so the seconds below
+        // are walking seconds.
         var seconds = new float[4];
         var lost = new float[4];
         var all = new List<GameResult>();
@@ -44,13 +49,13 @@ public class BalanceTests : PlayTestBase
             all.AddRange(results);
         }
 
-        // The naive bot with a limited supply ends the round early when the puzzles are gone, and may never meet a
-        // distraction. To compare the levels fairly it gets the same 60 seconds on both, with unlimited puzzles.
+        // A bot with a limited supply ends the round early when the puzzles are gone, and a bot that stays in the puzzle
+        // room may never meet a distraction. To compare the levels fairly the roaming bot gets the same 60 seconds on both.
         foreach (int order in new[] { 1, 3 })
         {
             LevelData level = LoadLevel(order);
             var results = new List<GameResult>();
-            yield return PlayManyAsync(level, seed => new NaiveBot(seed), Seeds, results, 120f, () =>
+            yield return PlayManyAsync(level, seed => new RoamingBot(seed), ManySeeds, results, 120f, () =>
             {
                 Override(() => level.puzzleSupply, v => level.puzzleSupply = v, 0);
                 Override(() => level.roundSeconds, v => level.roundSeconds = v, 60f);
@@ -61,7 +66,7 @@ public class BalanceTests : PlayTestBase
 
         BalanceReport.Write("difficulty_curve", all);
         Debug.Log("Round seconds used by the careful bot per level: " + string.Join(", ", seconds)
-                  + " | seconds the naive bot lost to distractions in 60 seconds on Easy and Hard: " + lost[1] + ", " + lost[3]);
+                  + " | seconds the roaming bot lost to distractions in 60 seconds on Easy and Hard: " + lost[1] + ", " + lost[3]);
 
         Assert.Greater(seconds[3], seconds[1], "Hard should take longer than Easy.");
         Assert.Greater(lost[3], lost[1], "Hard has more distractions, so a player who does not dodge them should lose more time.");
@@ -70,13 +75,14 @@ public class BalanceTests : PlayTestBase
     [UnityTest, Timeout(3600000)]
     public IEnumerator Contacts_decide_the_medium_level_for_a_player_with_a_so_so_interview()
     {
-        // A player who writes a decent but not perfect interview answer (about 79 points) needs the connection bonus
-        // (5 points for every contact) to reach the 80 points of the Senior Game Developer job.
+        // A player who writes a decent but not perfect interview answer (about 79 points) is too weak for the jobs that
+        // pay the goal of the medium level (the Technical Lead asks for 86, the Senior for 80). The people of the city give
+        // the missing points, but looking for them and talking to them costs round time.
         LevelData level = LoadLevel(2);
         var without = new List<GameResult>();
         var with = new List<GameResult>();
-        yield return PlayManyAsync(level, seed => new CarefulBot(seed) { AnswerQuality = 0.55f, WantedContacts = 0 }, Seeds, without);
-        yield return PlayManyAsync(level, seed => new CarefulBot(seed) { AnswerQuality = 0.55f, WantedContacts = 3 }, Seeds, with);
+        yield return PlayManyAsync(level, seed => new CarefulBot(seed) { AnswerQuality = 0.55f, SelfRatedScore = 79, MeetsPeople = false }, Seeds, without);
+        yield return PlayManyAsync(level, seed => new CarefulBot(seed) { AnswerQuality = 0.55f, SelfRatedScore = 79, MeetsPeople = true }, Seeds, with);
 
         var all = new List<GameResult>(without);
         all.AddRange(with);
@@ -105,8 +111,9 @@ public class BalanceTests : PlayTestBase
         Debug.Log(level.displayName + " | careful: wins " + WinRate(careful).ToString("P0")
                   + ", avg seconds " + Average(careful, r => r.RoundSecondsUsed).ToString("F0")
                   + ", avg hits " + Average(careful, r => r.DistractionHits).ToString("F1")
+                  + ", avg people met " + Average(careful, r => r.Contacts).ToString("F1")
                   + " | naive: wins " + WinRate(naive).ToString("P0")
-                  + ", avg projects " + Average(naive, r => r.ProjectPoints).ToString("F1")
+                  + ", avg points earned " + Average(naive, r => r.PointsEarned).ToString("F1")
                   + " | report: " + path);
 
         // A round that ran until the clock was up with no interview is suspicious: the player may have been stuck.
@@ -116,12 +123,34 @@ public class BalanceTests : PlayTestBase
             if (result.Outcome == Outcome.TimeUp && result.Interviews == 0 && result.RoundSecondsUsed >= level.roundSeconds - 1f)
             {
                 Debug.Log("The clock ran out without an interview: " + level.displayName + ", " + result.BotName
-                          + ", seed " + result.Seed + ", projects " + result.ProjectPoints + "\n" + string.Join("\n", result.Trace));
+                           + string.Join("\n", result.Trace));
             }
         }
 
         Assert.IsEmpty(Errors, string.Join("\n", Errors));
         Assert.GreaterOrEqual(WinRate(careful), CarefulMinWinRate[order], level.displayName + ": a careful player should usually win.");
         Assert.LessOrEqual(WinRate(naive), NaiveMaxWinRate[order], level.displayName + ": a player who guesses should rarely win.");
+    }
+
+    // A player who walks around the streets looking for people, and does not look out for distractions.
+    // It meets nobody (it says no to everybody): it only measures what walking around costs.
+    private class RoamingBot : NaiveBot
+    {
+        public RoamingBot(int seed) : base(seed)
+        {
+        }
+
+        public override string Name => "roaming";
+
+        protected override Interactable ChooseGoal()
+        {
+            if (HasUnseenSpots())
+            {
+                WantsToSearch = true;
+                return null;
+            }
+
+            return base.ChooseGoal();
+        }
     }
 }

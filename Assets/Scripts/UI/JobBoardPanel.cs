@@ -1,14 +1,22 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// The job board: a list of jobs with their requirements. It opens when the job board channel is raised.
-// The player applies when they have enough projects.
+// The job board: a list of jobs with their salary and what they ask for. It opens when the job board channel is raised.
+// Every interview uses up the projects that the job needs, so the player chooses: one big job or several small ones.
+// The round is won when the salaries of the jobs he gets reach the goal of the level.
 public class JobBoardPanel : MonoBehaviour
 {
+    private const float RowHeight = 100f;
+    private const float RowSpacing = 114f;
+
+    private static readonly Color AffordableColor = new Color(0.2f, 0.45f, 0.9f);
+    private static readonly Color TooExpensiveColor = new Color(0.3f, 0.32f, 0.4f);
+
     [SerializeField] private JobBoardChannel jobBoardOpened;
 
     private GameObject root;
     private RectTransform list;
+    private Text statusText;
     private Text feedbackText;
 
     // True while the job board is on the screen.
@@ -18,13 +26,16 @@ public class JobBoardPanel : MonoBehaviour
     {
         Canvas canvas = UIBuilder.CreateCanvas("Job Board Panel", 10);
         Transform panel = UIBuilder.CreatePanel(
-            canvas.transform, new Color(0f, 0f, 0f, 0.92f), new Vector2(1100, 800), Vector2.zero, "JobBoard");
+            canvas.transform, new Color(0f, 0f, 0f, 0.92f), new Vector2(1250, 960), Vector2.zero, "JobBoard");
         root = canvas.gameObject;
+        PanelPop.Add(panel.gameObject);
 
-        UIBuilder.CreateText(panel, "JOB BOARD", 56, new Vector2(0, 340), new Vector2(900, 90));
-        list = UIBuilder.CreatePanel(panel, new Color(1f, 1f, 1f, 0f), new Vector2(1000, 420), new Vector2(0, 60), "List");
-        feedbackText = UIBuilder.CreateText(panel, "", 32, new Vector2(0, -220), new Vector2(1000, 80));
-        UIBuilder.CreateButton(panel, "Leave", new Vector2(0, -330), new Vector2(260, 90), Close);
+        UIBuilder.CreateText(panel, "JOB BOARD", 56, new Vector2(0, 415), new Vector2(900, 90));
+        statusText = UIBuilder.CreateText(panel, "", 34, new Vector2(0, 335), new Vector2(1150, 80));
+        statusText.color = new Color(1f, 0.85f, 0.3f);
+        list = UIBuilder.CreatePanel(panel, new Color(1f, 1f, 1f, 0f), new Vector2(1150, 600), new Vector2(0, 10), "List");
+        feedbackText = UIBuilder.CreateText(panel, "", 32, new Vector2(0, -325), new Vector2(1150, 70));
+        UIBuilder.CreateButton(panel, "Leave", new Vector2(0, -415), new Vector2(260, 80), Close);
         root.SetActive(false);
     }
 
@@ -46,7 +57,7 @@ public class JobBoardPanel : MonoBehaviour
         }
 
         GameSession session = GameSession.Instance;
-        float y = 150f;
+        float y = 250f;
         foreach (JobOffer job in jobs)
         {
             if (job == null || session.HasInterviewed(job))
@@ -55,13 +66,19 @@ public class JobBoardPanel : MonoBehaviour
             }
 
             JobOffer chosen = job;
-            string label = job.title + "   |   salary " + job.salary + "/month   |   needs "
-                           + session.RequiredProjects(job) + " projects and interview score " + session.RequiredScore(job) + "+";
-            UIBuilder.CreateButton(list, label, new Vector2(0, y), new Vector2(1000, 110), () => Apply(chosen));
-            y -= 130f;
+            bool affordable = session.Projects >= session.RequiredProjects(job);
+            string label = job.title + "   |   " + job.salary + " / month   |   uses " + session.RequiredProjects(job)
+                           + " projects   |   score " + session.RequiredScore(job) + "+";
+            Button row = UIBuilder.CreateButton(list, label, new Vector2(0, y), new Vector2(1150, RowHeight), () => Apply(chosen));
+            row.GetComponent<Image>().color = affordable ? AffordableColor : TooExpensiveColor;
+            row.GetComponentInChildren<Text>().fontSize = 31;
+            y -= RowSpacing;
         }
 
-        feedbackText.text = "You have " + session.Projects + " project point(s).";
+        string goal = session.SalaryGoal > 0 ? "   |   Goal " + session.SalaryGoal : "";
+        statusText.text = "Salary so far " + session.TotalSalary + goal + "\nProjects " + session.Projects
+                          + "   |   Interview bonus +" + session.ConnectionBonus;
+        feedbackText.text = "An interview uses up the projects of the job, also if you are turned down.";
         session.SetPaused(true);
         root.SetActive(true);
     }
@@ -71,14 +88,13 @@ public class JobBoardPanel : MonoBehaviour
     {
         GameSession session = GameSession.Instance;
         int required = session.RequiredProjects(job);
-        if (session.Projects < required)
+        if (!session.TryBeginInterview(job))
         {
             feedbackText.text = "Not yet for " + job.title + ": you have " + session.Projects + " of "
                                 + required + " project points.";
             return;
         }
 
-        session.SelectedJob = job;
         Scenes.Load(Scenes.Interview);
     }
 

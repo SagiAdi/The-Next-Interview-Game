@@ -14,6 +14,9 @@ public class MessageLabel : MonoBehaviour
     {
         Canvas canvas = UIBuilder.CreateCanvas("Messages", 0);
         label = UIBuilder.CreateText(canvas.transform, "", 36, new Vector2(0, -400), new Vector2(1500, 60));
+        var shadow = label.gameObject.AddComponent<Shadow>();
+        shadow.effectColor = new Color(0f, 0f, 0f, 0.85f);
+        shadow.effectDistance = new Vector2(2f, -2f);
     }
 
     private void OnEnable()
@@ -39,10 +42,22 @@ public class MessageLabel : MonoBehaviour
 
     private void Update()
     {
-        if (label.text.Length > 0 && Time.time >= hideTime)
+        if (label.text.Length == 0)
+        {
+            return;
+        }
+
+        if (Time.time >= hideTime)
         {
             label.text = "";
+            return;
         }
+
+        // A message pops in and fades out in its last half second.
+        float age = visibleSeconds - (hideTime - Time.time);
+        float remaining = hideTime - Time.time;
+        label.color = new Color(1f, 1f, 1f, Mathf.Clamp01(remaining / 0.5f));
+        label.transform.localScale = Vector3.one * Mathf.Lerp(1.12f, 1f, Mathf.Clamp01(age / 0.2f));
     }
 
     private void Show(string message)

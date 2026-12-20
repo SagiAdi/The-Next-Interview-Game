@@ -43,6 +43,7 @@ public class PuzzlePanel : MonoBehaviour
         Transform panel = UIBuilder.CreatePanel(
             canvas.transform, new Color(0f, 0f, 0f, 0.92f), new Vector2(1400, 860), Vector2.zero, "Puzzle");
         root = canvas.gameObject;
+        PanelPop.Add(panel.gameObject);
 
         titleText = UIBuilder.CreateText(panel, "", 38, new Vector2(0, 375), new Vector2(1300, 60));
         promptText = UIBuilder.CreateText(panel, "", 42, new Vector2(0, 295), new Vector2(1300, 70));

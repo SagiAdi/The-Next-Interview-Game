@@ -4,8 +4,8 @@ using NUnit.Framework;
 using UnityEngine.TestTools;
 
 // Can every level be won? A bot that answers every puzzle right and writes the best interview answer has to win
-// before the time is up, on every seed. If it cannot, the level is broken (a wall in the way, a job that needs
-// more projects than there are puzzles, a score that nobody can reach).
+// before the time is up, on every seed. If it cannot, the level is broken (a wall in the way, jobs that need
+// more projects than there are puzzles, a salary goal that nobody can reach, a person who cannot be found).
 public class SolvabilityTests : PlayTestBase
 {
     private static readonly int[] Seeds = { 1, 2 };
@@ -32,8 +32,8 @@ public class SolvabilityTests : PlayTestBase
         foreach (GameResult result in results)
         {
             Assert.AreEqual(Outcome.Won, result.Outcome,
-                level.displayName + ", seed " + result.Seed + ": the perfect bot did not win. Projects " + result.ProjectPoints
-                + ", interviews " + result.Interviews + ", score " + result.FinalScore + "/" + result.RequiredScore
+                level.displayName + ", seed " + result.Seed + ": the perfect bot did not win. Points earned " + result.PointsEarned
+                + ", interviews " + result.Interviews + ", salary " + result.SalaryTotal + ", score " + result.FinalScore + "/" + result.RequiredScore
                 + ", round seconds used " + result.RoundSecondsUsed + ". Bot: " + result.Note + "\nTrace:\n" + string.Join("\n", result.Trace));
             Assert.AreEqual(0, result.PuzzlesWrong);
         }

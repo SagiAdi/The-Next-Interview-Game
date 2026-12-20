@@ -8,6 +8,7 @@ public class RunRecorder : IDisposable
     private readonly GameResult result;
     private readonly GameSession session;
     private int lastConnections;
+    private int lastProjects;
     private PlayerFocus focus;
     private PuzzlePanel puzzles;
     private InterviewSession interview;
@@ -18,6 +19,7 @@ public class RunRecorder : IDisposable
         session = GameSession.Instance;
         session.ProjectsChanged += OnProjectsChanged;
         session.ConnectionsChanged += OnConnectionsChanged;
+        session.SalaryChanged += OnSalaryChanged;
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
@@ -29,6 +31,7 @@ public class RunRecorder : IDisposable
         {
             session.ProjectsChanged -= OnProjectsChanged;
             session.ConnectionsChanged -= OnConnectionsChanged;
+            session.SalaryChanged -= OnSalaryChanged;
             result.RoundSecondsUsed = session.RoundSeconds - session.TimeLeft;
         }
     }
@@ -57,7 +60,20 @@ public class RunRecorder : IDisposable
 
     private void OnProjectsChanged(int projects)
     {
+        // Points that were added by a puzzle count as earned. A drop is an interview that used them up.
+        if (projects > lastProjects)
+        {
+            result.PointsEarned += projects - lastProjects;
+        }
+
+        lastProjects = projects;
         result.ProjectPoints = projects;
+    }
+
+    private void OnSalaryChanged(int salary)
+    {
+        result.SalaryTotal = salary;
+        result.JobsGot = session.HiredJobs.Count;
     }
 
     private void OnConnectionsChanged(int connections)

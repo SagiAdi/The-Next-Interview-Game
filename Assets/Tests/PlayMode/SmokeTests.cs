@@ -40,7 +40,9 @@ public class SmokeTests : PlayTestBase
 
         Assert.IsEmpty(Errors, string.Join("\n", Errors));
         Assert.AreNotEqual(Outcome.TimeUp, Result.Outcome, "The round cannot end after 20 seconds.");
-        if (Result.Outcome == Outcome.Stopped)
+
+        // After 20 seconds the bot may be in the middle of an interview (the player is not in the city then).
+        if (Result.Outcome == Outcome.Stopped && SceneManager.GetActiveScene().name == Scenes.City)
         {
             Assert.IsNotNull(Object.FindAnyObjectByType<PlayerMover>(), "The player is missing from the city.");
         }

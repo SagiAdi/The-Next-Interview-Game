@@ -123,28 +123,35 @@ public class InterviewSession : MonoBehaviour
         yield return new WaitForSeconds(decisionSeconds);
 
         session.MarkInterviewed(job);
+        session.SelectedJob = null;
+        string report = job.title + ": score " + result.Final + ", needed " + result.Required + ".";
         if (result.Hired)
         {
-            session.ResultText = "Hired as " + job.title + "! Salary: " + job.salary + " per month. Final score: "
-                                 + result.Final + " (needed " + result.Required + ").";
+            session.AddSalary(job);
+        }
+
+        if (session.GoalReached)
+        {
+            session.ResultText = "Hired as " + job.title + "! You reached your goal: " + session.TotalSalary + " per month from "
+                                 + session.HiredJobs.Count + " job(s). " + report;
             Scenes.Load(Scenes.Win);
+        }
+        else if (session.GoalIsStillPossible())
+        {
+            string progress = result.Hired
+                ? "Hired as " + job.title + "! Salary so far " + session.TotalSalary + " of " + session.SalaryGoal + "."
+                : "Rejected by " + job.title + ". " + report;
+            session.PendingMessage = progress + " Keep building!";
+            Scenes.Load(Scenes.City);
         }
         else
         {
-            session.SelectedJob = null;
-            string rejection = "Rejected by " + job.title + ". Score " + result.Final + ", needed " + result.Required + ".";
-            if (session.HasJobLeft())
-            {
-                session.PendingMessage = rejection + " Keep building!";
-                Scenes.Load(Scenes.City);
-            }
-            else
-            {
-                // Nothing is left to apply for, so waiting for the clock would be pointless.
-                session.ResultTitle = "No more jobs";
-                session.ResultText = rejection + " There are no more jobs on the board.";
-                Scenes.Load(Scenes.GameOver);
-            }
+            // The jobs that are left cannot pay the rest of the goal, so waiting for the clock would be pointless.
+            session.ResultTitle = "No more jobs";
+            session.ResultText = (result.Hired ? "Hired as " + job.title + ". " : "Rejected by " + job.title + ". " + report + " ")
+                                 + "Your salary is " + session.TotalSalary + " of the " + session.SalaryGoal
+                                 + " you needed, and the jobs that are left cannot make up the rest.";
+            Scenes.Load(Scenes.GameOver);
         }
     }
 }

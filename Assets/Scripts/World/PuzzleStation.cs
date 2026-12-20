@@ -19,6 +19,11 @@ public class PuzzleStation : Interactable
 
     public override string Prompt => "Solve puzzle";
 
+    private void Start()
+    {
+        Glow.Attach(gameObject, new Color(1f, 0.85f, 0.25f), 0.7f);
+    }
+
     // The level decides how hard its puzzles are. It can be called until the puzzle is first used.
     public void SetDifficultyRange(int min, int max)
     {
@@ -51,14 +56,20 @@ public class PuzzleStation : Interactable
         }
 
         answered = true;
+        GameSession.Instance.PuzzlesUsed++;
         if (correct)
         {
             GameSession.Instance.AddProject(question.difficulty);
             messages.Raise("Correct! Project completed: +" + question.difficulty + " project point(s).");
+            Puff.Burst(transform.position, new Color(0.4f, 1f, 0.5f), 12, 3.4f);
+            FloatingText.Spawn(transform.position + Vector3.up * 0.6f, "+" + question.difficulty + (question.difficulty == 1 ? " project" : " projects"),
+                               new Color(0.5f, 1f, 0.55f), 1.2f);
         }
         else
         {
             messages.Raise("Wrong answer. That puzzle is gone, find another one.");
+            Puff.Burst(transform.position, new Color(1f, 0.4f, 0.4f), 8, 2.4f);
+            FloatingText.Spawn(transform.position + Vector3.up * 0.6f, "Wrong", new Color(1f, 0.45f, 0.45f));
         }
 
         Destroy(gameObject);

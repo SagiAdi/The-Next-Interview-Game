@@ -38,13 +38,12 @@ public class MenuScreen : MonoBehaviour
             new Vector2(0, 220), new Vector2(1500, 100));
         UIBuilder.CreateText(
             t,
-            "Move: arrow keys / WASD, or the on-screen stick.\n" +
-            "Face a puzzle or a person and press E (or the Interact button).\n" +
-            "Puzzles are Python and Java questions. You get ONE try: a wrong answer and the puzzle is gone.\n" +
-            "A right answer gives projects (harder = more). People give connections, a bonus in the interview.\n" +
-            "Dodge the red distractions: every hit costs you time.\n" +
-            "Use the Job Board when you have enough projects. You have 5 minutes to get hired.",
-            32, new Vector2(0, 40), new Vector2(1500, 300));
+            "Move: arrow keys / WASD or the on-screen stick. Press E (or Interact) in front of a puzzle, a person or the job board.\n" +
+            "Puzzles are Python and Java questions with ONE try. A right answer gives projects.\n" +
+            "The city is big. The map in the corner shows the puzzle lab and the interview center, but not the people: find them.\n" +
+            "Each person costs time and gives an interview bonus, and you choose. Dodge the red distractions: a hit costs time.\n" +
+            "Apply to jobs in the interview center. Reach the salary goal before the time runs out.",
+            28, new Vector2(0, 40), new Vector2(1550, 300));
 
         eventText = UIBuilder.CreateText(t, "", 34, new Vector2(0, -150), new Vector2(1700, 110));
         eventText.color = new Color(1f, 0.85f, 0.3f);

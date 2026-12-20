@@ -163,4 +163,55 @@ public class LevelLayoutTests
 
         StringAssert.Contains("job board", layout.Validate());
     }
+
+    [Test]
+    public void The_interview_room_is_a_symbol_of_its_own_and_must_be_reachable()
+    {
+        var layout = new LevelLayout(new[]
+        {
+            "#######",
+            "#P.,,J#",
+            "#.#####",
+            "#..ii##",
+            "#######",
+        });
+
+        Assert.AreEqual(2, layout.CellsOf(LevelLayout.InterviewRoom).Count);
+        Assert.IsNull(layout.Validate());
+
+        var cutOff = new LevelLayout(new[]
+        {
+            "#######",
+            "#P.,,J#",
+            "#######",
+            "#.ii###",
+            "#######",
+        });
+
+        StringAssert.Contains("cannot be reached", cutOff.Validate());
+    }
+
+    [Test]
+    public void A_point_of_the_world_is_turned_back_into_its_square()
+    {
+        var layout = new LevelLayout(SmallMap);
+
+        foreach (var cell in new[] { new Cell(0, 0), new Cell(3, 2), new Cell(6, 4), new Cell(2, 3) })
+        {
+            Assert.AreEqual(cell, layout.CellAt(layout.CellCenter(cell)));
+        }
+
+        // A little off the middle is still the same square.
+        Assert.AreEqual(new Cell(3, 2), layout.CellAt(new Vector2(0.45f, -0.45f)));
+    }
+
+    [Test]
+    public void The_map_position_goes_from_zero_to_one()
+    {
+        var layout = new LevelLayout(SmallMap);
+
+        Assert.AreEqual(new Vector2(0.5f, 0.5f), layout.ToNormalized(Vector2.zero));
+        Assert.AreEqual(new Vector2(0f, 0f), layout.ToNormalized(new Vector2(-3.5f, -2.5f)));
+        Assert.AreEqual(new Vector2(1f, 1f), layout.ToNormalized(new Vector2(3.5f, 2.5f)));
+    }
 }

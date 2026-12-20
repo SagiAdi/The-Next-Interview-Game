@@ -68,7 +68,8 @@ public class InterviewScreen : MonoBehaviour
 
     private void ShowRejection(string reason)
     {
-        feedbackText.text = reason;
+        feedbackText.color = new Color(1f, 0.85f, 0.35f);
+        TextReveal.Of(feedbackText).Show(reason);
         submitButton.interactable = true;
     }
 
@@ -80,7 +81,7 @@ public class InterviewScreen : MonoBehaviour
 
     private void ShowResult(InterviewResult result)
     {
-        questionText.text = "Interview complete. Making the decision...";
+        TextReveal.Of(questionText).Show("Interview complete. Making the decision...");
         answerField.text = "";
         submitButton.interactable = false;
         feedbackText.color = result.Final >= result.Required ? new Color(0.55f, 1f, 0.6f) : new Color(1f, 0.55f, 0.5f);

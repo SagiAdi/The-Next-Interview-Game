@@ -24,6 +24,7 @@ public class PlayerFocus : MonoBehaviour, IDistractable
 
         readyTime = Time.time + recoverSeconds;
         session.SpendTime(seconds);
+        session.Stats.RecordDistraction(seconds);
         Distracted?.Invoke(seconds);
 
         if (messages != null)

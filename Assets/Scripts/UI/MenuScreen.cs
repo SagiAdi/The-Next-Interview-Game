@@ -51,6 +51,39 @@ public class MenuScreen : MonoBehaviour
 
         UIBuilder.CreateText(t, "Choose a level. New here? Start with the tutorial.", 36, new Vector2(0, -250), new Vector2(1500, 60));
         BuildLevelButtons(t);
+        BuildAccountBar(t);
+
+        // The login window covers the menu until the player has chosen how to play.
+        if (!session.Account.HasChosen)
+        {
+            LoginPanel.Create(t, session.Account, () => Scenes.Load(Scenes.Menu));
+        }
+    }
+
+    // Who is playing, with a button to log out (or in). It is in the top corner of the menu.
+    private void BuildAccountBar(Transform parent)
+    {
+        PlayerAccount account = session.Account;
+        string text;
+        string button;
+        if (account.IsSignedIn)
+        {
+            PlayerProfile profile = account.Profile;
+            text = "Signed in as " + account.Username + "   |   rounds " + profile.Rounds + ", wins " + profile.Wins;
+            button = "Log out";
+        }
+        else
+        {
+            text = "Playing as a guest: progress is not saved.";
+            button = "Log in";
+        }
+
+        UIBuilder.CreateText(parent, text, 30, new Vector2(-470, 480), new Vector2(980, 60), TextAnchor.MiddleLeft);
+        UIBuilder.CreateButton(parent, button, new Vector2(780, 480), new Vector2(300, 70), () =>
+        {
+            account.SignOut();
+            Scenes.Load(Scenes.Menu);
+        });
     }
 
     // One button per level asset in Resources/Levels, in the order set on the asset.
@@ -64,8 +97,29 @@ public class MenuScreen : MonoBehaviour
         {
             LevelData chosen = level;
             UIBuilder.CreateButton(parent, level.displayName, new Vector2(x, -350), new Vector2(ButtonWidth, 110), () => StartLevel(chosen));
+            ShowBest(parent, level, x);
             x += ButtonSpacing;
         }
+    }
+
+    // Under the button of a level: the best salary of the player there, and how often he won it.
+    private void ShowBest(Transform parent, LevelData level, float x)
+    {
+        PlayerAccount account = session.Account;
+        if (!account.IsSignedIn)
+        {
+            return;
+        }
+
+        int best = account.Profile.BestSalary(level.order);
+        int wins = account.Profile.WinsIn(level.order);
+        if (best == 0 && wins == 0)
+        {
+            return;
+        }
+
+        Text label = UIBuilder.CreateText(parent, "best " + best + (wins > 0 ? "  |  won " + wins + "x" : ""), 26, new Vector2(x, -430), new Vector2(ButtonWidth + 30f, 50));
+        label.color = wins > 0 ? new Color(0.55f, 1f, 0.6f) : new Color(0.85f, 0.9f, 1f);
     }
 
     private void ShowEvent(LiveEvent liveEvent)

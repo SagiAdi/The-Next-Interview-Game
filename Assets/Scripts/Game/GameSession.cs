@@ -53,6 +53,13 @@ public class GameSession : MonoBehaviour
 
     public GameSettings Settings { get; private set; }
 
+    // How the player did in the round that is in progress. It is saved with the round when the round ends.
+    public RoundStats Stats { get; } = new RoundStats();
+
+    // Who is playing: nobody yet, a guest, or a player with an account in the cloud.
+    // The cloud services start only when the player uses the login, so the tests and the guests never touch the network.
+    public PlayerAccount Account { get; set; } = new PlayerAccount(new UgsBackend());
+
     public int Projects { get; private set; }
 
     public float TimeLeft { get; private set; }
@@ -212,6 +219,7 @@ public class GameSession : MonoBehaviour
         ResultTitle = "";
         PendingMessage = "";
         PuzzlesUsed = 0;
+        Stats.Reset();
         SetPuzzlesLeft(-1);
         timeUpRaised = false;
         interviewedJobs.Clear();

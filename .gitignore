@@ -20,3 +20,7 @@
 .vsconfig
 .idea/
 .DS_Store
+
+# Unity generates these while running tests and building
+Assets/InitTestScene*
+Assets/Resources/GDKEditionAutoGen*

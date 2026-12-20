@@ -83,6 +83,30 @@ public static class UIBuilder
         return field;
     }
 
+    // A one-line field (a name, a password). The hint is shown in grey while the field is empty.
+    public static InputField CreateLineField(Transform parent, string hint, Vector2 pos, Vector2 size, bool password)
+    {
+        var go = new GameObject("LineField", typeof(RectTransform));
+        var image = go.AddComponent<Image>();
+        image.color = new Color(1f, 1f, 1f, 0.95f);
+        var field = go.AddComponent<InputField>();
+        field.targetGraphic = image;
+        field.lineType = InputField.LineType.SingleLine;
+        field.contentType = password ? InputField.ContentType.Password : InputField.ContentType.Standard;
+        Place(go, parent, pos, size);
+
+        Vector2 inner = size - new Vector2(30f, 10f);
+        var text = CreateText(go.transform, "", 34, Vector2.zero, inner, TextAnchor.MiddleLeft);
+        text.color = Color.black;
+        text.horizontalOverflow = HorizontalWrapMode.Overflow;
+        field.textComponent = text;
+
+        var placeholder = CreateText(go.transform, hint, 30, Vector2.zero, inner, TextAnchor.MiddleLeft);
+        placeholder.color = new Color(0.4f, 0.4f, 0.4f);
+        field.placeholder = placeholder;
+        return field;
+    }
+
     // Pins an element to a corner of the screen, so it is never cut off on narrow screens.
     // corner: (0,0) = bottom left, (1,0) = bottom right. margin: distance from that corner.
     public static void PinToCorner(RectTransform rect, Vector2 corner, Vector2 margin)

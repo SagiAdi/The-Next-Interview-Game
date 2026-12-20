@@ -12,6 +12,9 @@
 - רכיבים דרמטיים (מטלה 5): [dramatic-elements.md](dramatic-elements.md)
 - תהליך פתיחה, ארבע רמות ובדיקות יחידה (מטלה 6): [המדריך בהמשך](#תהליך-פתיחה-רמות-ובדיקות-מטלה-6-חלק-א)
 - בדיקות משחק ובוטים (מטלה 7): [המדריך בהמשך](#בדיקות-משחק-ובוטים-מטלה-7)
+- **תכנון דינמי (מטלה 8, חלק א):** [dynamic.md](dynamic.md)
+- **התחברות ושמירה בענן (מטלה 8, חלק ב):** [המדריך בהמשך](#התחברות-ושמירה-בענן-מטלה-8-חלק-ב)
+- **בדיקות שחקנים (מטלה 8, חלק ג):** [docs/playtest-kit.md](docs/playtest-kit.md) ותבנית הדוח [docs/playtest-report-template.md](docs/playtest-report-template.md)
 - משחק ה-3D הנפרד (מטלה 6, חלק ב): https://github.com/sagigile/Career-Fair-3D
 - סיפור ה-Twine, לשחק בדפדפן: https://sagiadi.github.io/The-Next-Interview-Game/story/the-next-interview.html (קובץ ה-HTML: [story/the-next-interview.html](story/the-next-interview.html))
 
@@ -113,7 +116,7 @@
 
 ### בדיקות יחידה
 
-בתיקייה `Assets/Tests/EditMode` יש 75 בדיקות (Window ← General ← Test Runner ← EditMode ← Run All):
+בתיקייה `Assets/Tests/EditMode` יש 94 בדיקות (Window ← General ← Test Runner ← EditMode ← Run All):
 
 | קובץ | מה נבדק |
 |---|---|
@@ -125,6 +128,8 @@
 | `PuzzleBankTests.cs` | בנק 36 שאלות התכנות תקין (ארבע תשובות שונות, אינדקס נכון, שלוש רמות קושי), והחפיסה מערבבת בלי חזרות עד שהשאלות נגמרות |
 | `MockEvaluatorTests.cs` | ציון הראיון הלא-מקוון: מילות מפתח, מילים משלך, חזרה על מילים לא עוזרת, גבולות 0 עד 100 |
 | `LiveEventTests.cs` | חלון הזמן של אירוע Live Ops וקריאת JSON תקין ושגוי |
+| `PlayerProfileTests.cs` | הפרופיל השמור בענן (מטלה 8): המרה למילון וחזרה, מספור סיבובים, היסטוריה חתוכה ל-25, שיאים לכל רמה, נתונים חסרים או שבורים, `RoundStats` |
+| `PlayerAccountTests.cs` | ההתחברות (מטלה 8) מול שרת מזויף (`FakeBackend`): הרשמה, התחברות, שם וסיסמה לא תקינים, סיסמה ריקה, אורח, שמירה אחרי סיבוב, ושגיאת רשת לא עוצרת את המשחק ולא מוחקת נתונים |
 
 כדי שהבדיקות יוכלו להשתמש בקוד המשחק הוספנו הגדרות הרכבה: `Assets/Scripts/NextInterview.Runtime.asmdef`, `Assets/Editor/NextInterview.Editor.asmdef` ו-`Assets/Tests/EditMode/NextInterview.Tests.asmdef`.
 
@@ -151,7 +156,23 @@
 | [PlayTestBase.cs](Assets/Tests/PlayMode/PlayTestBase.cs) | `captureDeltaTime = 1/20`, זרעי אקראיות, שחזור פרמטרים שנשתנו |
 | [BalanceReport.cs](Assets/Tests/PlayMode/BalanceReport.cs) | כתיבת קבצי CSV |
 
-הבדיקות: `SolvabilityTests` (בוט מושלם מנצח בכל רמה), `BalanceTests` (בוט מתוחכם מול פשוט, קשרים, זמן והסחות), `RulesTests` (כללי המשחק), `SmokeTests` (כל הסצנות), `ParameterSearchTests` (חיפוש בינארי, מסומנות `Explicit`). מריצים ב-Window > General > Test Runner > PlayMode. כל 31 בדיקות ה-PlayMode הרגילות (ועוד 3 בדיקות חיפוש שרצות ביד) ו-75 בדיקות ה-EditMode עוברות.
+הבדיקות: `SolvabilityTests` (בוט מושלם מנצח בכל רמה), `BalanceTests` (בוט מתוחכם מול פשוט, קשרים, זמן והסחות), `RulesTests` (כללי המשחק), `SmokeTests` (כל הסצנות), `ParameterSearchTests` (חיפוש בינארי, מסומנות `Explicit`). מריצים ב-Window > General > Test Runner > PlayMode. כל 31 בדיקות ה-PlayMode הרגילות (ועוד 3 בדיקות חיפוש שרצות ביד) ו-94 בדיקות ה-EditMode עוברות.
+
+---
+
+## התחברות ושמירה בענן (מטלה 8, חלק ב)
+
+בתחילת המשחק מופיע חלון **"Who is playing?"**: שם משתמש, סיסמה (אופציונלית), ושלושה כפתורים: **Log in**, **Register** ו-**Play as a guest** (אורח, בלי שמירה).
+
+- **שם משתמש:** 3 עד 20 תווים: אותיות באנגלית, ספרות ו-`.` `-` `_` `@`.
+- **סיסמה:** אם משאירים ריק, המשחק מתחבר **בשם בלבד** עם סיסמה קבועה בקוד ([PlayerAccount.QuickPassword](Assets/Scripts/Account/PlayerAccount.cs)), כפי שהמטלה מתירה. סיסמה אמיתית: 8 עד 30 תווים, עם אות קטנה, אות גדולה, ספרה וסימן.
+- **מה נשמר, ומתי:** אחרי **כל סיבוב** (ניצחון או הפסד) נשמר פרופיל השחקן ב-**Unity Cloud Save** (Player data): שם, מספר סיבובים וניצחונות, סך שניות, תאריך ראשון ואחרון, שיא משכורת וניצחונות לכל רמה, והיסטוריה של 25 הסיבובים האחרונים (רמה, תוצאה, משכורת, שניות, אנשי קשר, חידות נכונות ושגויות, הסחות). מסך הסיום מציג "Progress saved to your account."
+- **איפה רואים:** בתפריט הראשי: "Signed in as ... | rounds N, wins M", ומתחת לכל רמה השיא והניצחונות. למפתח: Unity Cloud, Cloud Save, Player data.
+- **למה אחרי כל סיבוב:** סיבוב הוא יחידת ההתקדמות של המשחק (אין מצב באמצע שחוזרים אליו), ושמירה בכל סיבוב מגינה על הנתונים גם אם הדפדפן נסגר.
+
+**שירותים:** Unity Authentication (ספק Username and Password) ו-Cloud Save, חבילות `com.unity.services.authentication` ו-`com.unity.services.cloudsave` ב-[Packages/manifest.json](Packages/manifest.json). הפרויקט מקושר לפרויקט ענן של Unity.
+
+**עיצוב הקוד:** [PlayerAccount](Assets/Scripts/Account/PlayerAccount.cs) מכיר רק את הממשק [IAccountBackend](Assets/Scripts/Account/IAccountBackend.cs). המימוש האמיתי הוא [UgsBackend](Assets/Scripts/Account/UgsBackend.cs), ובבדיקות משתמשים בגרסה מזויפת (`FakeBackend`), ולכן **הבדיקות והבוטים לא נוגעים ברשת**. אם השמירה נכשלת (אין אינטרנט) המשחק ממשיך, ומוצגת הודעה. אם טעינת הפרופיל נכשלת בהתחברות, ההתחברות מבוטלת כדי שלא לדרוס נתונים קיימים.
 
 ---
 
@@ -190,6 +211,7 @@
 ```
 Assets/
 ├── Scripts/
+│   ├── Account/     PlayerAccount, PlayerProfile, RoundStats, RoundSummary, IAccountBackend, UgsBackend  (מטלה 8)
 │   ├── Player/      PlayerInputReader, PlayerMover, InteractionSensor, PlayerInteractor, PlayerFocus
 │   ├── World/       Interactable, PuzzleStation, ContactNPC, ContactPlacer, JobBoardZone, Spawner, PuzzleSupply
 │   ├── Level/       LevelData, LevelLayout, LevelBuilder, CameraFollow
@@ -198,7 +220,7 @@ Assets/
 │   ├── Interview/   InterviewSession, InterviewResult, IInterviewEvaluator, MockEvaluator, AiEvaluator
 │   ├── Puzzle/      PuzzleBank, PuzzleDeck, PuzzleDealer, PuzzleQuestion
 │   ├── UI/          RoundHud, MessageLabel, InteractPrompt, TouchControls, VirtualJoystick,
-│   │                PuzzlePanel, ContactPanel, JobBoardPanel, MiniMap, InterviewScreen, MenuScreen, EndScreen, UIBuilder
+│   │                PuzzlePanel, ContactPanel, JobBoardPanel, MiniMap, InterviewScreen, MenuScreen, EndScreen, LoginPanel, UIBuilder
 │   ├── Events/      EventChannel, MessageChannel, PuzzleRequestChannel, JobBoardChannel, ContactChannel
 │   ├── Data/        GameSettings, JobOffer, DistractionType  (מחלקות ScriptableObject), ContactProfile
 │   ├── Animation/   SpriteAnimator, VelocityAnimationDriver

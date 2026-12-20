@@ -126,6 +126,7 @@ public class PuzzlePanel : MonoBehaviour
             : "Wrong. The right answer was: " + puzzle.CorrectAnswer;
         closeLabel.text = "Continue";
 
+        GameSession.Instance.Stats.RecordAnswer(correct);
         PuzzleAnswered?.Invoke(puzzle, correct);
         current.Answered?.Invoke(correct);
     }

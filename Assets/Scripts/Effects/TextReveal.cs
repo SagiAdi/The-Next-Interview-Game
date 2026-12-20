@@ -31,6 +31,15 @@ public class TextReveal : MonoBehaviour
         return reveal != null ? reveal : text.gameObject.AddComponent<TextReveal>();
     }
 
+    // The whole text at once. It stops any animation that is still running, so an old animation
+    // cannot write over this text a moment later.
+    public void Show(string text)
+    {
+        counting = false;
+        fullText = null;
+        label.text = text;
+    }
+
     // Letter by letter.
     public void Type(string text, float lettersPerSecond = 90f)
     {

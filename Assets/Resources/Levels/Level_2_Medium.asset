@@ -16,27 +16,85 @@ MonoBehaviour:
   displayName: 2  Medium
   tutorial: 0
   rows:
-  - '###################'
-  - '#cc....#,,,,,,,,,,#'
-  - '#cc.##.#,,,,,,,,,,#'
-  - '#...##.#,,,##,,,,,#'
-  - '#......,,,,##,,,,,#'
-  - '#..P...,,,,,,,,,,,#'
-  - '#......#,,,##,,,,,#'
-  - '#.##...#,,,##,,,,,#'
-  - '#.##dd.#,,,,,,,,,,#'
-  - '#JJJJ..#,,,,,,,,,,#'
-  - '###################'
+  - '####################################################'
+  - '#....................................#,,,,,,,,,,,,,#'
+  - '#.########....##########.............#,,,,,,,,,,,,,#'
+  - '#.#......#....#........#....########.#,,,,,,,,,,,,,#'
+  - '#.#..c...#....#.c......#....#......#.#,,,,,,,,,,,,,#'
+  - '#.#......#....#........#....#......#.#,,,,,,,,,,,,,#'
+  - '#.#......#....#......c.#....#...c..#.#,,,,,,,,,,,,,#'
+  - '#.#......#....#........#....#......#.#,,,,,,,,,,,,,#'
+  - '#.###.####....#........#....#......#.#,,,,,,,,,,,,,#'
+  - '#.............####.#####....#......#.#,,,,,,,,,,,,,#'
+  - '#...........................###.####.#,,,,,,,,,,,,,#'
+  - '#.#######............................#,,,,,,,,,,,,,#'
+  - '#.#.....#..#............##...........#,,,,,,,,,,,,,#'
+  - '#.#.c...#..#.......dd...##...........#,,,,,,,,,,,,,#'
+  - '#.#.............P..dd...##....dd.....,,,,,,,,,,,,,,#'
+  - '#.#.....#...c...............c.dd.....,,,,,,,,,,,,,,#'
+  - '#.#######............................#,,,,,,,,,,,,,#'
+  - '#.........dd.........................#,,,,,,,,,,,,,#'
+  - '#.........dd.....####.#####..........#,,,,,,,,,,,,,#'
+  - '#######ii######..#........#.########.#,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiii#..#........#.#......#.#,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiii#..#........#.#......#.#,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiii#..#.....c..#.....c..#.#,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiii#c.#........#.#......#.#,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiii#..#........#.#......#.#,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiii#..#........#.#......#.#,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiii#..##########.########.#,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiii#......................#,,,,,,,,,,,,,#'
+  - '#iiJJJJJJiiiii#......................#,,,,,,,,,,,,,#'
+  - '####################################################'
   jobs:
+  - {fileID: 11400000, guid: 05a8b45a794143bca2add12755ebf6cf, type: 2}
+  - {fileID: 11400000, guid: 71036845d57fd414293f195af17fef6b, type: 2}
   - {fileID: 11400000, guid: ed6ca762da162c140bc2f57402d822bb, type: 2}
+  - {fileID: 11400000, guid: 23ce13e0bacd41e4cb2705cf02caac57, type: 2}
   storyPages: []
-  roundSeconds: 120
-  puzzleSupply: 5
-  puzzleMax: 4
+  salaryGoal: 38000
+  contacts:
+  - personName: Dan Peretz
+    role: Junior Gameplay Programmer
+    company: Tiny Orbit
+    timeCostSeconds: 5
+    interviewBonus: 3
+    line: I got my first job because a friend put in a word. I will do the same for you.
+  - personName: Noa Katz
+    role: QA Lead
+    company: Bluebyte Games
+    timeCostSeconds: 6
+    interviewBonus: 3
+    line: Test your own games before anyone else does. Interviewers can tell.
+  - personName: Yael Mizrahi
+    role: Art Director
+    company: Lumen Games
+    timeCostSeconds: 9
+    interviewBonus: 5
+    line: Know the company before you walk in. Play their last game.
+  - personName: Avi Dahan
+    role: Senior Engine Programmer
+    company: Skyline Studios
+    timeCostSeconds: 10
+    interviewBonus: 6
+    line: I will tell my team about you. Do not make me regret it.
+  - personName: Omer Barak
+    role: Producer
+    company: Lumen Games
+    timeCostSeconds: 8
+    interviewBonus: 4
+    line: Tell them what you shipped, not what you planned.
+  - personName: Gil Amit
+    role: Intern
+    company: Cloudy Studio
+    timeCostSeconds: 8
+    interviewBonus: 1
+    line: I do not really know anyone yet. But the coffee here is good!
+  roundSeconds: 300
+  puzzleSupply: 9
+  puzzleMax: 5
   puzzleInterval: 5
   puzzleMinDifficulty: 1
   puzzleMaxDifficulty: 3
-  contactMax: 3
-  contactInterval: 8
-  distractionMax: 3
+  distractionMax: 5
   distractionInterval: 12

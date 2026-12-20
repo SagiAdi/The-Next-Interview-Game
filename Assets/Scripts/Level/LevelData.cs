@@ -13,7 +13,7 @@ public class LevelData : ScriptableObject
     [Tooltip("The first level shows the story and the guide arrows.")]
     public bool tutorial;
 
-    [Tooltip("One text line per row. Symbols: # wall, . city, comma puzzle room, P start, J job board, c contacts, d distractions.")]
+    [Tooltip("One text line per row. Symbols: # wall, . city, comma puzzle room, i interview room, P start, J job board, c a place for a contact, d distractions.")]
     public string[] rows;
 
     [Tooltip("The jobs on the job board of this level.")]
@@ -21,6 +21,14 @@ public class LevelData : ScriptableObject
 
     [TextArea, Tooltip("The back story. One page per item. Leave empty for no story.")]
     public string[] storyPages;
+
+    [Header("Goal")]
+    [Tooltip("The salary per month that all the jobs the player gets must give together. Reaching it wins the round. 0 = one job is enough.")]
+    public int salaryGoal = 0;
+
+    [Header("People")]
+    [Tooltip("The people who hide in the city. Each one stands on one of the 'c' squares of the map, picked again every round.")]
+    public ContactProfile[] contacts;
 
     [Header("Round")]
     [Tooltip("Length of the round in seconds. 0 = use the number from GameSettings.")]
@@ -40,8 +48,6 @@ public class LevelData : ScriptableObject
     [Range(1, 3), Tooltip("The hardest puzzle of this level. Harder puzzles give more project points.")]
     public int puzzleMaxDifficulty = 3;
 
-    public int contactMax = 3;
-    public float contactInterval = 8f;
     public int distractionMax = 3;
     public float distractionInterval = 12f;
 

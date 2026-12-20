@@ -16,11 +16,10 @@ public class LiveEvent
     public string endUtc = "";
 
     public float roundSecondsMultiplier = 1f;
-    public float connectionSecondsMultiplier = 1f;
 
-    // 0 means: keep the value from GameSettings.
-    public int bonusPerConnection;
-    public int maxConnectionBonus;
+    // What a conversation with a contact costs (seconds) and gives (interview points), for every contact of the level.
+    public float contactTimeMultiplier = 1f;
+    public float contactBonusMultiplier = 1f;
 
     public float distractionSpeedMultiplier = 1f;
     public int requiredProjectsDelta;

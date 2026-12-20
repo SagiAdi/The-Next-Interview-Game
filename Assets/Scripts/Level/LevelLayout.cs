@@ -33,7 +33,8 @@ public readonly struct Cell : IEquatable<Cell>
 // A level map written as lines of text, one character per square. It knows nothing about Unity scenes,
 // so it can be tested without playing the game. The symbols are:
 //   #  wall            .  city floor        ,  puzzle-room floor
-//   P  player start    J  job board         c  place where contacts appear
+//   P  player start    J  job board         i  interview-room floor
+//   c  a place where a contact can stand (each contact of the level stands on one of them)
 //   d  place where distractions appear
 public class LevelLayout
 {
@@ -44,8 +45,9 @@ public class LevelLayout
     public const char Board = 'J';
     public const char ContactZone = 'c';
     public const char DistractionZone = 'd';
+    public const char InterviewRoom = 'i';
 
-    private const string KnownSymbols = "#.,PJcd";
+    private const string KnownSymbols = "#.,PJcdi";
 
     // Spawn areas stay this far from the edge of the zone, so nothing appears inside a wall.
     private const float SpawnMargin = 0.5f;
@@ -102,6 +104,18 @@ public class LevelLayout
     public bool IsWalkable(Cell cell)
     {
         return IsInside(cell) && At(cell) != Wall;
+    }
+
+    // The square that a point of the world is in (the opposite of CellCenter).
+    public Cell CellAt(Vector2 world)
+    {
+        return new Cell(Mathf.FloorToInt(world.x + Width / 2f), Mathf.FloorToInt(Height / 2f - world.y));
+    }
+
+    // A point of the world as a position on the map: 0 to 1 from the left and 0 to 1 from the bottom.
+    public Vector2 ToNormalized(Vector2 world)
+    {
+        return new Vector2((world.x + Width / 2f) / Width, (world.y + Height / 2f) / Height);
     }
 
     // The middle of a square in world units. The map is centred on (0, 0) and one square is one unit.
@@ -211,7 +225,7 @@ public class LevelLayout
         }
 
         HashSet<Cell> reachable = ReachableFrom(starts[0]);
-        foreach (char symbol in new[] { Board, Room, ContactZone })
+        foreach (char symbol in new[] { Board, Room, InterviewRoom, ContactZone })
         {
             foreach (Cell cell in CellsOf(symbol))
             {

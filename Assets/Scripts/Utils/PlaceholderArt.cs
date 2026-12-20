@@ -7,6 +7,8 @@ public static class PlaceholderArt
     private static Sprite square;
     private static Sprite circle;
     private static Sprite arrowDown;
+    private static Sprite floor;
+    private static Sprite wall;
 
     public static Sprite Square
     {
@@ -93,5 +95,94 @@ public static class PlaceholderArt
 
             return arrowDown;
         }
+    }
+
+    // A floor tile: white, so a tile tints it. It has a darker edge on two sides and a few specks, like paving stones.
+    public static Sprite Floor
+    {
+        get
+        {
+            if (floor == null)
+            {
+                const int size = 16;
+                var pixels = new Color32[size * size];
+                uint seed = 12345u;
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
+                    {
+                        float v = 1f;
+                        if (x == 0 || y == 0)
+                        {
+                            v = 0.9f;
+                        }
+
+                        seed = seed * 1664525u + 1013904223u;
+                        if ((seed >> 24) % 24 == 0)
+                        {
+                            v *= 0.95f;
+                        }
+
+                        byte b = (byte)(v * 255f);
+                        pixels[y * size + x] = new Color32(b, b, b, 255);
+                    }
+                }
+
+                floor = MakeTileSprite(pixels, size);
+            }
+
+            return floor;
+        }
+    }
+
+    // A wall tile: white bricks with dark joints and a light top edge.
+    public static Sprite Wall
+    {
+        get
+        {
+            if (wall == null)
+            {
+                const int size = 16;
+                var pixels = new Color32[size * size];
+                for (int y = 0; y < size; y++)
+                {
+                    int row = y / 4;
+                    for (int x = 0; x < size; x++)
+                    {
+                        float v = 0.82f + 0.07f * ((row + x / 8) % 2);
+                        bool horizontalJoint = y % 4 == 0;
+                        bool verticalJoint = (x + (row % 2) * 4) % 8 == 0;
+                        if (horizontalJoint || verticalJoint)
+                        {
+                            v = 0.58f;
+                        }
+
+                        if (y == size - 1)
+                        {
+                            v = 1f;
+                        }
+
+                        byte b = (byte)(v * 255f);
+                        pixels[y * size + x] = new Color32(b, b, b, 255);
+                    }
+                }
+
+                wall = MakeTileSprite(pixels, size);
+            }
+
+            return wall;
+        }
+    }
+
+    private static Sprite MakeTileSprite(Color32[] pixels, int size)
+    {
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        texture.filterMode = FilterMode.Point;
+        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.SetPixels32(pixels);
+        texture.Apply();
+
+        // 16 pixels per unit: the tile is exactly one square of the map.
+        return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
     }
 }

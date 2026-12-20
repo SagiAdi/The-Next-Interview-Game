@@ -168,10 +168,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NextInterview.Runtime::ContactNPC
   messages: {fileID: 11400000, guid: 5366348c0ec5a53499b271b31e092d82, type: 2}
-  tips:
-  - Send me your best project. I can introduce you to a hiring manager.
-  - Explain your work clearly and people will remember you.
-  - I know a team that is hiring right now. Keep building projects!
 --- !u!114 &727985293598369805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202,4 +198,4 @@ MonoBehaviour:
   - {fileID: -7019118387172162373, guid: ba7281ad216eafa48ae09521250c944e, type: 3}
   - {fileID: -7978774180842830281, guid: ba7281ad216eafa48ae09521250c944e, type: 3}
   framesPerSecond: 8
-  autoPlay: 1
+  autoPlay: 0

@@ -31,13 +31,25 @@ MonoBehaviour:
   - Six months after graduation. 143 applications. 3 replies. All of them said no.
   - Tonight there is one interview, and it is yours. But nobody hires someone with an empty portfolio, and nobody vouches for a stranger.
   - So build projects by solving puzzles. Meet people who will recommend you. Dodge the distractions. Then walk up to the job board and prove it.
+  salaryGoal: 8000
+  contacts:
+  - personName: Maya Cohen
+    role: Junior Artist
+    company: Pixel Forge
+    timeCostSeconds: 4
+    interviewBonus: 2
+    line: Show me your portfolio one day. A finished project says more than a CV.
+  - personName: Dan Peretz
+    role: Junior Gameplay Programmer
+    company: Tiny Orbit
+    timeCostSeconds: 5
+    interviewBonus: 3
+    line: I got my first job because a friend put in a word. I will do the same for you.
   roundSeconds: 180
   puzzleSupply: 3
   puzzleMax: 2
   puzzleInterval: 5
   puzzleMinDifficulty: 1
   puzzleMaxDifficulty: 1
-  contactMax: 2
-  contactInterval: 6
   distractionMax: 0
   distractionInterval: 12

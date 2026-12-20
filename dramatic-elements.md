@@ -1,6 +1,8 @@
 # רכיבים דרמטיים: הראיון הבא (The Next Interview)
 
-מסמך תכנון למשחק **הראיון הבא**. המשחק: שחקן/ית בעיר קטנה (Hiring District) עם שעון של 5 דקות. פותרים חידות (פרויקטים), מדברים עם אנשים (קשרים), מתחמקים מהסחות דעת, ואז מתראיינים למשרה.
+מסמך תכנון למשחק **הראיון הבא**. המשחק: שחקן/ית בעיר (Hiring District) עם שעון. פותרים חידות (פרויקטים), מחפשים אנשים ובוחרים אם לדבר איתם (קשרים), מתחמקים מהסחות דעת, ואז מתראיינים למשרות עד שמגיעים ליעד משכורת.
+
+> **עדכון (אחרי מטלה 7):** המשחק שונה אחרי שהמסמך נכתב. העיר גדולה ויש מיני-מפה, כל איש קשר נותן דבר אחר (עולה שניות ונותן בונוס, והשחקן בוחר), בכל רמה כמה משרות עם משכורת, והמטרה היא יעד משכורת כולל. הבונוס של איש קשר נשאר עד סוף הסיבוב, ולכן השדות `connectionSeconds`, `bonusPerConnection` ו-`maxConnectionBonus` בטבלאות שלמטה (שהן התכנון המקורי) כבר לא קיימים בקוד. במקומם ב-`LevelData` יש רשימת `ContactProfile`, ובאירוע החי `contactBonusMultiplier` ו-`contactTimeMultiplier`. התיאור המלא של המשחק הנוכחי ב-[README.md](README.md).
 
 * קוד המשחק: [Assets/Scripts](Assets/Scripts)
 * משחק בדפדפן: https://adisagi.itch.io/thenextinterview
@@ -404,7 +406,7 @@ LiveConfigLoader  ->  LiveConfig.Parse (JsonUtility)  ->  GameSession.PendingEve
 
 עקרונות ההתקנה:
 
-* **הנתונים נשארים בנפרד מהלוגיקה.** `GameSettings` (ScriptableObject) לא משתנה. `GameSession` מחשב ערך סופי: `Settings.bonusPerConnection` או הערך של האירוע אם קיים. כך האירוע לא "מלכלך" את הקובץ שבעורך.
+* **הנתונים נשארים בנפרד מהלוגיקה.** `GameSettings` (ScriptableObject) לא משתנה. `GameSession` מחשב ערך סופי: הבונוס של איש הקשר כפול `contactBonusMultiplier` של האירוע אם קיים. כך האירוע לא "מלכלך" את הקובץ שבעורך.
 * **האירוע קבוע לאורך סבב.** `StartRound` מקפיא את האירוע. קובץ שמגיע באמצע סבב לא משנה את החוקים באמצע.
 * **המשחק עובד גם בלי רשת.** כשההורדה נכשלת, `LiveConfigLoader` טוען את הגיבוי ולא קורס.
 * **ה-UI מאזין.** `GameSession.LiveEventAvailable` הוא event של C#, ו-`MenuScreen` נרשם ב-`OnEnable` ומבטל ב-`OnDisable`.
@@ -424,9 +426,7 @@ LiveConfigLoader  ->  LiveConfig.Parse (JsonUtility)  ->  GameSession.PendingEve
         "message": "Companies are in a hurry to hire: connections are worth double, distractions are slower, and every job asks for 10 fewer points.",
         "startUtc": "2026-11-20T00:00:00Z",
         "endUtc": "2026-12-31T00:00:00Z",
-        "connectionSecondsMultiplier": 1.5,
-        "bonusPerConnection": 10,
-        "maxConnectionBonus": 30,
+        "contactBonusMultiplier": 2,
         "distractionSpeedMultiplier": 0.6,
         "requiredScoreDelta": -10
     }
@@ -435,11 +435,9 @@ LiveConfigLoader  ->  LiveConfig.Parse (JsonUtility)  ->  GameSession.PendingEve
 
 | מה משתנה | רגיל | ביריד הגיוס |
 |---|---|---|
-| קשר נשאר פעיל | 90 שניות | 135 שניות |
-| בונוס לכל קשר | +5 | +10 |
-| בונוס קשרים מקסימלי | +15 | +30 |
+| בונוס של כל איש קשר | x1 | x2 |
 | מהירות ההסחות | x1 | x0.6 |
-| ציון נדרש בכל משרה | 60 / 80 / 90 | 50 / 70 / 80 |
+| ציון נדרש בכל משרה | כרגיל | 10 פחות |
 
 **הדרמה:** האירוע הוא רכיב עלילתי שמגיע מ"מועצת הגיוס" של העולם (סעיף 8). אותה מציאות בעולם: "הכריזו על יריד גיוס". השחקן רואה בתפריט הודעה צהובה: "LIVE EVENT: Hiring Fair!".
 
@@ -450,7 +448,7 @@ LiveConfigLoader  ->  LiveConfig.Parse (JsonUtility)  ->  GameSession.PendingEve
 3. לוחצים **Commit changes** על הענף `main`.
 4. תוך כמה דקות (GitHub שומר את הקובץ במטמון כ-5 דקות) כל שחקן שפותח את המשחק רואה את השינוי. אין צורך לבנות ולהעלות מחדש את המשחק ל-itch.io.
 
-אירוע נוסף שאפשר להפעיל באותו אופן, בלי שינוי בקוד: "Focus Week", `{"distractionSpeedMultiplier": 1.5, "bonusPerConnection": 15}` (יותר קשה, יותר מתגמל), או "Exam Season", `{"roundSecondsMultiplier": 0.8}`.
+אירוע נוסף שאפשר להפעיל באותו אופן, בלי שינוי בקוד: "Focus Week", `{"distractionSpeedMultiplier": 1.5, "contactBonusMultiplier": 1.5}` (יותר קשה, יותר מתגמל), או "Exam Season", `{"roundSecondsMultiplier": 0.8}`.
 
 ### 10.4 מגבלות ושיקולים אתיים
 

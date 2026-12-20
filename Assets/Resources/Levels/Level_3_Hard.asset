@@ -16,27 +16,104 @@ MonoBehaviour:
   displayName: 3  Hard
   tutorial: 0
   rows:
-  - '#####################'
-  - '#cc.dd...#,,,,,,,,,,#'
-  - '#cc......#,,,,,,,,,,#'
-  - '#..##.##.#,,,,##,,,,#'
-  - '#..#...#.#,,,,##,,,,#'
-  - '#....P...,,,,,,,,,,,#'
-  - '#..#...#.#,,,,##,,,,#'
-  - '#..##.##.#,,,,##,,,,#'
-  - '#....dd..#,,,,,,,,,,#'
-  - '#JJJJJ...#,,,,,,,,,,#'
-  - '#####################'
+  - '################################################################'
+  - '#.............................................#,,,,,,,,,,,,,,,,#'
+  - '#.########...#########...#########...########.#,,,,,,,,,,,,,,,,#'
+  - '#.#......#...#.......#...#.......#...#......#.#,,,,,,,,,,,,,,,,#'
+  - '#.#......#...#.c.....#...#.......#...#......#.#,,,,,,,,,,,,,,,,#'
+  - '#.#..c...#...#.......#...#.c...c.#...#..c...#.#,,,,,,,,,,,,,,,,#'
+  - '#.#......#...#.......#...#.......#...#......#.#,,,,,,,,,,,,,,,,#'
+  - '#.#......#...#.......#...#.......#...#......#.#,,,,,,,,,,,,,,,,#'
+  - '#.#......#...####.####...#.......#...#......#.#,,,,,,,,,,,,,,,,#'
+  - '#.###.####...............####.####...#......#.#,,,,,,,,,,,,,,,,#'
+  - '#...........c........................###.####.#,,,,,,,,,,,,,,,,#'
+  - '#..........##.......c.P.......................#,,,,,,,,,,,,,,,,#'
+  - '#..........##..........c...........##.........#,,,,,,,,,,,,,,,,#'
+  - '#.########.........................##.........#,,,,,,,,,,,,,,,,#'
+  - '#.#......#....####.####...########............#,,,,,,,,,,,,,,,,#'
+  - '#.#......#....#.......#...#......#.c..........#,,,,,,,,,,,,,,,,#'
+  - '#.#...........#.......#dd.#......#............#,,,,,,,,,,,,,,,,#'
+  - '#.#..c...#....#.......#dd.#......#............,,,,,,,,,,,,,,,,,#'
+  - '#.#......#....#...c...#.......c..#............#,,,,,,,,,,,,,,,,#'
+  - '#.#......#....#.......#...#......#............#,,,,,,,,,,,,,,,,#'
+  - '#.########....#.......#...#......#....dd......#,,,,,,,,,,,,,,,,#'
+  - '#.............#########...#......#....dd......#,,,,,,,,,,,,,,,,#'
+  - '#.........................########............#,,,,,,,,,,,,,,,,#'
+  - '#.............................................#,,,,,,,,,,,,,,,,#'
+  - '########i########..##c........................#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiiiii#..##...............#########.#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiiiii#.dd....#####.#####.#.......#c#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiiiii#.dd....#.........#.#.......#.#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiii##ii#....dd.#.........#.#.......#.#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiii##ii#....dd.#.........#.....c...#.#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiiiii#.......#....c....#.#.......#.#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiiiii#.......#.........#.#.......#.#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiiiii#.......#.........#.#.......#.#,,,,,,,,,,,,,,,,#'
+  - '#iiiiiiiiiiiiiii#.......#.........#.#########.#,,,,,,,,,,,,,,,,#'
+  - '#iiiJJJJJJiiiiii#.......###########...........#,,,,,,,,,,,,,,,,#'
+  - '################################################################'
   jobs:
+  - {fileID: 11400000, guid: 71036845d57fd414293f195af17fef6b, type: 2}
+  - {fileID: 11400000, guid: ed6ca762da162c140bc2f57402d822bb, type: 2}
+  - {fileID: 11400000, guid: 23ce13e0bacd41e4cb2705cf02caac57, type: 2}
   - {fileID: 11400000, guid: 2bccab30b8c98e948bc2e70d0c7b1d88, type: 2}
+  - {fileID: 11400000, guid: 7b0a0db48b2b97148beb66f3d8708e72, type: 2}
   storyPages: []
-  roundSeconds: 120
-  puzzleSupply: 6
-  puzzleMax: 5
+  salaryGoal: 80000
+  contacts:
+  - personName: Dan Peretz
+    role: Junior Gameplay Programmer
+    company: Tiny Orbit
+    timeCostSeconds: 5
+    interviewBonus: 3
+    line: I got my first job because a friend put in a word. I will do the same for you.
+  - personName: Avi Dahan
+    role: Senior Engine Programmer
+    company: Skyline Studios
+    timeCostSeconds: 10
+    interviewBonus: 6
+    line: I will tell my team about you. Do not make me regret it.
+  - personName: Yael Mizrahi
+    role: Art Director
+    company: Lumen Games
+    timeCostSeconds: 9
+    interviewBonus: 5
+    line: Know the company before you walk in. Play their last game.
+  - personName: Tal Shapira
+    role: Creative Director
+    company: Orbital Games
+    timeCostSeconds: 14
+    interviewBonus: 9
+    line: A good idea with a bad pitch loses. Practice saying yours out loud.
+  - personName: Ron Levi
+    role: Head of Hiring
+    company: Big Games Inc.
+    timeCostSeconds: 18
+    interviewBonus: 12
+    line: Most people talk about themselves. Ask me what the team needs, and you will stand out.
+  - personName: Shir Ben-David
+    role: Tech Lead
+    company: Skyline Studios
+    timeCostSeconds: 12
+    interviewBonus: 7
+    line: Be honest about what you do not know. A lead hires people who learn.
+  - personName: Lior Avraham
+    role: Freelance Consultant
+    company: Self-employed
+    timeCostSeconds: 6
+    interviewBonus: 2
+    line: I know a bit of everybody, and not much about anybody.
+  - personName: Gil Amit
+    role: Intern
+    company: Cloudy Studio
+    timeCostSeconds: 8
+    interviewBonus: 1
+    line: I do not really know anyone yet. But the coffee here is good!
+  roundSeconds: 420
+  puzzleSupply: 10
+  puzzleMax: 6
   puzzleInterval: 4
   puzzleMinDifficulty: 2
   puzzleMaxDifficulty: 3
-  contactMax: 3
-  contactInterval: 10
-  distractionMax: 5
-  distractionInterval: 9
+  distractionMax: 10
+  distractionInterval: 8

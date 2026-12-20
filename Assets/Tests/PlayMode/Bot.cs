@@ -4,9 +4,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 // A computer player. It plays through the same doors as a human: it presses the same input methods as the
-// on-screen joystick and Interact button, answers puzzles and the job board through their panels' click methods,
+// on-screen joystick and Interact button, answers puzzles, contacts and the job board through their panels' click methods,
 // and types the interview answers. It never touches the game state directly.
-// This base class has the walking and the screens. A subclass only decides WHAT to do (the goal) and HOW WELL.
+// It also sees only what a person sees: a contact that is far away, outside the screen, is unknown to the bot until it walks
+// close enough to look. This base class has the walking, the searching and the screens.
+// A subclass only decides WHAT to do (the goal and the job) and HOW WELL.
 public abstract class Bot
 {
     private const float ReachDistance = 0.9f;
@@ -26,6 +28,7 @@ public abstract class Bot
     private InteractionSensor sensor;
     private PuzzlePanel puzzlePanel;
     private JobBoardPanel boardPanel;
+    private ContactPanel contactPanel;
     private StoryPanel story;
     private InterviewSession interview;
     private LevelLayout layout;
@@ -40,6 +43,10 @@ public abstract class Bot
     private float forcedUntil;
     private float goalSince;
     private readonly Dictionary<Component, float> ignoredUntil = new Dictionary<Component, float>();
+    private readonly HashSet<Cell> seenSpots = new HashSet<Cell>();
+    private Cell? searchSpot;
+    private float searchSince;
+    private bool searching;
 
     protected Bot(int seed)
     {
@@ -62,6 +69,12 @@ public abstract class Bot
     protected static readonly Vector2 FeetOffset = new Vector2(0f, -0.3f);
 
     protected Vector2 PlayerFeet => PlayerPosition + FeetOffset;
+
+    // How far from the player a person can see, as on a screen of 16:9 (the camera shows a bit more than this).
+    private static readonly Vector2 SightHalf = CameraFollow.ReferenceHalfView - Vector2.one;
+
+    // A search spot that the bot cannot get to in this many seconds is given up.
+    private const float SearchSpotSeconds = 40f;
 
     // Called once per frame by the test.
     public void Tick()
@@ -114,11 +127,29 @@ public abstract class Bot
         }
 
         return "scene " + boundScene + ", " + where + ", goal " + lastGoalName + ", projects " + session.Projects
+               + ", salary " + session.TotalSalary + "/" + session.SalaryGoal + ", bonus " + session.ConnectionBonus
                + ", time left " + session.TimeLeft.ToString("F0") + ", paused " + session.IsPaused + near + touching;
     }
 
-    // What the bot wants to walk to and use now. Null = nothing to do, wait.
+    // What the bot wants to walk to and use now. Null = nothing to do, wait (or search, see WantsToSearch).
     protected abstract Interactable ChooseGoal();
+
+    // The job that the bot works for now: it walks to the job board when it has the projects for it. Null = no job.
+    protected abstract JobOffer TargetJob();
+
+    // Does the bot want to say yes to this conversation? Asked when the contact panel is open.
+    protected virtual bool WantsContact(ContactProfile profile)
+    {
+        return false;
+    }
+
+    // True when ChooseGoal found nothing because the bot is looking for a contact: it walks to the next place that it has
+    // not looked at yet. Set by the subclass in ChooseGoal.
+    protected bool WantsToSearch
+    {
+        get => searching;
+        set => searching = value;
+    }
 
     // A subclass can change the direction, for example to keep away from distractions.
     protected virtual Vector2 Steer(Vector2 wanted)
@@ -128,23 +159,39 @@ public abstract class Bot
 
     // ---------- helpers for the subclasses ----------
 
-    protected JobOffer NextJob()
+    // The contacts that the bot can see on its screen right now (and did not turn down).
+    protected ContactNPC[] VisibleContacts()
     {
-        GameSession session = GameSession.Instance;
-        if (session.SelectedLevel == null)
+        var visible = new List<ContactNPC>();
+        foreach (ContactNPC person in Available<ContactNPC>())
         {
-            return null;
-        }
-
-        foreach (JobOffer job in session.SelectedLevel.jobs)
-        {
-            if (job != null && !session.HasInterviewed(job))
+            if (IsInSight(person.transform.position))
             {
-                return job;
+                visible.Add(person);
             }
         }
 
-        return null;
+        return visible.ToArray();
+    }
+
+    // False when the bot has already looked at every place where a person can stand: there is nobody left to find.
+    protected bool HasUnseenSpots()
+    {
+        foreach (Cell spot in layout.CellsOf(LevelLayout.ContactZone))
+        {
+            if (!seenSpots.Contains(spot))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsInSight(Vector2 point)
+    {
+        Vector2 offset = point - PlayerPosition;
+        return Mathf.Abs(offset.x) <= SightHalf.x && Mathf.Abs(offset.y) <= SightHalf.y;
     }
 
     protected bool HasEnoughProjects(JobOffer job)
@@ -213,6 +260,13 @@ public abstract class Bot
             return;
         }
 
+        if (contactPanel.IsOpen)
+        {
+            Stop();
+            AnswerContact();
+            return;
+        }
+
         if (boardPanel.IsOpen)
         {
             Stop();
@@ -233,6 +287,8 @@ public abstract class Bot
             return;
         }
 
+        UpdateSeenSpots();
+        searching = false;
         Interactable goal = ChooseGoal();
         if (forcedGoal != null && Time.time < forcedUntil)
         {
@@ -242,6 +298,11 @@ public abstract class Bot
         lastGoalName = goal == null ? "none" : goal.GetType().Name + " at " + (Vector2)goal.transform.position;
         if (goal == null)
         {
+            if (searching && TrySearchStep())
+            {
+                return;
+            }
+
             Stop();
             return;
         }
@@ -301,8 +362,10 @@ public abstract class Bot
             var mover = UnityEngine.Object.FindAnyObjectByType<PlayerMover>();
             puzzlePanel = UnityEngine.Object.FindAnyObjectByType<PuzzlePanel>();
             boardPanel = UnityEngine.Object.FindAnyObjectByType<JobBoardPanel>();
+            contactPanel = UnityEngine.Object.FindAnyObjectByType<ContactPanel>();
             story = UnityEngine.Object.FindAnyObjectByType<StoryPanel>();
-            if (mover == null || puzzlePanel == null || boardPanel == null || GameSession.Instance.SelectedLevel == null)
+            if (mover == null || puzzlePanel == null || boardPanel == null || contactPanel == null
+                || GameSession.Instance.SelectedLevel == null)
             {
                 return false;
             }
@@ -311,9 +374,75 @@ public abstract class Bot
             input = mover.GetComponent<PlayerInputReader>();
             sensor = mover.GetComponent<InteractionSensor>();
             layout = GameSession.Instance.SelectedLevel.Layout;
+            searchSpot = null; // the places that were already looked at stay known, the people do not move during a round
         }
 
         return true;
+    }
+
+    // The bot remembers which places for people it already looked at (they were on its screen at some moment).
+    private void UpdateSeenSpots()
+    {
+        foreach (Cell spot in layout.CellsOf(LevelLayout.ContactZone))
+        {
+            if (!seenSpots.Contains(spot) && IsInSight(layout.CellCenter(spot)))
+            {
+                seenSpots.Add(spot);
+            }
+        }
+    }
+
+    // Walks to the nearest place that the bot has not looked at yet. False when there is no such place.
+    private bool TrySearchStep()
+    {
+        if (searchSpot.HasValue && (seenSpots.Contains(searchSpot.Value) || Time.time - searchSince > SearchSpotSeconds))
+        {
+            seenSpots.Add(searchSpot.Value);
+            searchSpot = null;
+        }
+
+        if (!searchSpot.HasValue)
+        {
+            float best = float.MaxValue;
+            foreach (Cell spot in layout.CellsOf(LevelLayout.ContactZone))
+            {
+                float distance = Vector2.Distance(PlayerPosition, layout.CellCenter(spot));
+                if (!seenSpots.Contains(spot) && distance < best)
+                {
+                    best = distance;
+                    searchSpot = spot;
+                }
+            }
+
+            searchSince = Time.time;
+        }
+
+        if (!searchSpot.HasValue)
+        {
+            return false;
+        }
+
+        lastGoalName = "search at " + layout.CellCenter(searchSpot.Value);
+        bool walked = WalkToCell(searchSpot.Value);
+        UpdateStuckCheck(walked);
+        return true;
+    }
+
+    private void AnswerContact()
+    {
+        ContactNPC person = contactPanel.Current;
+        if (person != null && WantsContact(person.Profile))
+        {
+            contactPanel.Accept();
+            return;
+        }
+
+        if (person != null)
+        {
+            ignoredUntil[person] = float.MaxValue; // not interested: do not walk back to this person
+        }
+
+        contactPanel.Decline();
     }
 
     private void AnswerPuzzle()
@@ -339,7 +468,7 @@ public abstract class Bot
 
     private void UseJobBoard()
     {
-        JobOffer job = NextJob();
+        JobOffer job = TargetJob();
         if (boardApplied || job == null)
         {
             // Applying did not start an interview (not enough projects, or no job left): leave the board.
@@ -365,20 +494,44 @@ public abstract class Bot
             return false;
         }
 
-        Vector2 feet = position + FeetOffset;
-        Cell start = ToCell(feet);
+        Cell start = ToCell(position + FeetOffset);
         List<Cell> path = GridPathfinder.FindPath(
             layout, start,
             cell => layout.At(cell) == LevelLayout.Board,
             cell => Vector2.Distance(layout.CellCenter(cell), body.ClosestPoint(layout.CellCenter(cell))) <= ReachDistance - 0.1f);
 
+        Walk(path, closest - position);
+        return true;
+    }
+
+    // Walks to the middle of a square of the map. False when the bot is already there.
+    private bool WalkToCell(Cell target)
+    {
+        Vector2 position = player.position;
+        Cell start = ToCell(position + FeetOffset);
+        if (start.Equals(target))
+        {
+            return false;
+        }
+
+        List<Cell> path = GridPathfinder.FindPath(layout, start, cell => layout.At(cell) == LevelLayout.Board, cell => cell.Equals(target));
+        Walk(path, layout.CellCenter(target) - position);
+        return true;
+    }
+
+    // One step along a path of squares. The bot stays in the middle of the corridor: if it drifted to the side of the
+    // square it is in, it first steps back, so it does not catch on a corner. Without a path it goes straight to "fallback".
+    private void Walk(List<Cell> path, Vector2 fallback)
+    {
+        Vector2 feet = (Vector2)player.position + FeetOffset;
         Vector2 wanted;
         if (path == null || path.Count == 0)
         {
-            wanted = closest - position;
+            wanted = fallback;
         }
         else
         {
+            Cell start = ToCell(feet);
             Vector2 here = layout.CellCenter(start);
             Vector2 step = layout.CellCenter(path[0]) - here;
             Vector2 sideways = feet - here;
@@ -387,7 +540,6 @@ public abstract class Bot
         }
 
         input.SetTouchDirection(Vector2.ClampMagnitude(Steer(wanted.normalized), 1f));
-        return true;
     }
 
     // Turn towards the thing (a slow step is enough to face it) and press Interact when the sensor sees it.

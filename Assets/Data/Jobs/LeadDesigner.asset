@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: LeadDesigner
   m_EditorClassIdentifier: Assembly-CSharp::JobOffer
   title: Lead Designer
-  salary: 25000
-  requiredProjects: 10
+  salary: 55000
+  requiredProjects: 11
   requiredScore: 90

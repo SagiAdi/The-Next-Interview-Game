@@ -170,6 +170,14 @@
 - **איפה רואים:** בתפריט הראשי: "Signed in as ... | rounds N, wins M", ומתחת לכל רמה השיא והניצחונות. למפתח: Unity Cloud, Cloud Save, Player data.
 - **למה אחרי כל סיבוב:** סיבוב הוא יחידת ההתקדמות של המשחק (אין מצב באמצע שחוזרים אליו), ושמירה בכל סיבוב מגינה על הנתונים גם אם הדפדפן נסגר.
 
+**צילומי מסך:** חלון ההתחברות וההרשמה, והתפריט אחרי התחברות ('Signed in as ...'):
+
+![חלון ההתחברות וההרשמה](docs/img/login-register.png)
+
+![התפריט אחרי התחברות](docs/img/signed-in-menu.png)
+
+נתוני השחקנים בלוח של Unity Cloud Save: [שחקן A](docs/img/cloud-player-a.png), [שחקן B](docs/img/cloud-player-b.png).
+
 **שירותים:** Unity Authentication (ספק Username and Password) ו-Cloud Save, חבילות `com.unity.services.authentication` ו-`com.unity.services.cloudsave` ב-[Packages/manifest.json](Packages/manifest.json). הפרויקט מקושר לפרויקט ענן של Unity.
 
 **עיצוב הקוד:** [PlayerAccount](Assets/Scripts/Account/PlayerAccount.cs) מכיר רק את הממשק [IAccountBackend](Assets/Scripts/Account/IAccountBackend.cs). המימוש האמיתי הוא [UgsBackend](Assets/Scripts/Account/UgsBackend.cs), ובבדיקות משתמשים בגרסה מזויפת (`FakeBackend`), ולכן **הבדיקות והבוטים לא נוגעים ברשת**. אם השמירה נכשלת (אין אינטרנט) המשחק ממשיך, ומוצגת הודעה. אם טעינת הפרופיל נכשלת בהתחברות, ההתחברות מבוטלת כדי שלא לדרוס נתונים קיימים.

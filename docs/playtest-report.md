@@ -127,3 +127,13 @@ Claude שיחק בגרסה החיה שב-itch.io (אותה גרסה שמוגשת
 **`claude_player_b`**
 
 ![claude_player_b בענן](img/cloud-player-b.png)
+
+## נספח: התחברות והרשמה (Unity Authentication)
+
+**חלון "Who is playing?":** שם משתמש, סיסמה אופציונלית, Log in, Register ו-Play as a guest.
+
+![חלון ההתחברות](img/login-register.png)
+
+**אחרי התחברות:** התפריט הראשי מציג "Signed in as sagi | rounds 0, wins 0" וכפתור Log out.
+
+![התפריט אחרי התחברות](img/signed-in-menu.png)

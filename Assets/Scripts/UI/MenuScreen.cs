@@ -78,7 +78,7 @@ public class MenuScreen : MonoBehaviour
             button = "Log in";
         }
 
-        UIBuilder.CreateText(parent, text, 30, new Vector2(-470, 480), new Vector2(980, 60), TextAnchor.MiddleLeft);
+        UIBuilder.CreateText(parent, text, 30, new Vector2(-410, 480), new Vector2(980, 60), TextAnchor.MiddleLeft);
         UIBuilder.CreateButton(parent, button, new Vector2(780, 480), new Vector2(300, 70), () =>
         {
             account.SignOut();

@@ -41,7 +41,7 @@ public class PuzzlePanel : MonoBehaviour
     {
         Canvas canvas = UIBuilder.CreateCanvas("Puzzle Panel", 10);
         Transform panel = UIBuilder.CreatePanel(
-            canvas.transform, new Color(0f, 0f, 0f, 0.92f), new Vector2(1400, 860), Vector2.zero, "Puzzle");
+            canvas.transform, new Color(0f, 0f, 0f, 0.98f), new Vector2(1400, 860), Vector2.zero, "Puzzle");
         root = canvas.gameObject;
         PanelPop.Add(panel.gameObject);
 

@@ -26,7 +26,7 @@ public class JobBoardPanel : MonoBehaviour
     {
         Canvas canvas = UIBuilder.CreateCanvas("Job Board Panel", 10);
         Transform panel = UIBuilder.CreatePanel(
-            canvas.transform, new Color(0f, 0f, 0f, 0.92f), new Vector2(1250, 960), Vector2.zero, "JobBoard");
+            canvas.transform, new Color(0f, 0f, 0f, 0.98f), new Vector2(1250, 960), Vector2.zero, "JobBoard");
         root = canvas.gameObject;
         PanelPop.Add(panel.gameObject);
 
@@ -34,7 +34,7 @@ public class JobBoardPanel : MonoBehaviour
         statusText = UIBuilder.CreateText(panel, "", 34, new Vector2(0, 335), new Vector2(1150, 80));
         statusText.color = new Color(1f, 0.85f, 0.3f);
         list = UIBuilder.CreatePanel(panel, new Color(1f, 1f, 1f, 0f), new Vector2(1150, 600), new Vector2(0, 10), "List");
-        feedbackText = UIBuilder.CreateText(panel, "", 32, new Vector2(0, -325), new Vector2(1150, 70));
+        feedbackText = UIBuilder.CreateText(panel, "", 30, new Vector2(0, -322), new Vector2(1150, 100));
         UIBuilder.CreateButton(panel, "Leave", new Vector2(0, -415), new Vector2(260, 80), Close);
         root.SetActive(false);
     }
@@ -78,7 +78,8 @@ public class JobBoardPanel : MonoBehaviour
         string goal = session.SalaryGoal > 0 ? "   |   Goal " + session.SalaryGoal : "";
         statusText.text = "Salary so far " + session.TotalSalary + goal + "\nProjects " + session.Projects
                           + "   |   Interview bonus +" + session.ConnectionBonus;
-        feedbackText.text = "An interview uses up the projects of the job, also if you are turned down.";
+        feedbackText.text = "An interview uses up the projects of the job, also if you are turned down.\n"
+                            + "After an interview you start again from the starting point of the city.";
         session.SetPaused(true);
         root.SetActive(true);
     }

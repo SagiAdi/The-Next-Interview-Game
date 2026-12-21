@@ -33,6 +33,9 @@ public class InterviewScreen : MonoBehaviour
         answerField = UIBuilder.CreateInputField(t, new Vector2(0, -60), new Vector2(1500, 300));
         submitButton = UIBuilder.CreateButton(t, "Submit answer", new Vector2(0, -280), new Vector2(380, 110), Submit);
         feedbackText = UIBuilder.CreateText(t, "", 36, new Vector2(0, -400), new Vector2(1500, 80));
+        Text tip = UIBuilder.CreateText(t, "Tip: write full sentences, use the words of the question, and add details of your own.",
+                                           28, new Vector2(0, -490), new Vector2(1700, 60));
+        tip.color = new Color(0.65f, 0.7f, 0.8f);
     }
 
     private void OnEnable()

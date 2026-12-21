@@ -30,7 +30,7 @@ public class ContactPanel : MonoBehaviour
     {
         Canvas canvas = UIBuilder.CreateCanvas("Contact Panel", 10);
         Transform panel = UIBuilder.CreatePanel(
-            canvas.transform, new Color(0f, 0f, 0f, 0.92f), new Vector2(1150, 720), Vector2.zero, "Contact");
+            canvas.transform, new Color(0f, 0f, 0f, 0.98f), new Vector2(1150, 720), Vector2.zero, "Contact");
         root = canvas.gameObject;
         PanelPop.Add(panel.gameObject);
 

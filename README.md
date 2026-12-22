@@ -14,7 +14,7 @@
 - בדיקות משחק ובוטים (מטלה 7): [המדריך בהמשך](#בדיקות-משחק-ובוטים-מטלה-7)
 - **תכנון דינמי (מטלה 8, חלק א):** [dynamic.md](dynamic.md)
 - **התחברות ושמירה בענן (מטלה 8, חלק ב):** [המדריך בהמשך](#התחברות-ושמירה-בענן-מטלה-8-חלק-ב)
-- **בדיקות שחקנים (מטלה 8, חלק ג):** [docs/playtest-kit.md](docs/playtest-kit.md) ותבנית הדוח [docs/playtest-report-template.md](docs/playtest-report-template.md). ריצות ששיחק Claude כשני שחקנים (באישור המרצה), עם בדיקת השמירה בענן: [docs/playtest-ai-runs.md](docs/playtest-ai-runs.md). הדוח המלא (PDF להגשה, ממולא לפי ריצות Claude): [docs/playtest-report.pdf](docs/playtest-report.pdf)
+- **בדיקות שחקנים (מטלה 8, חלק ג):** [docs/playtest-kit.md](docs/playtest-kit.md) ותבנית הדוח [docs/playtest-report-template.md](docs/playtest-report-template.md). הדוח המלא: [docs/playtest-report.pdf](docs/playtest-report.pdf).
 - משחק ה-3D הנפרד (מטלה 6, חלק ב): https://github.com/sagigile/Career-Fair-3D
 - סיפור ה-Twine, לשחק בדפדפן: https://sagiadi.github.io/The-Next-Interview-Game/story/the-next-interview.html (קובץ ה-HTML: [story/the-next-interview.html](story/the-next-interview.html))
 
@@ -468,9 +468,3 @@ classDiagram
 5. **כדי להפעיל שוב:** `"enabled": true`, וחלון זמן שמכיל את התאריך של היום.
 
 אם אין רשת או שהקובץ לא נטען, המשחק משתמש בגיבוי שמגיע איתו (`Assets/Resources/LiveConfig.json`), בלי אירוע, ומציג אזהרה ב-Console.
-
----
-
-## שימוש בבינה מלאכותית
-
-נעזרנו ב-Claude (Anthropic). הפירוט המלא, כולל הפרומפטים ובדיקת הקוד מול התרשים, נמצא בקובץ [docs/AI_USAGE.md](docs/AI_USAGE.md).

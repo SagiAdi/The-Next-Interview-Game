@@ -77,6 +77,7 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
             GameMode = GameMode.Shared,
             SessionName = string.IsNullOrEmpty(roomCode) ? null : RoomPrefix + roomCode.ToLowerInvariant(),
             PlayerCount = Settings.players,
+            IsVisible = string.IsNullOrEmpty(roomCode), // a room with a code is private: the random search does not find it
             SceneManager = go.AddComponent<NetworkSceneManagerDefault>(),
         });
 
@@ -197,10 +198,8 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
         }
 
         new GameObject("Race City").AddComponent<RaceCity>().Build(this, layout, puzzlePrefab);
-        if (Rival != null)
-        {
-            map.AddMarker(Rival.transform, Rival.GetComponent<SpriteRenderer>().color, () => Rival != null && Rival.Place != RacePlace.Interview);
-        }
+        Color rivalColor = Settings.playerPrefab.GetComponent<SpriteRenderer>().color;
+        map.AddMarker(rivalColor, () => Rival != null && Rival.Place != RacePlace.Interview ? Rival.transform : null);
     }
 
     public void Leave()

@@ -22,8 +22,7 @@ public class MiniMap : MonoBehaviour
     private RectTransform mapRect;
     private Vector2 size;
     private RectTransform secondMarker;
-    private Transform secondTarget;
-    private System.Func<bool> secondIsVisible;
+    private System.Func<Transform> findSecond;
 
     // One pixel for every square of the map. Row 0 of a texture is the bottom, row 0 of the map is the top.
     // The squares for contacts and distractions look like city floor, so they do not give anything away.
@@ -89,11 +88,10 @@ public class MiniMap : MonoBehaviour
         marker = CreateMarker(new Color(1f, 0.85f, 0.2f), "You");
     }
 
-    // Shows one more character on the map, for example the rival in a race.
-    public void AddMarker(Transform target, Color color, System.Func<bool> isVisible)
+    // Shows one more character on the map, for example the rival in a race. The marker is hidden while "find" returns null.
+    public void AddMarker(Color color, System.Func<Transform> find)
     {
-        secondTarget = target;
-        secondIsVisible = isVisible;
+        findSecond = find;
         secondMarker = CreateMarker(color, "Rival");
     }
 
@@ -128,11 +126,11 @@ public class MiniMap : MonoBehaviour
     {
         if (secondMarker != null)
         {
-            bool visible = secondTarget != null && secondIsVisible();
-            secondMarker.gameObject.SetActive(visible);
-            if (visible)
+            Transform second = findSecond();
+            secondMarker.gameObject.SetActive(second != null);
+            if (second != null)
             {
-                secondMarker.anchoredPosition = ToMapPixels(secondTarget.position);
+                secondMarker.anchoredPosition = ToMapPixels(second.position);
             }
         }
 

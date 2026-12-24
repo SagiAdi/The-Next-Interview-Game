@@ -58,7 +58,7 @@ public abstract class Bot
     // The chance that the bot knows the answer of a puzzle. When it does not know, it guesses one of the four.
     public float Knowledge { get; set; } = 1f;
 
-    // 0 = a very short interview answer, 1 = an answer that covers everything the questions ask.
+    // 0 = a very short interview answer, 1 = an answer that covers everything the question asks.
     public float AnswerQuality { get; set; } = 1f;
 
     protected Vector2 PlayerPosition => player.position;
@@ -582,33 +582,31 @@ public abstract class Bot
             interview = UnityEngine.Object.FindAnyObjectByType<InterviewSession>();
         }
 
-        if (interview != null)
+        // The question is empty until the interview starts and after the last answer.
+        if (interview != null && interview.CurrentQuestion.Length > 0)
         {
-            // A second call while an answer is being scored, or after the last question, is ignored by the session.
-            interview.SubmitAnswer(BuildAnswer());
+            // A second call while an answer is being scored is ignored by the session.
+            interview.SubmitAnswer(BuildAnswer(interview.CurrentQuestion));
         }
     }
 
-    // Three sentences, each one answers one of the three questions. A better bot writes more of them and more words.
-    private static readonly string[] Sentences =
-    {
-        "I will tell you about a project I am proud of and what I built in it.",
-        "I want this job because I know what the company builds and I know about its games.",
-        "To describe how I handle a difficult problem inside a team, I talk early and I ask my team for help.",
-    };
-
-    private const string Filler =
+    // Words of the bot's own, for the depth of the answer.
+    private const string OwnWords =
         "and I learn from every mistake, I keep improving my work each week, I test my ideas with real players, " +
-        "I write clean code that my team can read and I always finish what I start";
+        "I write clean code that my team can read and I always finish what I start, because small steps help everyone " +
+        "understand the goal, share progress early, avoid surprises and deliver something useful";
 
-    private string BuildAnswer()
+    private static readonly char[] WordSeparators = { ' ', ',', '.', '?', '!' };
+
+    // The questions are different in every interview, so the answer is built from the question itself: a better bot
+    // answers more of the question (its words) and adds more words of its own.
+    private string BuildAnswer(string question)
     {
         float quality = Mathf.Clamp01(AnswerQuality);
-        int sentences = Mathf.Max(1, Mathf.RoundToInt(quality * Sentences.Length));
-        string answer = string.Join(" ", Sentences, 0, sentences);
-
-        string[] filler = Filler.Split(' ');
-        int fillerWords = Mathf.RoundToInt(quality * filler.Length);
-        return answer + " " + string.Join(" ", filler, 0, fillerWords);
+        string[] asked = question.Split(WordSeparators, StringSplitOptions.RemoveEmptyEntries);
+        string[] own = OwnWords.Split(' ');
+        int askedWords = Mathf.Max(Mathf.CeilToInt(asked.Length / 3f), Mathf.RoundToInt(quality * asked.Length));
+        int ownWords = Mathf.RoundToInt(quality * own.Length);
+        return string.Join(" ", asked, 0, askedWords) + " " + string.Join(" ", own, 0, ownWords);
     }
 }

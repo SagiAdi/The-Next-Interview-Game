@@ -81,8 +81,8 @@ public class BalanceTests : PlayTestBase
         LevelData level = LoadLevel(2);
         var without = new List<GameResult>();
         var with = new List<GameResult>();
-        yield return PlayManyAsync(level, seed => new CarefulBot(seed) { AnswerQuality = 0.55f, SelfRatedScore = 79, MeetsPeople = false }, Seeds, without);
-        yield return PlayManyAsync(level, seed => new CarefulBot(seed) { AnswerQuality = 0.55f, SelfRatedScore = 79, MeetsPeople = true }, Seeds, with);
+        yield return PlayManyAsync(level, seed => new CarefulBot(seed) { AnswerQuality = 0.65f, SelfRatedScore = 79, MeetsPeople = false }, Seeds, without);
+        yield return PlayManyAsync(level, seed => new CarefulBot(seed) { AnswerQuality = 0.65f, SelfRatedScore = 79, MeetsPeople = true }, Seeds, with);
 
         var all = new List<GameResult>(without);
         all.AddRange(with);

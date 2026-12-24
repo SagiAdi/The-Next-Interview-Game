@@ -22,6 +22,7 @@ public class GameSession : MonoBehaviour
     private readonly LiveEvent neutralEvent = new LiveEvent();
     private LiveEvent roundEvent;
     private float lastLiveRefresh = float.NegativeInfinity;
+    private InterviewDeck interviewDeck;
 
     public event Action<int> ProjectsChanged;
     public event Action<int> ConnectionsChanged;
@@ -55,6 +56,9 @@ public class GameSession : MonoBehaviour
 
     // How the player did in the round that is in progress. It is saved with the round when the round ends.
     public RoundStats Stats { get; } = new RoundStats();
+
+    // The interview questions. The deck is kept between rounds, so the questions do not repeat when the player plays again.
+    public InterviewDeck InterviewDeck => interviewDeck ??= new InterviewDeck(UnityEngine.Random.Range(1, int.MaxValue));
 
     // Who is playing: nobody yet, a guest, or a player with an account in the cloud.
     // The cloud services start only when the player uses the login, so the tests and the guests never touch the network.

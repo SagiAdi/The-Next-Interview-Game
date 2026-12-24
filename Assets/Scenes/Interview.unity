@@ -194,10 +194,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: NextInterview.Runtime::InterviewSession
   aiEndpoint: 
-  questions:
-  - Tell me about a project you are proud of and what you built.
-  - Why do you want this job, and what do you know about the company?
-  - Describe how you handle a difficult problem inside a team.
   minAnswerLength: 10
   decisionSeconds: 3
 --- !u!4 &978519570

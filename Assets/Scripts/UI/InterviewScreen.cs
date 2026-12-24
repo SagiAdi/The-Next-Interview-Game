@@ -9,6 +9,7 @@ public class InterviewScreen : MonoBehaviour
 
     private Text questionText;
     private Text feedbackText;
+    private Text tipText;
     private InputField answerField;
     private Button submitButton;
 
@@ -33,9 +34,8 @@ public class InterviewScreen : MonoBehaviour
         answerField = UIBuilder.CreateInputField(t, new Vector2(0, -60), new Vector2(1500, 300));
         submitButton = UIBuilder.CreateButton(t, "Submit answer", new Vector2(0, -280), new Vector2(380, 110), Submit);
         feedbackText = UIBuilder.CreateText(t, "", 36, new Vector2(0, -400), new Vector2(1500, 80));
-        Text tip = UIBuilder.CreateText(t, "Tip: write full sentences, use the words of the question, and add details of your own.",
-                                           28, new Vector2(0, -490), new Vector2(1700, 60));
-        tip.color = new Color(0.65f, 0.7f, 0.8f);
+        tipText = UIBuilder.CreateText(t, "", 28, new Vector2(0, -485), new Vector2(1700, 90));
+        tipText.color = new Color(0.65f, 0.7f, 0.8f);
     }
 
     private void OnEnable()
@@ -62,9 +62,10 @@ public class InterviewScreen : MonoBehaviour
         interview.SubmitAnswer(answerField.text);
     }
 
-    private void ShowQuestion(int number, int total, string question)
+    private void ShowQuestion(int number, int total, InterviewQuestion question)
     {
-        TextReveal.Of(questionText).Type("Question " + number + " of " + total + "\n\n" + question, 140f);
+        TextReveal.Of(questionText).Type("Question " + number + " of " + total + "\n\n" + question.Text, 140f);
+        tipText.text = "Tip: " + question.Tip + "\nWrite full sentences, use the words of the question, and add details of your own.";
         answerField.text = "";
         submitButton.interactable = true;
     }
@@ -85,6 +86,7 @@ public class InterviewScreen : MonoBehaviour
     private void ShowResult(InterviewResult result)
     {
         TextReveal.Of(questionText).Show("Interview complete. Making the decision...");
+        tipText.text = "";
         answerField.text = "";
         submitButton.interactable = false;
         feedbackText.color = result.Final >= result.Required ? new Color(0.55f, 1f, 0.6f) : new Color(1f, 0.55f, 0.5f);

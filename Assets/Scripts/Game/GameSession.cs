@@ -23,6 +23,7 @@ public class GameSession : MonoBehaviour
     private LiveEvent roundEvent;
     private float lastLiveRefresh = float.NegativeInfinity;
     private InterviewDeck interviewDeck;
+    private float frozenUntil;
 
     public event Action<int> ProjectsChanged;
     public event Action<int> ConnectionsChanged;
@@ -69,6 +70,20 @@ public class GameSession : MonoBehaviour
     public float TimeLeft { get; private set; }
 
     public bool IsPaused { get; private set; }
+
+    // Not null while the player is in a race against another player. In a race the clock is shared and never stops,
+    // so everything that costs time in a normal round makes the player wait on the spot instead.
+    public IRace Race { get; private set; }
+
+    public bool IsRace => Race != null;
+
+    // The player cannot move or use things: he waits for a penalty to pass, or for the start of the race.
+    public bool IsFrozen => FrozenSeconds > 0f || (IsRace && !Race.IsRunning);
+
+    public float FrozenSeconds => Mathf.Max(0f, frozenUntil - Time.time);
+
+    // The menu opens the race window at once (the player chose "Race again").
+    public bool OpenRaceLobby { get; set; }
 
     public JobOffer SelectedJob { get; set; }
 
@@ -208,7 +223,8 @@ public class GameSession : MonoBehaviour
     {
         // The event is fixed for the whole round, so a config that arrives later cannot change the rules in the middle.
         // A disabled or expired event is replaced by the neutral one, which changes nothing.
-        roundEvent = pendingEvent.IsActive(DateTime.UtcNow) ? pendingEvent : neutralEvent;
+        // A race has no event, so the rules are the same for both players.
+        roundEvent = !IsRace && pendingEvent.IsActive(DateTime.UtcNow) ? pendingEvent : neutralEvent;
         if (Time.realtimeSinceStartup - lastLiveRefresh > LiveRefreshSeconds)
         {
             lastLiveRefresh = Time.realtimeSinceStartup;
@@ -218,6 +234,7 @@ public class GameSession : MonoBehaviour
         Projects = 0;
         TimeLeft = RoundSeconds;
         IsPaused = false;
+        frozenUntil = 0f;
         SelectedJob = null;
         ResultText = "";
         ResultTitle = "";
@@ -235,6 +252,33 @@ public class GameSession : MonoBehaviour
         ProjectsChanged?.Invoke(Projects);
         ConnectionsChanged?.Invoke(Connections);
         SalaryChanged?.Invoke(TotalSalary);
+        TimeChanged?.Invoke(TimeLeft);
+    }
+
+    public void StartRace(IRace race, LevelData level)
+    {
+        Race = race;
+        SelectedLevel = level;
+        StartRound();
+    }
+
+    public void LeaveRace()
+    {
+        IRace race = Race;
+        Race = null;
+        race?.Leave();
+    }
+
+    // The player has to wait on the spot. Two penalties are added up.
+    public void Freeze(float seconds)
+    {
+        frozenUntil = Mathf.Max(Time.time, frozenUntil) + seconds;
+    }
+
+    // The clock of a race comes from the network.
+    public void ShowRaceTime(float secondsLeft)
+    {
+        TimeLeft = secondsLeft;
         TimeChanged?.Invoke(TimeLeft);
     }
 
@@ -257,6 +301,12 @@ public class GameSession : MonoBehaviour
     // The same, but also while a panel has paused the game (a conversation is paid for inside its panel).
     private void TakeTime(float seconds)
     {
+        if (IsRace)
+        {
+            Freeze(seconds);
+            return;
+        }
+
         if (timeUpRaised)
         {
             return;

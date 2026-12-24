@@ -30,7 +30,7 @@ public class PlayerMover : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Vector2 direction = session.IsPaused ? Vector2.zero : input.Move;
+        Vector2 direction = session.IsPaused || session.IsFrozen ? Vector2.zero : input.Move;
         if (direction.sqrMagnitude > 0.01f)
         {
             Facing = direction.normalized;

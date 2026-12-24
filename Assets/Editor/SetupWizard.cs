@@ -505,7 +505,7 @@ public static class SetupWizard
         return go;
     }
 
-    private static void AddAnimator(GameObject go, string sheetPath, bool autoPlay)
+    internal static void AddAnimator(GameObject go, string sheetPath, bool autoPlay)
     {
         // Sprite names are d<row>_f<col>, so sorting by name gives: down, left, right, up.
         Sprite[] frames = AssetDatabase.LoadAllAssetsAtPath(sheetPath).OfType<Sprite>().OrderBy(sprite => sprite.name).ToArray();
@@ -590,7 +590,7 @@ public static class SetupWizard
         return path;
     }
 
-    private static T LoadOrCreate<T>(string path) where T : ScriptableObject
+    internal static T LoadOrCreate<T>(string path) where T : ScriptableObject
     {
         var asset = AssetDatabase.LoadAssetAtPath<T>(path);
         if (asset == null)
@@ -618,7 +618,7 @@ public static class SetupWizard
         return paths.Select(path => Load<T>(path)).ToArray();
     }
 
-    private static GameObject SavePrefab(GameObject go, string path)
+    internal static GameObject SavePrefab(GameObject go, string path)
     {
         GameObject asset = PrefabUtility.SaveAsPrefabAsset(go, path);
         Object.DestroyImmediate(go);

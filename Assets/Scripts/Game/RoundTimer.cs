@@ -5,6 +5,11 @@ public class RoundTimer : MonoBehaviour
 {
     private void Update()
     {
-        GameSession.Instance.SpendTime(Time.deltaTime);
+        // In a race the clock is shared: see RaceCity.
+        GameSession session = GameSession.Instance;
+        if (!session.IsRace)
+        {
+            session.SpendTime(Time.deltaTime);
+        }
     }
 }

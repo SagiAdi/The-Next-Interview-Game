@@ -52,12 +52,19 @@ public class MenuScreen : MonoBehaviour
         UIBuilder.CreateText(t, "Choose a level. New here? Start with the tutorial.", 36, new Vector2(0, -250), new Vector2(1500, 60));
         BuildLevelButtons(t);
         BuildAccountBar(t);
+        UIBuilder.CreateButton(t, "Race another player", new Vector2(0, -495), new Vector2(520, 76), () => RaceLobbyPanel.Create(t));
 
         // The login window covers the menu until the player has chosen how to play.
         if (!session.Account.HasChosen)
         {
             LoginPanel.Create(t, session.Account, () => Scenes.Load(Scenes.Menu));
         }
+        else if (session.OpenRaceLobby)
+        {
+            RaceLobbyPanel.Create(t);
+        }
+
+        session.OpenRaceLobby = false;
     }
 
     // Who is playing, with a button to log out (or in). It is in the top corner of the menu.

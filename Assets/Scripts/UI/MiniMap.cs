@@ -21,6 +21,8 @@ public class MiniMap : MonoBehaviour
     private RectTransform marker;
     private RectTransform mapRect;
     private Vector2 size;
+    private RectTransform secondMarker;
+    private System.Func<Transform> findSecond;
 
     // One pixel for every square of the map. Row 0 of a texture is the bottom, row 0 of the map is the top.
     // The squares for contacts and distractions look like city floor, so they do not give anything away.
@@ -83,9 +85,22 @@ public class MiniMap : MonoBehaviour
         AddLabel("PUZZLES", LevelLayout.Room);
         AddLabel("INTERVIEWS", layout.CellsOf(LevelLayout.InterviewRoom).Count > 0 ? LevelLayout.InterviewRoom : LevelLayout.Board);
 
-        marker = UIBuilder.CreatePanel(mapRect, new Color(1f, 0.85f, 0.2f), new Vector2(14f, 14f), Vector2.zero, "You");
-        marker.GetComponent<Image>().sprite = PlaceholderArt.Circle;
-        marker.GetComponent<Image>().raycastTarget = false;
+        marker = CreateMarker(new Color(1f, 0.85f, 0.2f), "You");
+    }
+
+    // Shows one more character on the map, for example the rival in a race. The marker is hidden while "find" returns null.
+    public void AddMarker(Color color, System.Func<Transform> find)
+    {
+        findSecond = find;
+        secondMarker = CreateMarker(color, "Rival");
+    }
+
+    private RectTransform CreateMarker(Color color, string markerName)
+    {
+        RectTransform created = UIBuilder.CreatePanel(mapRect, color, new Vector2(14f, 14f), Vector2.zero, markerName);
+        created.GetComponent<Image>().sprite = PlaceholderArt.Circle;
+        created.GetComponent<Image>().raycastTarget = false;
+        return created;
     }
 
     private void AddLabel(string text, char zone)
@@ -109,6 +124,16 @@ public class MiniMap : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (secondMarker != null)
+        {
+            Transform second = findSecond();
+            secondMarker.gameObject.SetActive(second != null);
+            if (second != null)
+            {
+                secondMarker.anchoredPosition = ToMapPixels(second.position);
+            }
+        }
+
         if (marker == null || player == null)
         {
             return;

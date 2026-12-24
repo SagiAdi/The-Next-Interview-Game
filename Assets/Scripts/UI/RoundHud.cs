@@ -49,12 +49,6 @@ public class RoundHud : MonoBehaviour
         session.PuzzlesLeftChanged -= OnStatsChanged;
     }
 
-    public static string FormatTime(float secondsLeft)
-    {
-        int seconds = Mathf.CeilToInt(secondsLeft);
-        return (seconds / 60) + ":" + (seconds % 60).ToString("00");
-    }
-
     private void ShowTime(float timeLeft)
     {
         // The event arrives every frame, but the text only changes once a second.
@@ -65,7 +59,7 @@ public class RoundHud : MonoBehaviour
         }
 
         shownSeconds = seconds;
-        timerText.text = "Time  " + FormatTime(seconds);
+        timerText.text = "Time  " + (seconds / 60) + ":" + (seconds % 60).ToString("00");
 
         // The last half minute: the clock turns red and pulses once a second.
         if (seconds <= 30)

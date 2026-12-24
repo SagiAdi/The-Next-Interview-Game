@@ -16,11 +16,8 @@ public class PuzzleStation : Interactable
     private PuzzleQuestion question;
     private bool hasQuestion;
     private bool answered;
-    private System.Action<bool> sharedAnswer;
 
     public override string Prompt => "Solve puzzle";
-
-    public PuzzleQuestion Question => question;
 
     private void Start()
     {
@@ -32,15 +29,6 @@ public class PuzzleStation : Interactable
     {
         minDifficulty = min;
         maxDifficulty = max;
-    }
-
-    // In a race the question is the same for both players, and the shared state decides who gets the points
-    // and removes the puzzle (see RaceCity).
-    public void SetSharedPuzzle(PuzzleQuestion sharedQuestion, System.Action<bool> onAnswered)
-    {
-        question = sharedQuestion;
-        hasQuestion = true;
-        sharedAnswer = onAnswered;
     }
 
     public override void Interact()
@@ -68,12 +56,6 @@ public class PuzzleStation : Interactable
         }
 
         answered = true;
-        if (sharedAnswer != null)
-        {
-            sharedAnswer(correct);
-            return;
-        }
-
         GameSession.Instance.PuzzlesUsed++;
         if (correct)
         {

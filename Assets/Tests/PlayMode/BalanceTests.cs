@@ -49,8 +49,8 @@ public class BalanceTests : PlayTestBase
             all.AddRange(results);
         }
 
-        // The roaming bot stays in the streets for the same 60 seconds on both levels. The puzzle supply is unlimited (0),
-        // because with a limited supply the round could end early.
+        // A bot with a limited supply ends the round early when the puzzles are gone, and a bot that stays in the puzzle
+        // room may never meet a distraction. To compare the levels fairly the roaming bot gets the same 60 seconds on both.
         foreach (int order in new[] { 1, 3 })
         {
             LevelData level = LoadLevel(order);
@@ -144,15 +144,13 @@ public class BalanceTests : PlayTestBase
 
         protected override Interactable ChooseGoal()
         {
-            // It never goes to the puzzle room: there are no distractions there, so the time in it would hide what the
-            // streets cost.
-            if (!HasUnseenSpots())
+            if (HasUnseenSpots())
             {
-                ForgetSeenSpots();
+                WantsToSearch = true;
+                return null;
             }
 
-            WantsToSearch = true;
-            return null;
+            return base.ChooseGoal();
         }
     }
 }

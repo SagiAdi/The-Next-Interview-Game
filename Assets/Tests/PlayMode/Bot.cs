@@ -188,12 +188,6 @@ public abstract class Bot
         return false;
     }
 
-    // The bot starts its tour of the city again.
-    protected void ForgetSeenSpots()
-    {
-        seenSpots.Clear();
-    }
-
     private bool IsInSight(Vector2 point)
     {
         Vector2 offset = point - PlayerPosition;

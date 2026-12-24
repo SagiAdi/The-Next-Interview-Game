@@ -2182,7 +2182,7 @@ namespace Fusion.Editor {
       }
       
       (AssetGuid, _) = AssetDatabaseUtils.GetGUIDAndLocalFileIdentifierOrThrow(obj);
-      InstanceID = obj.GetInstanceID();
+      InstanceID = obj.GetObjectId();
       AssetName = obj.name;
       IsMainAsset = AssetDatabase.IsMainAsset(obj);
     } 
@@ -7523,7 +7523,7 @@ namespace Fusion.Editor {
               hashCode = HashCodeUtilities.CombineHashCodes(hashCode, p.colorValue.GetHashCode());
               break;
             case SerializedPropertyType.ObjectReference:
-              hashCode = HashCodeUtilities.CombineHashCodes(hashCode, p.objectReferenceInstanceIDValue);
+              hashCode = HashCodeUtilities.CombineHashCodes(hashCode, p.objectReferenceEntityIdValue.GetHashCode());
               break;
             case SerializedPropertyType.LayerMask:
               hashCode = HashCodeUtilities.CombineHashCodes(hashCode, p.intValue);
@@ -9928,7 +9928,7 @@ namespace Fusion.Editor {
           return CheckCondition(doIf, compareProperty.longValue);
 
         case SerializedPropertyType.ObjectReference:
-          return CheckCondition(doIf, compareProperty.objectReferenceInstanceIDValue);
+          return CheckCondition(doIf, compareProperty.objectReferenceValue != null ? 1 : 0);
 
         case SerializedPropertyType.Float:
           return CheckCondition(doIf, compareProperty.doubleValue);
@@ -12159,8 +12159,8 @@ namespace Fusion.Editor {
 
     [RuntimeInitializeOnLoadMethod]
     public static void Initialize() {
-      UnityEditor.EditorApplication.hierarchyWindowItemOnGUI -= HierarchyWindowOverlay;
-      UnityEditor.EditorApplication.hierarchyWindowItemOnGUI += HierarchyWindowOverlay;
+      UnityEditor.EditorApplication.hierarchyWindowItemByEntityIdOnGUI -= HierarchyWindowOverlay;
+      UnityEditor.EditorApplication.hierarchyWindowItemByEntityIdOnGUI += HierarchyWindowOverlay;
     }
 
     [StaticField(StaticFieldResetMode.None)]
@@ -12176,14 +12176,10 @@ namespace Fusion.Editor {
     [StaticField(StaticFieldResetMode.None)]
     private static GUIContent s_multipleInstancesContent = EditorGUIUtility.IconContent("Warning", "multiple");
 
-    private static void HierarchyWindowOverlay(int instanceId, Rect position) {
-#if UNITY_6000_3_OR_NEWER
-      var entityId = (EntityId)instanceId;
+    private static void HierarchyWindowOverlay(EntityId entityId, Rect position) {
+      // Changed for Unity 6000.6: the hierarchy gives an EntityId and not an int.
+      int instanceId = entityId.GetHashCode();
       var obj = UnityEditor.EditorUtility.EntityIdToObject(entityId);
-#else
-      var entityId = instanceId;
-      var obj = UnityEditor.EditorUtility.InstanceIDToObject(entityId);
-#endif
       if (obj != null) {
         return;
       }
@@ -12192,7 +12188,7 @@ namespace Fusion.Editor {
       Scene scene = default;
       for (int i = 0; i < SceneManager.sceneCount; ++i) {
         var s = SceneManager.GetSceneAt(i);
-        if (s.handle == entityId) {
+        if (s.GetHashCode() == instanceId) {
           scene = s;
           break;
         }
@@ -12240,7 +12236,7 @@ namespace Fusion.Editor {
               if (!otherScene.IsValid()) {
                 continue;
               }
-              if (otherScene.handle == instanceId) {
+              if (otherScene.GetHashCode() == instanceId) {
                 menu.AddItem(MakeRunnerContent(runner), false, () => {
                   EditorGUIUtility.PingObject(runner);
                   Selection.activeObject = runner;

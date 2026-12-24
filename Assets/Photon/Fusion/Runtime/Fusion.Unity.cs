@@ -3721,7 +3721,7 @@ namespace Fusion {
       }
 
       public int GetHashCode(Scene obj) {
-        return obj.handle;
+        return obj.GetHashCode(); // Unity 6000.6: a scene handle is no longer an int
       }
     }
 
@@ -3878,7 +3878,7 @@ namespace Fusion {
         result.Append("<Invalid>");
       }
 
-      result.Append(", handle:").Append(scene.handle);
+      result.Append(", handle:").Append(scene.GetHashCode());
       result.Append("]");
       return result.ToString();
     }

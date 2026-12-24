@@ -10,14 +10,6 @@ public class InterviewSession : MonoBehaviour
     [SerializeField, Tooltip("Optional: URL of your own server that scores answers with AI. Empty = offline evaluator.")]
     private string aiEndpoint = "";
 
-    [SerializeField]
-    private string[] questions =
-    {
-        "Tell me about a project you are proud of and what you built.",
-        "Why do you want this job, and what do you know about the company?",
-        "Describe how you handle a difficult problem inside a team.",
-    };
-
     [SerializeField] private int minAnswerLength = 10;
 
     [SerializeField, Tooltip("Seconds the final decision stays on screen before the next scene loads.")]
@@ -27,14 +19,18 @@ public class InterviewSession : MonoBehaviour
     private readonly IInterviewEvaluator offlineEvaluator = new MockEvaluator();
     private IInterviewEvaluator evaluator;
     private JobOffer job;
+    private InterviewQuestion[] questions = new InterviewQuestion[0];
     private int index;
     private bool waitingForScore;
 
-    // Question number (from 1), number of questions, question text.
-    public event System.Action<int, int, string> QuestionAsked;
+    // Question number (from 1), number of questions, the question.
+    public event System.Action<int, int, InterviewQuestion> QuestionAsked;
     public event System.Action<string> AnswerRejected;
     public event System.Action<int> AnswerScored;
     public event System.Action<InterviewResult> Finished;
+
+    // The text of the question that waits for an answer. Empty before the first question and after the last one.
+    public string CurrentQuestion => index < questions.Length ? questions[index].Text : "";
 
     private void Start()
     {
@@ -46,6 +42,7 @@ public class InterviewSession : MonoBehaviour
         }
 
         evaluator = string.IsNullOrEmpty(aiEndpoint) ? offlineEvaluator : new AiEvaluator(aiEndpoint);
+        questions = GameSession.Instance.InterviewDeck.DrawInterview();
         AskCurrentQuestion();
     }
 
@@ -65,7 +62,7 @@ public class InterviewSession : MonoBehaviour
         }
 
         waitingForScore = true;
-        string question = questions[index];
+        string question = CurrentQuestion;
         evaluator.Score(this, question, answer, score =>
         {
             if (score >= 0)

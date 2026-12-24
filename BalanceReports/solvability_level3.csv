@@ -1,3 +1,3 @@
 level,bot,seed,outcome,roundSecondsUsed,puzzlesRight,puzzlesWrong,pointsEarned,contacts,distractionHits,secondsLostToDistractions,interviews,jobsGot,salaryTotal,finalScore,requiredScore
-3  Hard,careful,1,Won,65.0,6,0,15,1,0,0.0,1,1,80000,100,95
-3  Hard,careful,2,Won,62.3,6,0,14,1,0,0.0,1,1,80000,100,95
+3  Hard,careful,1,Won,65.1,6,0,15,1,0,0.0,1,1,80000,100,95
+3  Hard,careful,2,Won,62.2,6,0,14,1,0,0.0,1,1,80000,100,95

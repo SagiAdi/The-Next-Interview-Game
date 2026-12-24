@@ -34,6 +34,9 @@ public class RaceSettings : ScriptableObject
     [Tooltip("After a wrong answer the player cannot move for this long, so guessing does not pay.")]
     public float wrongAnswerFreezeSeconds = 6f;
 
+    [Tooltip("A distraction freezes the player for this long at most. In the city it can cost up to 10 seconds of the clock, but standing still for so long is no fun.")]
+    public float maxDistractionSeconds = 3f;
+
     public static RaceSettings Load()
     {
         return Resources.Load<RaceSettings>(ResourceName);

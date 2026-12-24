@@ -17,9 +17,14 @@ public class PlayerFocus : MonoBehaviour, IDistractable
     public void LoseFocus(float seconds)
     {
         GameSession session = GameSession.Instance;
-        if (session.IsPaused || Time.time < readyTime)
+        if (session.IsPaused || session.IsFrozen || Time.time < readyTime)
         {
             return;
+        }
+
+        if (session.IsRace)
+        {
+            seconds = Mathf.Min(seconds, session.Race.MaxDistractionSeconds);
         }
 
         readyTime = Time.time + recoverSeconds;

@@ -11,6 +11,12 @@ public interface IRace
     // The shared clock, in seconds.
     float TimeLeft { get; }
 
+    // A distraction freezes the player for this long at most.
+    float MaxDistractionSeconds { get; }
+
+    // The clock and the salaries of both players in one line, for screens without the race bar.
+    string StatusLine { get; }
+
     RaceJobStatus StatusOf(JobOffer job);
 
     // Asks for the interview of a job. "answered" gets false when the rival was faster.

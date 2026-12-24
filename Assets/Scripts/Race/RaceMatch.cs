@@ -15,7 +15,9 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
     private const string RoomPrefix = "race-";
 
     private NetworkRunner runner;
-    private RaceState state;
+    private RaceState stateObject;
+    private RacePlayer rivalObject;
+    private string rivalName = "";
     private RacePuzzles puzzles;
     private Action<bool> jobAnswered;
     private bool stateSpawned;
@@ -28,9 +30,10 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
 
     public RacePlayer Me { get; private set; }
 
-    public RacePlayer Rival { get; private set; }
+    // Null when the rival is not here (yet, or anymore): the networked properties of an object that left cannot be read.
+    public RacePlayer Rival => IsAlive(rivalObject) ? rivalObject : null;
 
-    public RaceState State => state;
+    public RaceState State => IsAlive(stateObject) ? stateObject : null;
 
     public string LocalName { get; private set; }
 
@@ -38,14 +41,32 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
 
     public bool InCity { get; private set; }
 
-    public bool IsRunning => state != null && !ended && state.Phase == RacePhase.Running;
+    public bool IsRunning => State != null && !ended && State.Phase == RacePhase.Running;
 
-    public float TimeLeft => IsRunning ? state.SecondsLeft : Settings.raceSeconds;
+    public float TimeLeft => IsRunning ? State.SecondsLeft : Settings.raceSeconds;
 
     // The seconds until the start signal, 0 when the race is running.
-    public float CountdownLeft => state != null && state.Phase == RacePhase.Countdown ? state.SecondsLeft : 0f;
+    public float CountdownLeft => State != null && State.Phase == RacePhase.Countdown ? State.SecondsLeft : 0f;
 
-    public string RivalName => Rival != null ? Rival.Nickname.ToString() : "The rival";
+    // Remembered, because the name is still needed after the rival left.
+    public string RivalName => rivalName.Length > 0 ? rivalName : "The rival";
+
+    public float MaxDistractionSeconds => Settings.maxDistractionSeconds;
+
+    public string StatusLine
+    {
+        get
+        {
+            if (State == null || Me == null)
+            {
+                return "";
+            }
+
+            int theirs = Rival != null ? State.SalaryOf(Rival.Owner) : 0;
+            return "Time " + RoundHud.FormatTime(TimeLeft) + "   |   You " + State.SalaryOf(Me.Owner) + "   |   "
+                   + RivalName + " " + theirs + "   |   Goal " + Settings.level.salaryGoal;
+        }
+    }
 
     public static RaceMatch Create()
     {
@@ -93,9 +114,9 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
 
     public void Register(RaceState newState)
     {
-        state = newState;
-        state.PuzzleDecided += OnPuzzleDecided;
-        state.JobDecided += OnJobDecided;
+        stateObject = newState;
+        newState.PuzzleDecided += OnPuzzleDecided;
+        newState.JobDecided += OnJobDecided;
     }
 
     public void Register(RacePlayer player)
@@ -106,7 +127,7 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
         }
         else
         {
-            Rival = player;
+            rivalObject = player;
         }
     }
 
@@ -132,10 +153,16 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
             return;
         }
 
-        if (state == null)
+        if (rivalName.Length == 0 && Rival != null)
         {
-            // The first player in the room creates the shared state.
-            if (!stateSpawned && runner.IsSharedModeMasterClient)
+            rivalName = Rival.Nickname.ToString();
+        }
+
+        if (State == null)
+        {
+            // The first player in the room creates the shared state, but only after he joined and has his own object.
+            // An object that is spawned before that gets the network id of an internal object of Fusion.
+            if (!stateSpawned && Me != null && runner.IsSharedModeMasterClient)
             {
                 stateSpawned = true;
                 runner.Spawn(Settings.statePrefab);
@@ -144,15 +171,15 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
             return;
         }
 
-        if (!started && state.Phase != RacePhase.Waiting)
+        if (!started && State.Phase != RacePhase.Waiting)
         {
             started = true;
-            puzzles = new RacePuzzles(state.Seed, Settings.level.puzzleMinDifficulty, Settings.level.puzzleMaxDifficulty);
+            puzzles = new RacePuzzles(State.Seed, Settings.level.puzzleMinDifficulty, Settings.level.puzzleMaxDifficulty);
             GameSession.Instance.StartRace(this, Settings.level);
             Scenes.Load(Scenes.City);
         }
 
-        if (started && !ended && state.Phase == RacePhase.Finished)
+        if (started && !ended && State.Phase == RacePhase.Finished)
         {
             Finish();
         }
@@ -162,7 +189,12 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
 
     public RaceJobStatus StatusOf(JobOffer job)
     {
-        RaceJobSlot slot = state.Jobs[IndexOf(job)];
+        if (State == null)
+        {
+            return RaceJobStatus.Free; // the connection was just lost
+        }
+
+        RaceJobSlot slot = State.Jobs[IndexOf(job)];
         if (slot.Player == PlayerRef.None)
         {
             return RaceJobStatus.Free;
@@ -179,12 +211,12 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
     public void RequestJob(JobOffer job, Action<bool> answered)
     {
         jobAnswered = answered;
-        state.RPC_RequestJob(runner.LocalPlayer, IndexOf(job));
+        State.RPC_RequestJob(runner.LocalPlayer, IndexOf(job));
     }
 
     public void FinishInterview(JobOffer job, bool hired)
     {
-        state.RPC_FinishInterview(runner.LocalPlayer, IndexOf(job), hired);
+        State.RPC_FinishInterview(runner.LocalPlayer, IndexOf(job), hired);
     }
 
     public void EnterCity(LevelLayout layout, GameObject puzzlePrefab, MiniMap map)
@@ -194,7 +226,7 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
         if (!enteredCity)
         {
             enteredCity = true;
-            UnityEngine.Random.InitState(state.Seed);
+            UnityEngine.Random.InitState(State.Seed);
         }
 
         new GameObject("Race City").AddComponent<RaceCity>().Build(this, layout, puzzlePrefab);
@@ -218,6 +250,11 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
         Destroy(gameObject);
     }
 
+    private static bool IsAlive(NetworkBehaviour networkObject)
+    {
+        return networkObject != null && networkObject.Object != null && networkObject.Object.IsValid;
+    }
+
     private int IndexOf(JobOffer job)
     {
         return Array.IndexOf(Settings.level.jobs, job);
@@ -235,7 +272,7 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
 
     public void AnswerPuzzle(int id, bool correct)
     {
-        state.RPC_AnswerPuzzle(runner.LocalPlayer, id, correct);
+        State.RPC_AnswerPuzzle(runner.LocalPlayer, id, correct);
     }
 
     private void OnPuzzleDecided(int id, bool granted, bool correct)
@@ -254,14 +291,14 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
 
     private void Finish()
     {
-        int mine = state.SalaryOf(runner.LocalPlayer);
-        int theirs = Rival != null ? state.SalaryOf(Rival.Owner) : 0;
+        int mine = State.SalaryOf(runner.LocalPlayer);
+        int theirs = Rival != null ? State.SalaryOf(Rival.Owner) : 0;
         string numbers = "You: " + mine + "     " + RivalName + ": " + theirs + "     (goal " + Settings.level.salaryGoal + ")";
-        if (state.Winner == PlayerRef.None)
+        if (State.Winner == PlayerRef.None)
         {
             End(false, "It is a draw", "The time is up and nobody is ahead.\n" + numbers);
         }
-        else if (state.Winner == runner.LocalPlayer)
+        else if (State.Winner == runner.LocalPlayer)
         {
             End(true, "You won the race!", numbers);
         }
@@ -293,7 +330,7 @@ public class RaceMatch : MonoBehaviour, INetworkRunnerCallbacks, IRace
 
     public void OnPlayerLeft(NetworkRunner networkRunner, PlayerRef player)
     {
-        if (!started || ended || leaving || (state != null && state.Phase == RacePhase.Finished))
+        if (!started || ended || leaving || (State != null && State.Phase == RacePhase.Finished))
         {
             return;
         }

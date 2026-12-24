@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,8 @@ public class JobBoardPanel : MonoBehaviour
     private RectTransform list;
     private Text statusText;
     private Text feedbackText;
+    private JobOffer[] shownJobs;
+    private string shownStatus = "";
 
     // True while the job board is on the screen.
     public bool IsOpen => root != null && root.activeSelf;
@@ -51,13 +54,39 @@ public class JobBoardPanel : MonoBehaviour
 
     private void Open(JobOffer[] jobs)
     {
+        ShowJobs(jobs);
+        feedbackText.text = "An interview uses up the projects of the job, also if you are turned down.\n"
+                            + "After an interview you start again from the starting point of the city.";
+        GameSession.Instance.SetPaused(true);
+        root.SetActive(true);
+    }
+
+    // In a race the rival can take a job, or be turned down, while this board is open.
+    private void Update()
+    {
+        if (IsOpen && GameSession.Instance.IsRace && StatusOfAll(shownJobs) != shownStatus)
+        {
+            ShowJobs(shownJobs);
+        }
+    }
+
+    private static string StatusOfAll(JobOffer[] jobs)
+    {
+        IRace race = GameSession.Instance.Race;
+        return race == null ? "" : string.Join(",", jobs.Where(job => job != null).Select(job => race.StatusOf(job)));
+    }
+
+    private void ShowJobs(JobOffer[] jobs)
+    {
+        shownJobs = jobs;
+        shownStatus = StatusOfAll(jobs);
         for (int i = list.childCount - 1; i >= 0; i--)
         {
             Destroy(list.GetChild(i).gameObject);
         }
 
         GameSession session = GameSession.Instance;
-        float y = 250f;
+        float y = 232f;
         foreach (JobOffer job in jobs)
         {
             RaceJobStatus status = job != null && session.IsRace ? session.Race.StatusOf(job) : RaceJobStatus.Free;
@@ -84,10 +113,6 @@ public class JobBoardPanel : MonoBehaviour
         string goal = session.SalaryGoal > 0 ? "   |   Goal " + session.SalaryGoal : "";
         statusText.text = "Salary so far " + session.TotalSalary + goal + "\nProjects " + session.Projects
                           + "   |   Interview bonus +" + session.ConnectionBonus;
-        feedbackText.text = "An interview uses up the projects of the job, also if you are turned down.\n"
-                            + "After an interview you start again from the starting point of the city.";
-        session.SetPaused(true);
-        root.SetActive(true);
     }
 
     // The click handler of a job button.

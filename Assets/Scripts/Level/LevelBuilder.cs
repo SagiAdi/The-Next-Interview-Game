@@ -167,23 +167,9 @@ public class LevelBuilder : MonoBehaviour
             player.gameObject.AddComponent<PlayerEffects>();
         }
 
-        var map = new GameObject("Mini Map").AddComponent<MiniMap>();
-        map.Build(layout, player);
-
-        GameSession session = GameSession.Instance;
-        if (session.IsRace)
-        {
-            // The puzzles of a race are shared. The spawner only lends its prefab.
-            puzzleSpawner.Configure(Vector2.zero, Vector2.zero, 1f, 0);
-            session.Race.EnterCity(layout, puzzleSpawner.Prefabs[0], map);
-        }
-        else
-        {
-            puzzleSpawner.FreeRadius = puzzleClearance;
-            gameObject.AddComponent<PuzzleSupply>().Watch(puzzleSpawner, Level.puzzleSupply);
-            Configure(puzzleSpawner, layout, LevelLayout.Room, Level.puzzleInterval, Level.puzzleMax);
-        }
-
+        puzzleSpawner.FreeRadius = puzzleClearance;
+        gameObject.AddComponent<PuzzleSupply>().Watch(puzzleSpawner, Level.puzzleSupply);
+        Configure(puzzleSpawner, layout, LevelLayout.Room, Level.puzzleInterval, Level.puzzleMax);
         Configure(distractionSpawner, layout, LevelLayout.DistractionZone, Level.distractionInterval, Level.distractionMax);
         distractionSpawner.SetSpawnPoints(CellCenters(layout, LevelLayout.DistractionZone));
 
@@ -193,6 +179,8 @@ public class LevelBuilder : MonoBehaviour
         var contactChannel = ScriptableObject.CreateInstance<ContactChannel>();
         gameObject.AddComponent<ContactPlacer>().Place(layout, Level.contacts, contactSpawner.Prefabs, contactChannel);
         new GameObject("Contact Panel").AddComponent<ContactPanel>().Listen(contactChannel);
+
+        new GameObject("Mini Map").AddComponent<MiniMap>().Build(layout, player);
     }
 
     private static Vector2[] CellCenters(LevelLayout layout, char symbol)

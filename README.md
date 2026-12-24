@@ -15,7 +15,6 @@
 - **תכנון דינמי (מטלה 8, חלק א):** [dynamic.md](dynamic.md)
 - **התחברות ושמירה בענן (מטלה 8, חלק ב):** [המדריך בהמשך](#התחברות-ושמירה-בענן-מטלה-8-חלק-ב)
 - **בדיקות שחקנים (מטלה 8, חלק ג):** [docs/playtest-kit.md](docs/playtest-kit.md) ותבנית הדוח [docs/playtest-report-template.md](docs/playtest-report-template.md). הדוח המלא: [docs/playtest-report.pdf](docs/playtest-report.pdf).
-- **מרוץ בין שני שחקנים (מטלה 9, בענף הזה):** [docs/multiplayer.md](docs/multiplayer.md), ולשחק: https://adisagi.itch.io/thenextinterview-race
 - משחק ה-3D הנפרד (מטלה 6, חלק ב): https://github.com/sagigile/Career-Fair-3D
 - סיפור ה-Twine, לשחק בדפדפן: https://sagiadi.github.io/The-Next-Interview-Game/story/the-next-interview.html (קובץ ה-HTML: [story/the-next-interview.html](story/the-next-interview.html))
 

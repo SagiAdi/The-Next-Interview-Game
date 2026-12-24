@@ -10,7 +10,6 @@ public class InterviewScreen : MonoBehaviour
     private Text questionText;
     private Text feedbackText;
     private Text tipText;
-    private Text raceText;
     private InputField answerField;
     private Button submitButton;
 
@@ -37,8 +36,6 @@ public class InterviewScreen : MonoBehaviour
         feedbackText = UIBuilder.CreateText(t, "", 36, new Vector2(0, -400), new Vector2(1500, 80));
         tipText = UIBuilder.CreateText(t, "", 28, new Vector2(0, -485), new Vector2(1700, 90));
         tipText.color = new Color(0.65f, 0.7f, 0.8f);
-        raceText = UIBuilder.CreateText(t, "", 30, new Vector2(0, 505), new Vector2(1700, 50));
-        raceText.color = new Color(1f, 0.85f, 0.35f);
     }
 
     private void OnEnable()
@@ -55,15 +52,6 @@ public class InterviewScreen : MonoBehaviour
         interview.AnswerRejected -= ShowRejection;
         interview.AnswerScored -= ShowScore;
         interview.Finished -= ShowResult;
-    }
-
-    // The clock of a race also runs during an interview, so the player has to see it.
-    private void Update()
-    {
-        if (GameSession.Instance.IsRace)
-        {
-            raceText.text = GameSession.Instance.Race.StatusLine;
-        }
     }
 
     private void Submit()

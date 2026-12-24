@@ -2,8 +2,7 @@
     "name": "NextInterview.Editor",
     "rootNamespace": "",
     "references": [
-        "NextInterview.Runtime",
-        "Fusion.Unity"
+        "NextInterview.Runtime"
     ],
     "includePlatforms": [
         "Editor"

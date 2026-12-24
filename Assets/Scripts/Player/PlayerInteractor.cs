@@ -25,7 +25,8 @@ public class PlayerInteractor : MonoBehaviour
 
     private void Use()
     {
-        if (GameSession.Instance.IsPaused || sensor.Target == null)
+        GameSession session = GameSession.Instance;
+        if (session.IsPaused || session.IsFrozen || sensor.Target == null)
         {
             return;
         }

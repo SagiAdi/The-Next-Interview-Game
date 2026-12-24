@@ -99,6 +99,21 @@ public class InterviewSession : MonoBehaviour
         }
     }
 
+    // In a race the shared state gives the job, and it also decides who won. A job that was not won is free again.
+    private void FinishInRace(GameSession session, InterviewResult result)
+    {
+        session.Race.FinishInterview(job, result.Hired);
+        session.SelectedJob = null;
+        if (result.Hired)
+        {
+            session.AddSalary(job);
+        }
+
+        session.PendingMessage = (result.Hired ? "Hired as " : "Rejected by ") + job.title + ". Score " + result.Final
+                                 + ", needed " + result.Required + ".";
+        Scenes.Load(Scenes.City);
+    }
+
     private IEnumerator Decide()
     {
         GameSession session = GameSession.Instance;
@@ -118,6 +133,12 @@ public class InterviewSession : MonoBehaviour
         Finished?.Invoke(result);
 
         yield return new WaitForSeconds(decisionSeconds);
+
+        if (session.IsRace)
+        {
+            FinishInRace(session, result);
+            yield break;
+        }
 
         session.MarkInterviewed(job);
         session.SelectedJob = null;

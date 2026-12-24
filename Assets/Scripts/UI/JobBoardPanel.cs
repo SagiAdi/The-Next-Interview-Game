@@ -60,15 +60,21 @@ public class JobBoardPanel : MonoBehaviour
         float y = 250f;
         foreach (JobOffer job in jobs)
         {
-            if (job == null || session.HasInterviewed(job))
+            RaceJobStatus status = job != null && session.IsRace ? session.Race.StatusOf(job) : RaceJobStatus.Free;
+            if (job == null || session.HasInterviewed(job) || status == RaceJobStatus.Mine)
             {
                 continue;
             }
 
             JobOffer chosen = job;
-            bool affordable = session.Projects >= session.RequiredProjects(job);
+            bool affordable = session.Projects >= session.RequiredProjects(job) && status == RaceJobStatus.Free;
             string label = job.title + "   |   " + job.salary + " / month   |   uses " + session.RequiredProjects(job)
                            + " projects   |   score " + session.RequiredScore(job) + "+";
+            if (status != RaceJobStatus.Free)
+            {
+                label = job.title + "   |   " + (status == RaceJobStatus.RivalWasHired ? "taken by your rival" : "your rival is in the interview now");
+            }
+
             Button row = UIBuilder.CreateButton(list, label, new Vector2(0, y), new Vector2(1150, RowHeight), () => Apply(chosen));
             row.GetComponent<Image>().color = affordable ? AffordableColor : TooExpensiveColor;
             row.GetComponentInChildren<Text>().fontSize = 31;
@@ -89,6 +95,12 @@ public class JobBoardPanel : MonoBehaviour
     {
         GameSession session = GameSession.Instance;
         int required = session.RequiredProjects(job);
+        if (session.IsRace && session.Projects >= required)
+        {
+            AskForSharedJob(session, job);
+            return;
+        }
+
         if (!session.TryBeginInterview(job))
         {
             feedbackText.text = "Not yet for " + job.title + ": you have " + session.Projects + " of "
@@ -97,6 +109,27 @@ public class JobBoardPanel : MonoBehaviour
         }
 
         Scenes.Load(Scenes.Interview);
+    }
+
+    // In a race both players want the same jobs, so the shared state has to agree before the interview starts.
+    private void AskForSharedJob(GameSession session, JobOffer job)
+    {
+        feedbackText.text = "Asking for an interview...";
+        session.Race.RequestJob(job, granted =>
+        {
+            if (this == null)
+            {
+                return;
+            }
+
+            if (granted && session.TryBeginInterview(job))
+            {
+                Scenes.Load(Scenes.Interview);
+                return;
+            }
+
+            feedbackText.text = "Your rival was faster: " + job.title + " is not free now.";
+        });
     }
 
     // The click handler of the Leave button.

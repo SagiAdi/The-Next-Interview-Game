@@ -5,9 +5,30 @@ using UnityEngine.UI;
 // what the rival is doing, news about the jobs, and the countdown of the start.
 public class RaceHud : MonoBehaviour
 {
-    private const float BarWidth = 420f;
     private const float NewsSeconds = 5f;
+    private const int CanvasOrder = 1;
 
+    // The layout, in pixels of the reference screen. My side is on the left, the side of the rival is the same distance to the right.
+    private const float SideX = 330f;
+    private const float NumbersY = 16f;
+    private const float BarY = -22f;
+    private const float BarWidth = 420f;
+    private const float BarHeight = 14f;
+    private const int NumbersFontSize = 26;
+    private const int NewsFontSize = 34;
+    private const int BigFontSize = 110;
+
+    private static readonly Vector2 BandSize = new Vector2(1340, 92);
+    private static readonly Vector2 BandPosition = new Vector2(-120, 356);
+    private static readonly Vector2 NumbersSize = new Vector2(640, 40);
+    private static readonly Vector2 NewsSize = new Vector2(1340, 50);
+    private static readonly Vector2 NewsPosition = new Vector2(-120, 275);
+    private static readonly Vector2 BigTextSize = new Vector2(1500, 260);
+    private static readonly Vector2 BigTextPosition = new Vector2(0, 90);
+    private static readonly Vector2 LeftMiddle = new Vector2(0f, 0.5f);
+
+    private static readonly Color BandColor = new Color(0.04f, 0.05f, 0.1f, 0.62f);
+    private static readonly Color BarBackColor = new Color(1f, 1f, 1f, 0.18f);
     private static readonly Color MyColor = new Color(1f, 0.85f, 0.2f);
     private static readonly Color RivalColor = new Color(1f, 0.55f, 0.45f);
 
@@ -24,18 +45,18 @@ public class RaceHud : MonoBehaviour
     public void Build(RaceMatch raceMatch)
     {
         match = raceMatch;
-        Canvas canvas = UIBuilder.CreateCanvas("Race HUD", 1);
-        Transform band = UIBuilder.CreatePanel(canvas.transform, new Color(0.04f, 0.05f, 0.1f, 0.62f), new Vector2(1340, 92), new Vector2(-120, 356), "Race Band");
-        myText = UIBuilder.CreateText(band, "", 26, new Vector2(-330, 16), new Vector2(640, 40));
-        rivalText = UIBuilder.CreateText(band, "", 26, new Vector2(330, 16), new Vector2(640, 40));
+        Canvas canvas = UIBuilder.CreateCanvas("Race HUD", CanvasOrder);
+        Transform band = UIBuilder.CreatePanel(canvas.transform, BandColor, BandSize, BandPosition, "Race Band");
+        myText = UIBuilder.CreateText(band, "", NumbersFontSize, new Vector2(-SideX, NumbersY), NumbersSize);
+        rivalText = UIBuilder.CreateText(band, "", NumbersFontSize, new Vector2(SideX, NumbersY), NumbersSize);
         myText.color = MyColor;
         rivalText.color = RivalColor;
-        myBar = CreateBar(band, -330f, MyColor);
-        rivalBar = CreateBar(band, 330f, RivalColor);
+        myBar = CreateBar(band, -SideX, MyColor);
+        rivalBar = CreateBar(band, SideX, RivalColor);
 
-        newsText = UIBuilder.CreateText(canvas.transform, "", 34, new Vector2(-120, 275), new Vector2(1340, 50));
+        newsText = UIBuilder.CreateText(canvas.transform, "", NewsFontSize, NewsPosition, NewsSize);
         newsText.gameObject.AddComponent<Outline>().effectColor = Color.black;
-        bigText = UIBuilder.CreateText(canvas.transform, "", 110, new Vector2(0, 90), new Vector2(1500, 260));
+        bigText = UIBuilder.CreateText(canvas.transform, "", BigFontSize, BigTextPosition, BigTextSize);
         bigText.gameObject.AddComponent<Outline>().effectColor = Color.black;
     }
 
@@ -48,9 +69,9 @@ public class RaceHud : MonoBehaviour
 
     private static RectTransform CreateBar(Transform parent, float x, Color color)
     {
-        RectTransform back = UIBuilder.CreatePanel(parent, new Color(1f, 1f, 1f, 0.18f), new Vector2(BarWidth, 14), new Vector2(x, -22), "Bar");
-        RectTransform fill = UIBuilder.CreatePanel(back, color, new Vector2(BarWidth, 14), Vector2.zero, "Fill");
-        fill.anchorMin = fill.anchorMax = fill.pivot = new Vector2(0f, 0.5f);
+        RectTransform back = UIBuilder.CreatePanel(parent, BarBackColor, new Vector2(BarWidth, BarHeight), new Vector2(x, BarY), "Bar");
+        RectTransform fill = UIBuilder.CreatePanel(back, color, new Vector2(BarWidth, BarHeight), Vector2.zero, "Fill");
+        fill.anchorMin = fill.anchorMax = fill.pivot = LeftMiddle;
         fill.anchoredPosition = Vector2.zero;
         return fill;
     }

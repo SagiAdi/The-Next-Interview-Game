@@ -15,6 +15,9 @@ public enum RacePlace
 public class RacePlayer : NetworkBehaviour
 {
     private const float LabelHeight = 0.85f;
+    private const int LabelFontSize = 48;
+    private const float LabelCharacterSize = 0.06f;
+    private const float MinDeltaTime = 0.0001f; // never divide by zero
 
     [Networked] public NetworkString<_32> Nickname { get; private set; }
 
@@ -89,7 +92,7 @@ public class RacePlayer : NetworkBehaviour
         label.gameObject.SetActive(visible);
         label.text = Nickname.ToString();
 
-        Vector3 velocity = (transform.position - lastPosition) / Mathf.Max(Time.deltaTime, 0.0001f);
+        Vector3 velocity = (transform.position - lastPosition) / Mathf.Max(Time.deltaTime, MinDeltaTime);
         lastPosition = transform.position;
         animator.Drive(velocity);
     }
@@ -101,8 +104,8 @@ public class RacePlayer : NetworkBehaviour
         go.transform.localPosition = Vector3.up * LabelHeight;
         label = go.AddComponent<TextMesh>();
         label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        label.fontSize = 48;
-        label.characterSize = 0.06f;
+        label.fontSize = LabelFontSize;
+        label.characterSize = LabelCharacterSize;
         label.anchor = TextAnchor.LowerCenter;
         label.color = spriteRenderer.color;
         var meshRenderer = go.GetComponent<MeshRenderer>();

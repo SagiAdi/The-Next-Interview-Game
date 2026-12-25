@@ -5,6 +5,11 @@ using UnityEngine;
 // It is built again every time the City scene opens. All the facts come from the shared state.
 public class RaceCity : MonoBehaviour
 {
+    private const int PuffParticles = 10;
+    private const float PuffSpeed = 3f;
+    private const float FloatingTextHeight = 0.6f;
+    private const float FloatingTextScale = 1.2f;
+
     private static readonly Color RightColor = new Color(0.4f, 1f, 0.5f);
     private static readonly Color WrongColor = new Color(1f, 0.4f, 0.4f);
 
@@ -146,7 +151,7 @@ public class RaceCity : MonoBehaviour
             return;
         }
 
-        Puff.Burst(position, color, 10, 3f);
-        FloatingText.Spawn(position + Vector3.up * 0.6f, text, color, 1.2f);
+        Puff.Burst(position, color, PuffParticles, PuffSpeed);
+        FloatingText.Spawn(position + Vector3.up * FloatingTextHeight, text, color, FloatingTextScale);
     }
 }

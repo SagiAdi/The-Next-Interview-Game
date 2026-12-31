@@ -31,6 +31,7 @@ public abstract class PlayTestBase
     public void BasePlaySetUp()
     {
         errors.Clear();
+        AiSettings.IgnoreFile = true;
         Time.captureDeltaTime = FrameSeconds;
         // The Test Runner would fail a test at the first logged error. We count them ourselves and the test decides.
         LogAssert.ignoreFailingMessages = true;
@@ -41,6 +42,7 @@ public abstract class PlayTestBase
     public void BasePlayTearDown()
     {
         Application.logMessageReceived -= OnLog;
+        AiSettings.IgnoreFile = false;
         LogAssert.ignoreFailingMessages = false;
         Time.captureDeltaTime = 0f;
 

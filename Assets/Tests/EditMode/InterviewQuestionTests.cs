@@ -60,7 +60,7 @@ public class InterviewQuestionBankTests
         foreach (InterviewQuestion question in InterviewQuestionBank.All)
         {
             int result = -1;
-            new MockEvaluator().Score(null, question.Text, question.Text + " " + string.Join(" ", own), score => result = score);
+            new MockEvaluator().Review(null, question.Text, question.Text + " " + string.Join(" ", own), review => result = review.Score);
             Assert.AreEqual(100, result, question.Text);
         }
     }

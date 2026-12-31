@@ -11,7 +11,8 @@ public static class UIBuilder
     private static readonly Vector2 ReferenceResolution = new Vector2(1920, 1080);
     private static readonly Color ButtonColor = new Color(0.2f, 0.45f, 0.9f);
 
-    private static Font DefaultFont => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+    // The built-in font of Unity has no Hebrew letters in the browser. Arimo looks the same and has them.
+    private static Font DefaultFont => Resources.Load<Font>("Fonts/Arimo-Regular");
 
     public static Canvas CreateCanvas(string name, int sortOrder)
     {

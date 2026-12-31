@@ -1,8 +1,8 @@
 using UnityEngine;
 
-// Scores one interview answer from 0 to 100.
-// onScored receives -1 when the evaluation failed (the interview then uses the offline evaluator).
+// Reviews one interview answer: a score from 0 to 100 and a short feedback.
+// onReviewed receives AnswerReview.Failed when the evaluation did not work (the interview then uses the offline evaluator).
 public interface IInterviewEvaluator
 {
-    void Score(MonoBehaviour runner, string question, string answer, System.Action<int> onScored);
+    void Review(MonoBehaviour runner, string question, string answer, System.Action<AnswerReview> onReviewed);
 }

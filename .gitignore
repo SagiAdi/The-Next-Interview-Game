@@ -24,3 +24,6 @@
 # Unity generates these while running tests and building
 Assets/InitTestScene*
 Assets/Resources/GDKEditionAutoGen*
+
+# The key of the AI interviewer. It must never be in git.
+ai-key.txt

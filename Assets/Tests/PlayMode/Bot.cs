@@ -188,6 +188,12 @@ public abstract class Bot
         return false;
     }
 
+    // The bot starts its tour of the city again.
+    protected void ForgetSeenSpots()
+    {
+        seenSpots.Clear();
+    }
+
     private bool IsInSight(Vector2 point)
     {
         Vector2 offset = point - PlayerPosition;
@@ -582,10 +588,14 @@ public abstract class Bot
             interview = UnityEngine.Object.FindAnyObjectByType<InterviewSession>();
         }
 
-        // The question is empty until the interview starts and after the last answer.
-        if (interview != null && interview.CurrentQuestion.Length > 0)
+        if (interview != null && interview.ShowsReview)
         {
-            // A second call while an answer is being scored is ignored by the session.
+            interview.Continue(); // a bot does not read the feedback
+        }
+        // The question is empty until the interview starts and after the last answer.
+        else if (interview != null && interview.CurrentQuestion.Length > 0)
+        {
+            // A second call while an answer is being reviewed is ignored by the session.
             interview.SubmitAnswer(BuildAnswer(interview.CurrentQuestion));
         }
     }

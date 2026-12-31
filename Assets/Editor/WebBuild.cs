@@ -20,12 +20,18 @@ public static class WebBuild
         PlayerSettings.defaultWebScreenHeight = 720;
 
         var options = new BuildPlayerOptions();
-        options.scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
+        options.scenes = EnabledScenes();
         options.locationPathName = OutputFolder;
         options.target = BuildTarget.WebGL;
         options.options = BuildOptions.None;
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
         Debug.Log("WebGL build: " + report.summary.result + ". Output folder: " + OutputFolder);
+    }
+
+    // The scenes of the game, as in the build settings. Also used by the Android build.
+    public static string[] EnabledScenes()
+    {
+        return EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
     }
 }

@@ -22,7 +22,8 @@ public static class UIBuilder
         var scaler = go.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = ReferenceResolution;
-        scaler.matchWidthOrHeight = 0.5f;
+        // Expand: the canvas is never smaller than the reference, so nothing is cut off on the long screen of a phone (20:9).
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         go.AddComponent<GraphicRaycaster>();
         EnsureEventSystem();

@@ -6,7 +6,7 @@
 
 **קישורים**
 
-- שחקו בדפדפן (itch.io): https://adisagi.itch.io/thenextinterview
+- שחקו בדפדפן או הורידו לאנדרואיד (itch.io): https://adisagi.itch.io/thenextinterview
 - סרטון משחק במובייל: https://youtu.be/IqiK_WastL4
 - תכנון המשחק (רכיבים רשמיים, מחקר שוק ותכנון שלבים): https://github.com/SagiAdi/The-Next-Interview
 - רכיבים דרמטיים (מטלה 5): [dramatic-elements.md](dramatic-elements.md)
@@ -63,6 +63,24 @@
 הסצנות, הפריפאבים וקובצי הנתונים נוצרים על ידי הכלי **Tools ← Next Interview ← Create Everything**. הם כבר נמצאים בריפו, ואפשר להריץ את הכלי שוב כדי לבנות אותם מחדש.
 
 לבניית גרסת הדפדפן: **Tools ← Next Interview ← Build WebGL**. התוצאה נשמרת בתיקייה `Builds/WebGL`.
+
+---
+
+## גרסת אנדרואיד (מטלה 10, חלק ג)
+
+קובץ ה-APK נמצא ב[דף המשחק ב-itch.io](https://adisagi.itch.io/thenextinterview). מורידים אותו בטלפון, פותחים, ומאשרים התקנה ממקור לא מוכר.
+
+**איך משחקים בטלפון:** המשחק במצב אופקי. זזים עם הג'ויסטיק בפינה השמאלית, ולוחצים על **Interact** בפינה הימנית מול חידה, אדם או לוח המשרות. את תשובות הראיון כותבים במקלדת של הטלפון, ואפשר גם להכתיב אותן בקול.
+
+| מה הותאם | איפה |
+|---|---|
+| ג'ויסטיק וכפתור מגע, שמוסיפים קלט ל-`PlayerInputReader` לצד המקלדת | [TouchControls](Assets/Scripts/UI/TouchControls.cs), [VirtualJoystick](Assets/Scripts/UI/VirtualJoystick.cs) |
+| מסך ארוך (20:9): הממשק מתרחב, ושום כפתור לא נחתך | [UIBuilder.CreateCanvas](Assets/Scripts/UI/UIBuilder.cs) |
+| בטלפון ההסברים מדברים על הכפתורים שעל המסך ולא על מקשים | [Controls](Assets/Scripts/UI/Controls.cs) |
+| 60 תמונות בשנייה, והמסך לא נכבה בזמן שקוראים חידה | [PhoneSetup](Assets/Scripts/Utils/PhoneSetup.cs) |
+| מצב אופקי בלבד, והמשחק לא נכנס מתחת למצלמה הקדמית | Player Settings |
+
+**איך בונים:** `Tools ← Next Interview ← Build Android APK` ([AndroidBuild](Assets/Editor/AndroidBuild.cs)). הקובץ נוצר ב-`Builds/Android/TheNextInterview.apk`. צריך את המודול Android Build Support של אותה גרסת Unity.
 
 ---
 

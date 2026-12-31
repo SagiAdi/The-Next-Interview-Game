@@ -31,6 +31,6 @@ public class InteractPrompt : MonoBehaviour
 
     private void Show(Interactable target)
     {
-        label.text = target != null ? "Interact (E): " + target.Prompt : "";
+        label.text = target != null ? Controls.InteractLabel + ": " + target.Prompt : "";
     }
 }

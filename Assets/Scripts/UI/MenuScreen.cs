@@ -38,7 +38,7 @@ public class MenuScreen : MonoBehaviour
             new Vector2(0, 220), new Vector2(1500, 100));
         UIBuilder.CreateText(
             t,
-            "Move: arrow keys / WASD or the on-screen stick. Press E (or Interact) in front of a puzzle, a person or the job board.\n" +
+            Controls.MenuHelp + "\n" +
             "Puzzles are Python and Java questions with ONE try. A right answer gives projects.\n" +
             "The city is big. The map in the corner shows the puzzle lab and the interview center, but not the people: find them.\n" +
             "Each person costs time and gives an interview bonus, and you choose. Dodge the red distractions: a hit costs time.\n" +

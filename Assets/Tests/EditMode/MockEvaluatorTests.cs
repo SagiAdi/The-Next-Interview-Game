@@ -9,11 +9,16 @@ public class MockEvaluatorTests
         "Let me tell you about the project I am proud of. We built a small game together, I wrote the code, " +
         "tested it with friends, fixed many bugs, and then published it online so that other people could play it too.";
 
+    private static AnswerReview Review(string answer)
+    {
+        AnswerReview result = AnswerReview.Failed;
+        new MockEvaluator().Review(null, Question, answer, review => result = review);
+        return result;
+    }
+
     private static int Score(string answer)
     {
-        int result = -1;
-        new MockEvaluator().Score(null, Question, answer, score => result = score);
-        return result;
+        return Review(answer).Score;
     }
 
     [Test]
@@ -88,5 +93,38 @@ public class MockEvaluatorTests
     public void Upper_case_does_not_matter()
     {
         Assert.AreEqual(Score("tell about project proud"), Score("TELL ABOUT PROJECT PROUD"));
+    }
+
+    [Test]
+    public void Every_answer_gets_a_feedback_and_it_is_not_from_the_ai()
+    {
+        foreach (string answer in new[] { "", "yes ok", FullAnswer, "כן, בטח" })
+        {
+            Assert.IsNotEmpty(Review(answer).Feedback, answer);
+            Assert.IsFalse(Review(answer).FromAi, answer);
+        }
+    }
+
+    [Test]
+    public void The_feedback_is_different_for_a_weak_and_a_full_answer()
+    {
+        Assert.AreNotEqual(Review("tell about project proud").Feedback, Review(FullAnswer).Feedback);
+    }
+
+    [Test]
+    public void A_full_hebrew_answer_gets_a_high_score_and_a_hebrew_feedback()
+    {
+        AnswerReview review = Review(
+            "בשנה שעברה בניתי משחק מחשב בתור פרויקט גמר. תכננתי את הרמות, כתבתי את הקוד, ביקשתי מחברים לשחק, " +
+            "רשמתי מה הפריע להם ותיקנתי עשר תקלות. בסוף פרסמתי אותו באתר וקיבלתי תגובות טובות ממאה שחקנים.");
+
+        Assert.GreaterOrEqual(review.Score, 80);
+        Assert.IsTrue(HebrewText.IsHebrew(review.Feedback));
+    }
+
+    [Test]
+    public void A_short_hebrew_answer_gets_a_low_score()
+    {
+        Assert.Less(Score("אני אוהב מחשבים"), 30);
     }
 }

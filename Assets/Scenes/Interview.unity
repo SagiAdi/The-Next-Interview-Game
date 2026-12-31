@@ -193,7 +193,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 575122ddd95b09c409b75c50b2231638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: NextInterview.Runtime::InterviewSession
-  aiEndpoint: 
   minAnswerLength: 10
   decisionSeconds: 3
 --- !u!4 &978519570

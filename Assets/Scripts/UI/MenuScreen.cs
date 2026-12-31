@@ -52,6 +52,7 @@ public class MenuScreen : MonoBehaviour
         UIBuilder.CreateText(t, "Choose a level. New here? Start with the tutorial.", 36, new Vector2(0, -250), new Vector2(1500, 60));
         BuildLevelButtons(t);
         BuildAccountBar(t);
+        AiStatusLabel.Create(t);
 
         // The login window covers the menu until the player has chosen how to play.
         if (!session.Account.HasChosen)

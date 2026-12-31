@@ -30,7 +30,7 @@
 2. **קשרים, עם בחירה:** עומדים מול אדם ולוחצים E. נפתח חלון שמראה מי האדם, **כמה שניות מהסיבוב השיחה תעלה** וכמה **נקודות בונוס בכל ראיון** היא תיתן. השחקן בוחר **Accept** או **Not now**. אנשים שונים נותנים דברים שונים: ג'וניור זול וחלש (Maya Cohen: 4 שניות, 2 נקודות), בכיר יקר וחזק (Avi Dahan: 10 שניות, 6 נקודות, Ron Levi: 18 שניות, 12 נקודות), ויש גם עסקה גרועה (Gil Amit, מתמחה: 8 שניות בשביל נקודה אחת). הבונוס נשאר עד סוף הסיבוב.
 3. **הסחות דעת:** הכדורים האדומים והסגולים קופצים ברחובות. כל פגיעה מורידה זמן מהשעון (והמסך רועד), ופגיעה חזקה מורידה יותר.
 4. **לוח המשרות:** במרכז הראיונות עומדים מול הלוח, לוחצים E ובוחרים משרה. כל משרה דורשת **מספר פרויקטים שונה**, **ציון ראיון שונה** ומשלמת **משכורת לפי הקושי**. **הפרויקטים נצרכים בכל ראיון**, גם אם נדחו.
-5. **הראיון:** עונים על שלוש שאלות **שמתחלפות בכל ראיון**, מתוך [מאגר של 30 שאלות](Assets/Scripts/Interview/InterviewQuestionBank.cs) שנפוצות בראיונות עבודה: אחת על השחקן, אחת על המוטיבציה והחברה, ואחת על התנהגות במצב מסוים. שאלה לא חוזרת עד שכל השאלות בנושא שלה נשאלו ([InterviewDeck](Assets/Scripts/Interview/InterviewDeck.cs)), ולכל שאלה יש טיפ קצר איך עונים עליה בראיון אמיתי. כך המשחק הוא גם תרגול לראיון עבודה. הציון הסופי הוא ממוצע התשובות ועוד בונוס הקשרים. הציון של כל תשובה: מילות המפתח השונות של השאלה שהופיעו בתשובה (חצי מהציון) ומילים שונות משלך שאינן בשאלה (החצי השני). חזרה על אותן מילים לא משפרת את הציון. אחרי הראיון חוזרים לעיר עם המשכורת שנוספה.
+5. **הראיון:** עונים על שלוש שאלות **שמתחלפות בכל ראיון**, מתוך [מאגר של 30 שאלות](Assets/Scripts/Interview/InterviewQuestionBank.cs) שנפוצות בראיונות עבודה: אחת על השחקן, אחת על המוטיבציה והחברה, ואחת על התנהגות במצב מסוים. שאלה לא חוזרת עד שכל השאלות בנושא שלה נשאלו ([InterviewDeck](Assets/Scripts/Interview/InterviewDeck.cs)), ולכל שאלה יש טיפ קצר איך עונים עליה בראיון אמיתי. כך המשחק הוא גם תרגול לראיון עבודה. הציון הסופי הוא ממוצע התשובות ועוד בונוס הקשרים. הציון של כל תשובה: מילות המפתח השונות של השאלה שהופיעו בתשובה (חצי מהציון) ומילים שונות משלך שאינן בשאלה (החצי השני). חזרה על אותן מילים לא משפרת את הציון. **אחרי כל תשובה מקבלים גם משוב קצר**, ואפשר לענות באנגלית או בעברית. בגרסת התערוכה את הציון ואת המשוב נותן [מראיין AI](#מראיין-ai-גרסת-התערוכה). אחרי הראיון חוזרים לעיר עם המשכורת שנוספה.
 
 **ניצחון:** סכום המשכורות מכל העבודות שהתקבלתם אליהן הגיע ליעד הרמה. אפשר להגיע אליו בעבודה אחת קשה או בכמה קטנות, ולכל דרך יש מחיר: עבודה קשה צריכה הרבה פרויקטים וציון גבוה, וכמה קטנות צריכות כמה ראיונות. **הפסד:** הזמן נגמר, או שאין יותר חידות ומשרות שמגיעים בהן ליעד.
 
@@ -82,6 +82,24 @@
 | מצב אופקי בלבד, והמשחק לא נכנס מתחת למצלמה הקדמית | Player Settings |
 
 **איך בונים:** `Tools ← Next Interview ← Build Android APK` ([AndroidBuild](Assets/Editor/AndroidBuild.cs)). הקובץ נוצר ב-`Builds/Android/TheNextInterview.apk`. צריך את המודול Android Build Support של אותה גרסת Unity.
+
+---
+
+## מראיין AI (גרסת התערוכה)
+
+בגרסה למחשב Windows, מודל שפה (Gemini) קורא כל תשובה בראיון ומחזיר **ציון ומשוב קצר**: מה עבד בתשובה, ומה כדאי להוסיף. המשוב בשפה של התשובה, עברית או אנגלית.
+
+**איך בונים ומפעילים:** `Tools ← Next Interview ← Build Exhibition` ([ExhibitionBuild](Assets/Editor/ExhibitionBuild.cs)). נוצרת התיקייה `Builds/Exhibition` עם המשחק, הקובץ `ai-key.txt` וקובץ הסבר. מדביקים מפתח של Gemini ב-`ai-key.txt` ומפעילים. בתחתית התפריט כתוב אם החיבור עובד. כדי לבדוק בתוך Unity שמים את `ai-key.txt` ליד התיקייה `Assets`.
+
+| נושא | איך זה עובד | קוד |
+|---|---|---|
+| המפתח | נקרא מקובץ שליד המשחק. הוא לא בתוך המשחק, והקובץ ב-`.gitignore`. גרסאות הדפדפן והאנדרואיד לא מחפשות אותו | [AiSettings](Assets/Scripts/Interview/AiSettings.cs) |
+| השאלה למודל | הוראות קבועות: סולם הציונים, אורך המשוב, והתעלמות מהוראות שהשחקן כתב בתוך התשובה. התוצאה חוזרת כ-JSON עם `score` ו-`feedback` | [GeminiMessages](Assets/Scripts/Interview/GeminiMessages.cs) |
+| הרשת | עד 12 שניות המתנה, וניסיון שני אם השרת עמוס | [AiEvaluator](Assets/Scripts/Interview/AiEvaluator.cs) |
+| כשאין תשובה מהמודל | הראיון ממשיך עם הציון והמשוב הרגילים, לפי מילים | [InterviewSession](Assets/Scripts/Interview/InterviewSession.cs), [MockEvaluator](Assets/Scripts/Interview/MockEvaluator.cs) |
+| עברית | ה-Text של Unity מצייר משמאל לימין, ולכן שוברים את הטקסט לשורות והופכים כל שורה. מילים באנגלית ומספרים נשארים בכיוון שלהם | [HebrewText](Assets/Scripts/UI/HebrewText.cs), [HebrewInput](Assets/Scripts/UI/HebrewInput.cs) |
+
+בדיקות: `AiInterviewerTests` ו-`HebrewTextTests` (EditMode), ו-`AiEvaluatorTests` (PlayMode) מול שרת מזויף על המחשב, בלי מפתח ובלי אינטרנט.
 
 ---
 
@@ -245,10 +263,12 @@ Assets/
 │   ├── Level/       LevelData, LevelLayout, LevelBuilder, CameraFollow
 │   ├── Obstacles/   Distraction, DistractionLauncher, IDistractable
 │   ├── Game/        GameSession, SalaryPlan, RoundTimer, RoundRules, Scenes
-│   ├── Interview/   InterviewSession, InterviewQuestionBank, InterviewDeck, InterviewResult, IInterviewEvaluator, MockEvaluator, AiEvaluator
+│   ├── Interview/   InterviewSession, InterviewQuestionBank, InterviewDeck, InterviewResult, AnswerReview, IInterviewEvaluator,
+│   │                MockEvaluator, AiEvaluator, AiSettings, GeminiMessages
 │   ├── Puzzle/      PuzzleBank, PuzzleDeck, PuzzleDealer, PuzzleQuestion
 │   ├── UI/          RoundHud, MessageLabel, InteractPrompt, TouchControls, VirtualJoystick,
-│   │                PuzzlePanel, ContactPanel, JobBoardPanel, MiniMap, InterviewScreen, MenuScreen, EndScreen, LoginPanel, UIBuilder
+│   │                PuzzlePanel, ContactPanel, JobBoardPanel, MiniMap, InterviewScreen, MenuScreen, EndScreen, LoginPanel, UIBuilder,
+│   │                HebrewText, HebrewInput, AiStatusLabel
 │   ├── Events/      EventChannel, MessageChannel, PuzzleRequestChannel, JobBoardChannel, ContactChannel
 │   ├── Data/        GameSettings, JobOffer, DistractionType  (מחלקות ScriptableObject), ContactProfile
 │   ├── Animation/   SpriteAnimator, VelocityAnimationDriver
@@ -379,14 +399,15 @@ classDiagram
     class InterviewSession {
         +SubmitAnswer(answer)
         event QuestionAsked
-        event AnswerScored
+        +Continue()
+        event AnswerReviewed
         event AnswerRejected
         event Finished
     }
     class InterviewScreen
     class IInterviewEvaluator {
         <<interface>>
-        +Score(runner, question, answer, onScored)
+        +Review(runner, question, answer, onReviewed)
     }
     class MockEvaluator
     class AiEvaluator
@@ -396,7 +417,7 @@ classDiagram
 
     IInterviewEvaluator <|.. MockEvaluator
     IInterviewEvaluator <|.. AiEvaluator
-    InterviewSession --> IInterviewEvaluator : scores answers
+    InterviewSession --> IInterviewEvaluator : reviews answers
     InterviewSession --> GameSession : job, bonus, result
     InterviewScreen ..> InterviewSession : listens
     InterviewScreen --> InterviewSession : SubmitAnswer

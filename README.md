@@ -78,6 +78,7 @@
 | מסך ארוך (20:9): הממשק מתרחב, ושום כפתור לא נחתך | [UIBuilder.CreateCanvas](Assets/Scripts/UI/UIBuilder.cs) |
 | בטלפון ההסברים מדברים על הכפתורים שעל המסך ולא על מקשים | [Controls](Assets/Scripts/UI/Controls.cs) |
 | 60 תמונות בשנייה, והמסך לא נכבה בזמן שקוראים חידה | [PhoneSetup](Assets/Scripts/Utils/PhoneSetup.cs) |
+| הקלט כולו עובר דרך Input System, גם הלחיצות על הכפתורים. המצב "Both" לא נתמך באנדרואיד | [UIBuilder.EnsureEventSystem](Assets/Scripts/UI/UIBuilder.cs) |
 | מצב אופקי בלבד, והמשחק לא נכנס מתחת למצלמה הקדמית | Player Settings |
 
 **איך בונים:** `Tools ← Next Interview ← Build Android APK` ([AndroidBuild](Assets/Editor/AndroidBuild.cs)). הקובץ נוצר ב-`Builds/Android/TheNextInterview.apk`. צריך את המודול Android Build Support של אותה גרסת Unity.

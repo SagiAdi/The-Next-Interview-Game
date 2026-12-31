@@ -30,8 +30,8 @@ public class JobBoardPanel : MonoBehaviour
         root = canvas.gameObject;
         PanelPop.Add(panel.gameObject);
 
-        UIBuilder.CreateText(panel, "JOB BOARD", 56, new Vector2(0, 415), new Vector2(900, 90));
-        statusText = UIBuilder.CreateText(panel, "", 34, new Vector2(0, 335), new Vector2(1150, 80));
+        UIBuilder.CreateText(panel, "JOB BOARD", 56, new Vector2(0, 432), new Vector2(900, 90));
+        statusText = UIBuilder.CreateText(panel, "", 31, new Vector2(0, 352), new Vector2(1150, 80));
         statusText.color = new Color(1f, 0.85f, 0.3f);
         list = UIBuilder.CreatePanel(panel, new Color(1f, 1f, 1f, 0f), new Vector2(1150, 600), new Vector2(0, 10), "List");
         feedbackText = UIBuilder.CreateText(panel, "", 30, new Vector2(0, -322), new Vector2(1150, 100));

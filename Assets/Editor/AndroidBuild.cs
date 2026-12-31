@@ -11,6 +11,7 @@ public static class AndroidBuild
 {
     private const string OutputFile = "Builds/Android/TheNextInterview.apk";
     private const string IconPath = "Assets/Art/Icon/AppIcon.png";
+    private const string AdaptiveIconPath = "Assets/Art/Icon/AppIconAdaptive.png";
 
     [MenuItem("Tools/Next Interview/Build Android APK")]
     public static void Build()
@@ -21,9 +22,7 @@ public static class AndroidBuild
             return;
         }
 
-        var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
-        PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
-
+        SetIcons();
         EditorUserBuildSettings.buildAppBundle = false; // an apk that can be installed directly, not a file for the Play store
         Directory.CreateDirectory(Path.GetDirectoryName(OutputFile));
 
@@ -36,5 +35,28 @@ public static class AndroidBuild
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
         Debug.Log("Android build: " + report.summary.result + ". File: " + OutputFile);
+    }
+
+    // A new Android phone cuts the icon to its own shape (circle, square...) and shows only the middle of the picture.
+    // Such an icon has two layers, and its picture has a wide edge around the player. An older phone shows the plain icon.
+    private static void SetIcons()
+    {
+        var plain = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
+        var adaptive = AssetDatabase.LoadAssetAtPath<Texture2D>(AdaptiveIconPath);
+
+        foreach (PlatformIconKind kind in PlayerSettings.GetSupportedIconKinds(NamedBuildTarget.Android))
+        {
+            PlatformIcon[] icons = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
+            foreach (PlatformIcon icon in icons)
+            {
+                bool layered = icon.minLayerCount > 1;
+                for (int layer = 0; layer < icon.minLayerCount; layer++)
+                {
+                    icon.SetTexture(layered ? adaptive : plain, layer);
+                }
+            }
+
+            PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, icons);
+        }
     }
 }

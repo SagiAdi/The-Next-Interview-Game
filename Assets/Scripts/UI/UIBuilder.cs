@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 // Builds simple UI (canvas, panels, text, buttons, input fields) from code,
@@ -127,7 +128,7 @@ public static class UIBuilder
 
         var go = new GameObject("EventSystem");
         go.AddComponent<EventSystem>();
-        go.AddComponent<StandaloneInputModule>();
+        go.AddComponent<InputSystemUIInputModule>(); // clicks and touches come from the Input System, like the movement
     }
 
     private static RectTransform Place(GameObject go, Transform parent, Vector2 pos, Vector2 size)

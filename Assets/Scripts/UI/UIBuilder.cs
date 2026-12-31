@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 // Builds simple UI (canvas, panels, text, buttons, input fields) from code,
@@ -22,7 +23,8 @@ public static class UIBuilder
         var scaler = go.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = ReferenceResolution;
-        scaler.matchWidthOrHeight = 0.5f;
+        // Expand: the canvas is never smaller than the reference, so nothing is cut off on the long screen of a phone (20:9).
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         go.AddComponent<GraphicRaycaster>();
         EnsureEventSystem();
@@ -126,7 +128,7 @@ public static class UIBuilder
 
         var go = new GameObject("EventSystem");
         go.AddComponent<EventSystem>();
-        go.AddComponent<StandaloneInputModule>();
+        go.AddComponent<InputSystemUIInputModule>(); // clicks and touches come from the Input System, like the movement
     }
 
     private static RectTransform Place(GameObject go, Transform parent, Vector2 pos, Vector2 size)

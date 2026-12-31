@@ -29,7 +29,7 @@ public class TouchControls : MonoBehaviour
         UIBuilder.PinToCorner(stick, Vector2.zero, Margin);
         joystick = stick.gameObject.AddComponent<VirtualJoystick>();
 
-        Button button = UIBuilder.CreateButton(canvas.transform, "Interact (E)", Vector2.zero, ButtonSize, OnInteractClicked);
+        Button button = UIBuilder.CreateButton(canvas.transform, Controls.InteractLabel, Vector2.zero, ButtonSize, OnInteractClicked);
         UIBuilder.PinToCorner((RectTransform)button.transform, new Vector2(1f, 0f), new Vector2(-Margin.x, Margin.y));
     }
 

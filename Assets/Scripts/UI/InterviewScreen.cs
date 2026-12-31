@@ -38,6 +38,9 @@ public class InterviewScreen : MonoBehaviour
         questionText = UIBuilder.CreateText(t, "", 40, new Vector2(0, 240), new Vector2(1600, 200));
         answerField = UIBuilder.CreateInputField(t, new Vector2(0, -60), new Vector2(1500, 300));
         answerField.characterLimit = MaxAnswerLength;
+        ColorBlock colors = answerField.colors;
+        colors.disabledColor = new Color(0.82f, 0.85f, 0.9f); // still easy to read while the feedback is shown
+        answerField.colors = colors;
         answerField.gameObject.AddComponent<HebrewInput>();
         submitButton = UIBuilder.CreateButton(t, "", new Vector2(0, -280), new Vector2(380, 110), OnButton);
         buttonLabel = submitButton.GetComponentInChildren<Text>();

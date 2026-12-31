@@ -97,7 +97,7 @@
 | השאלה למודל | הוראות קבועות: סולם הציונים, אורך המשוב, והתעלמות מהוראות שהשחקן כתב בתוך התשובה. התוצאה חוזרת כ-JSON עם `score` ו-`feedback` | [GeminiMessages](Assets/Scripts/Interview/GeminiMessages.cs) |
 | הרשת | עד 12 שניות המתנה, וניסיון שני אם השרת עמוס | [AiEvaluator](Assets/Scripts/Interview/AiEvaluator.cs) |
 | כשאין תשובה מהמודל | הראיון ממשיך עם הציון והמשוב הרגילים, לפי מילים | [InterviewSession](Assets/Scripts/Interview/InterviewSession.cs), [MockEvaluator](Assets/Scripts/Interview/MockEvaluator.cs) |
-| עברית | ה-Text של Unity מצייר משמאל לימין, ולכן שוברים את הטקסט לשורות והופכים כל שורה. מילים באנגלית ומספרים נשארים בכיוון שלהם | [HebrewText](Assets/Scripts/UI/HebrewText.cs), [HebrewInput](Assets/Scripts/UI/HebrewInput.cs) |
+| עברית | ה-Text של Unity מצייר משמאל לימין, ולכן שוברים את הטקסט לשורות והופכים כל שורה. מילים באנגלית ומספרים נשארים בכיוון שלהם. הגופן הוא [Arimo](Assets/Resources/Fonts/Arimo-LICENSE.txt) (רישיון OFL), כי לגופן המובנה אין אותיות בעברית בדפדפן | [HebrewText](Assets/Scripts/UI/HebrewText.cs), [HebrewInput](Assets/Scripts/UI/HebrewInput.cs) |
 
 בדיקות: `AiInterviewerTests` ו-`HebrewTextTests` (EditMode), ו-`AiEvaluatorTests` (PlayMode) מול שרת מזויף על המחשב, בלי מפתח ובלי אינטרנט.
 

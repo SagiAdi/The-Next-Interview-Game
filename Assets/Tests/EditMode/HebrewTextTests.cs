@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEngine;
 
 // The order in which the letters of a Hebrew text are drawn. In these tests every letter is one unit wide.
 public class HebrewTextTests
@@ -56,5 +57,15 @@ public class HebrewTextTests
         Assert.IsTrue(HebrewText.IsHebrew("3 שנים ב-Unity"));
         Assert.IsFalse(HebrewText.IsHebrew("Unity זה כיף"));
         Assert.IsFalse(HebrewText.IsHebrew("123 ..."));
+    }
+
+    [Test]
+    public void The_font_of_the_game_has_hebrew_letters()
+    {
+        var font = Resources.Load<Font>("Fonts/Arimo-Regular");
+
+        Assert.IsNotNull(font);
+        Assert.IsTrue(font.HasCharacter('ש'));
+        Assert.IsTrue(font.HasCharacter('A'));
     }
 }
